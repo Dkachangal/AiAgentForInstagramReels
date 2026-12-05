@@ -1,0 +1,11 @@
+edge-tts
+imageio-ffmpeg
+numpy
+python-dotenv
+gradio-client
+google-genai
+pydantic
+google-api-python-client
+google-auth
+google-auth-oauthlib
+requests

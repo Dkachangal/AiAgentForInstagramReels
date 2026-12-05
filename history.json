@@ -1,0 +1,408 @@
+{
+  "schema_version": 3,
+  "topics": [
+    "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
+    "The Zombie Star That Exploded in 1181 and Refused to Die",
+    "Second-by-Second: Free-Falling Into Jupiter's Liquid Metallic Core",
+    "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
+    "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
+    "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
+    "The Future Night Sky Where All Galaxies Disappear",
+    "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way"
+  ],
+  "core_subjects": [
+    "bepicolombo-mercury-orbit-braking-paradox",
+    "sn-1181-zombie-star-pa30",
+    "falling-into-jupiter-atmosphere-core",
+    "dim-long-lasting-supernova",
+    "lunar-regolith-oxygen-extraction",
+    "dawn-cosmic-triangle-december-2026",
+    "cosmic-isolation-local-group",
+    "gaia-hypervelocity-stars"
+  ],
+  "media_ids": [
+    "nasa_JPL-20191101-WHATSUf-0001-1080",
+    "pixabay_390534",
+    "pixabay_60716",
+    "nasa_PIA17000",
+    "pixabay_390149",
+    "pixabay_389589",
+    "pixabay_390553",
+    "pixabay_390146",
+    "nasa_art002e009006",
+    "pixabay_228835",
+    "nasa_IXPE Polarization",
+    "pixabay_390460",
+    "nasa_JPL-20260326-WHATSUf-0001-Whats_Up_April_2026",
+    "pixabay_img_11658",
+    "pixabay_218070",
+    "pixabay_390092",
+    "nasa_GSFC_20190107_TESS_m12853_1stPlanet4k",
+    "pixabay_390359",
+    "nasa_GSFC_20171208_Archive_e000053",
+    "pixabay_3",
+    "nasa_GSFC_20190808_HST_m13279_Jupiter",
+    "nasa_GSFC_20130314_Jupiter_m11204_HotSpots",
+    "nasa_PIA21981",
+    "pixabay_img_8699179",
+    "pixabay_12",
+    "pixabay_92334",
+    "pixabay_img_7651376",
+    "pixabay_img_581299",
+    "nasa_ARC-20191025-AAV3233-VIPERShareable-NASAWeb",
+    "pixabay_2144",
+    "nasa_art002e019914",
+    "pixabay_92481",
+    "nasa_GSFC_20140717_LROC_m11612_Lunar_Pit",
+    "nasa_jsc2023m000124_Extracting Oxygen from Lunar Regolith",
+    "pixabay_img_11014",
+    "pixabay_6435",
+    "nasa_JPL-20260430-WHATSUf-0001-Whats_Up_May_2026",
+    "pixabay_110723",
+    "pixabay_img_4900302",
+    "nasa_JPL-20241230-WHATSUf-0001-Whats_Up_January_2025cc",
+    "pixabay_18492",
+    "pixabay_32975",
+    "pixabay_img_9992474",
+    "pixabay_322964",
+    "pixabay_11",
+    "pixabay_131925",
+    "nasa_GSFC_20171208_Archive_e000254",
+    "pixabay_305853",
+    "pixabay_44690",
+    "pixabay_15297",
+    "nasa_PIA17449",
+    "pixabay_10339",
+    "nasa_What is a Black Hole",
+    "pixabay_74933",
+    "pixabay_img_67718",
+    "pixabay_150865",
+    "pixabay_33770",
+    "pixabay_189437",
+    "pixabay_img_10528056",
+    "pixabay_15299"
+  ],
+  "archetypes": [
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+    "Earth From Space Secrets (what satellites and astronauts see about our own planet that few people know)",
+    "Dead Worlds & Deep Future (what happens to Earth, the Sun and the galaxy in the far future, with real physics)",
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
+  ],
+  "posts": [
+    {
+      "time": "2026-12-04T16:35:22+00:00",
+      "topic": "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
+      "slug": "bepicolombo-mercury-orbit-braking-paradox",
+      "hook": "THE MERCURY BRAKING PARADOX",
+      "anchor": "After More Than 8 Years and Nine Flybys, Bepi-Colombo is Orbiting Mercury",
+      "score": 8.15,
+      "ig_media_id": "18436104331144032"
+    },
+    {
+      "time": "2026-12-04T16:48:46+00:00",
+      "topic": "The Zombie Star That Exploded in 1181 and Refused to Die",
+      "slug": "sn-1181-zombie-star-pa30",
+      "hook": "THIS STAR SURVIVED EXPLODING",
+      "anchor": "A star exploded nearly 850 years ago but somehow survived",
+      "score": 8.55,
+      "ig_media_id": "18136739719840220"
+    },
+    {
+      "time": "2026-12-04T22:24:10+00:00",
+      "topic": "Second-by-Second: Free-Falling Into Jupiter's Liquid Metallic Core",
+      "slug": "falling-into-jupiter-atmosphere-core",
+      "hook": "FALLING INTO JUPITER",
+      "anchor": "evergreen",
+      "score": 8.94,
+      "ig_media_id": "17879981043650623"
+    },
+    {
+      "time": "2026-12-04T23:04:24+00:00",
+      "topic": "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
+      "slug": "dim-long-lasting-supernova",
+      "hook": "THE SMOLDERING SUPERNOVA",
+      "anchor": "A Dim, Long-Lasting Supernova That Defies Expectations",
+      "score": 7.99,
+      "ig_media_id": "18002751315020764"
+    },
+    {
+      "time": "2026-12-05T07:38:02+00:00",
+      "topic": "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
+      "slug": "lunar-regolith-oxygen-extraction",
+      "hook": "AIR FROM MOON DIRT",
+      "anchor": "Zapping Moon Dirt With Electricity Could Keep Future Astronauts Breathing",
+      "score": 8.77,
+      "ig_media_id": "18131208856993627"
+    },
+    {
+      "time": "2026-12-05T09:34:02+00:00",
+      "topic": "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
+      "slug": "dawn-cosmic-triangle-december-2026",
+      "hook": "250 LIGHT YEARS APART",
+      "anchor": "The crescent moon forms a cosmic triangle with Venus and the bright star Spica before dawn on Dec. 5",
+      "score": 8.39,
+      "ig_media_id": "18111466829619120"
+    },
+    {
+      "time": "2026-12-05T14:23:53+00:00",
+      "topic": "The Future Night Sky Where All Galaxies Disappear",
+      "slug": "cosmic-isolation-local-group",
+      "hook": "ERASED FROM COSMIC HISTORY",
+      "anchor": "evergreen",
+      "score": 7.83,
+      "ig_media_id": "17906602716673508"
+    },
+    {
+      "time": "2026-12-05T14:51:25+00:00",
+      "topic": "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
+      "slug": "gaia-hypervelocity-stars",
+      "hook": "STAR EJECTED FROM GALAXY",
+      "anchor": "Gaia's Newest Data Release Cements Its Status As A \"Discovery Machine\"",
+      "score": 8.46,
+      "ig_media_id": "18058776005815430"
+    }
+  ],
+  "entries": [
+    {
+      "id": "legacy-post-0",
+      "title": "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
+      "slug": "bepicolombo-mercury-orbit-braking-paradox",
+      "canonical_subject": "mercury",
+      "phenomenon": "",
+      "key_entities": [
+        "mercury"
+      ],
+      "angle": "",
+      "date": "2026-12-04T16:35:22+00:00",
+      "hook": "THE MERCURY BRAKING PARADOX",
+      "asset_ids": [],
+      "publish_status": "published",
+      "ig_media_id": "18436104331144032",
+      "legacy": true
+    },
+    {
+      "id": "legacy-post-1",
+      "title": "The Zombie Star That Exploded in 1181 and Refused to Die",
+      "slug": "sn-1181-zombie-star-pa30",
+      "canonical_subject": "1181 pa30 sn zombie",
+      "phenomenon": "",
+      "key_entities": [],
+      "angle": "",
+      "date": "2026-12-04T16:48:46+00:00",
+      "hook": "THIS STAR SURVIVED EXPLODING",
+      "asset_ids": [],
+      "publish_status": "published",
+      "ig_media_id": "18136739719840220",
+      "legacy": true
+    },
+    {
+      "id": "2026-12-04T22:24:10+00:00-falling-into-jupiter-atmosphere-core",
+      "title": "Second-by-Second: Free-Falling Into Jupiter's Liquid Metallic Core",
+      "slug": "falling-into-jupiter-atmosphere-core",
+      "canonical_subject": "jupiter atmosphere and interior",
+      "phenomenon": "extreme atmospheric pressure density gradient transforming gas to supercritical fluid and liquid metallic hydrogen",
+      "key_entities": [
+        "Jupiter",
+        "supercritical fluid hydrogen",
+        "liquid metallic hydrogen",
+        "NASA Juno Mission"
+      ],
+      "angle": "Jupiter has no solid surface to crash on—you don't hit ground, you get squeezed into microscopic dust while floating inside glowing liquid metal.",
+      "date": "2026-12-04T22:24:10+00:00",
+      "hook": "FALLING INTO JUPITER",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+      "anchor": "evergreen",
+      "score": 8.94,
+      "asset_ids": [
+        "nasa_GSFC_20190808_HST_m13279_Jupiter",
+        "nasa_GSFC_20130314_Jupiter_m11204_HotSpots",
+        "nasa_PIA21981",
+        "pixabay_img_8699179",
+        "pixabay_12"
+      ],
+      "sources": [
+        "https://www.nasa.gov/mission_pages/juno/main/index.html",
+        "https://journals.aps.org/prl/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17879981043650623",
+      "permalink": "https://www.instagram.com/reel/DgixM7QxH7d/"
+    },
+    {
+      "id": "2026-12-04T23:04:24+00:00-dim-long-lasting-supernova",
+      "title": "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
+      "slug": "dim-long-lasting-supernova",
+      "canonical_subject": "low luminosity long duration supernova",
+      "phenomenon": "massive star explosion choked by circumstellar dust cocoon",
+      "key_entities": [
+        "Zwicky Transient Facility",
+        "Pan-STARRS",
+        " circumstellar shell"
+      ],
+      "angle": "Subverts expectations of what a supernova 'should' look like by showing a slow-motion dim stellar death.",
+      "date": "2026-12-04T23:04:24+00:00",
+      "hook": "THE SMOLDERING SUPERNOVA",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+      "anchor": "A Dim, Long-Lasting Supernova That Defies Expectations",
+      "score": 7.99,
+      "asset_ids": [
+        "pixabay_92334",
+        "pixabay_img_7651376",
+        "pixabay_img_581299"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/a-dim-long-lasting-supernova-that-defies-expectations"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18002751315020764",
+      "permalink": "https://www.instagram.com/reel/Dgi1zq7te2A/"
+    },
+    {
+      "id": "2026-12-05T07:38:02+00:00-lunar-regolith-oxygen-extraction",
+      "title": "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
+      "slug": "lunar-regolith-oxygen-extraction",
+      "canonical_subject": "lunar regolith oxygen extraction",
+      "phenomenon": "extracting elemental oxygen from molten silicate minerals using high temperature electrolysis",
+      "key_entities": [
+        "NASA",
+        "Lunar regolith",
+        "Molten regolith electrolysis"
+      ],
+      "angle": "The mind-blowing realization that almost half of moon dust is solid oxygen waiting to be melted and breathed.",
+      "date": "2026-12-05T07:38:02+00:00",
+      "hook": "AIR FROM MOON DIRT",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+      "anchor": "Zapping Moon Dirt With Electricity Could Keep Future Astronauts Breathing",
+      "score": 8.77,
+      "asset_ids": [
+        "nasa_ARC-20191025-AAV3233-VIPERShareable-NASAWeb",
+        "pixabay_2144",
+        "nasa_art002e019914",
+        "pixabay_92481",
+        "nasa_GSFC_20140717_LROC_m11612_Lunar_Pit",
+        "nasa_jsc2023m000124_Extracting Oxygen from Lunar Regolith",
+        "pixabay_img_11014",
+        "pixabay_6435"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/zapping-moon-dirt-with-electricity-could-keep-future-astronauts-breathing"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18131208856993627",
+      "permalink": "https://www.instagram.com/reel/DgjwlwevN17/"
+    },
+    {
+      "id": "2026-12-05T09:34:02+00:00-dawn-cosmic-triangle-december-2026",
+      "title": "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
+      "slug": "dawn-cosmic-triangle-december-2026",
+      "canonical_subject": "planetary conjunction and optical alignment",
+      "phenomenon": "optical alignment of celestial bodies at vastly different light-travel distances",
+      "key_entities": [
+        "Moon",
+        "Venus",
+        "Spica"
+      ],
+      "angle": "Immediate visual trigger showing viewers how to step outside before dawn today and witness a 3D perspective trick spanning 250 light-years.",
+      "date": "2026-12-05T09:34:02+00:00",
+      "hook": "250 LIGHT YEARS APART",
+      "archetype": "Earth From Space Secrets (what satellites and astronauts see about our own planet that few people know)",
+      "anchor": "The crescent moon forms a cosmic triangle with Venus and the bright star Spica before dawn on Dec. 5",
+      "score": 8.39,
+      "asset_ids": [
+        "nasa_JPL-20260430-WHATSUf-0001-Whats_Up_May_2026",
+        "pixabay_110723",
+        "pixabay_img_4900302",
+        "nasa_JPL-20241230-WHATSUf-0001-Whats_Up_January_2025cc",
+        "pixabay_18492",
+        "pixabay_32975",
+        "pixabay_img_9992474",
+        "pixabay_322964"
+      ],
+      "sources": [
+        "https://www.space.com/stargazing/the-crescent-moon-forms-a-cosmic-triangle-with-venus-and-the-bright-star-spica-before-dawn-on-dec-5"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18111466829619120",
+      "permalink": "https://www.instagram.com/reel/Dgj93N1KTNr/"
+    },
+    {
+      "id": "2026-12-05T14:23:53+00:00-cosmic-isolation-local-group",
+      "title": "The Future Night Sky Where All Galaxies Disappear",
+      "slug": "cosmic-isolation-local-group",
+      "canonical_subject": "cosmic event horizon isolation",
+      "phenomenon": "accelerated expansion pushing extragalactic objects beyond observational horizons",
+      "key_entities": [
+        "Milky Way",
+        "Andromeda",
+        "Milkomeda",
+        "Dark Energy",
+        "Cosmic Event Horizon",
+        "Cosmic Microwave Background"
+      ],
+      "angle": "Philosophical existential dread combined with real cosmological expansion physics.",
+      "date": "2026-12-05T14:23:53+00:00",
+      "hook": "ERASED FROM COSMIC HISTORY",
+      "archetype": "Dead Worlds & Deep Future (what happens to Earth, the Sun and the galaxy in the far future, with real physics)",
+      "anchor": "evergreen",
+      "score": 7.83,
+      "asset_ids": [
+        "pixabay_11",
+        "pixabay_131925",
+        "nasa_GSFC_20171208_Archive_e000254",
+        "pixabay_305853",
+        "pixabay_44690",
+        "pixabay_15297",
+        "nasa_PIA17449",
+        "pixabay_10339"
+      ],
+      "sources": [
+        "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.65.063509",
+        "https://arxiv.org/abs/0704.0221"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17906602716673508",
+      "permalink": "https://www.instagram.com/reel/DgkfCDASMJo/"
+    },
+    {
+      "id": "2026-12-05T14:51:25+00:00-gaia-hypervelocity-stars",
+      "title": "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
+      "slug": "gaia-hypervelocity-stars",
+      "canonical_subject": "gaia star map",
+      "phenomenon": "stellar ejection by supermassive black hole",
+      "key_entities": [
+        "Sagittarius A*",
+        "Gaia Space Telescope",
+        "Hypervelocity Stars",
+        "Milky Way Galaxy"
+      ],
+      "angle": "The tragic cosmic horror of rogue stars kicked out of our galaxy forever, drifting into eternal darkness.",
+      "date": "2026-12-05T14:51:25+00:00",
+      "hook": "STAR EJECTED FROM GALAXY",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+      "anchor": "Gaia's Newest Data Release Cements Its Status As A \"Discovery Machine\"",
+      "score": 8.46,
+      "asset_ids": [
+        "nasa_What is a Black Hole",
+        "pixabay_74933",
+        "pixabay_img_67718",
+        "pixabay_150865",
+        "pixabay_33770",
+        "pixabay_189437",
+        "pixabay_img_10528056",
+        "pixabay_15299"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/gaias-newest-data-release-cements-its-status-as-a-discovery-machine"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18058776005815430",
+      "permalink": "https://www.instagram.com/reel/DgkiMbNA9_w/",
+      "yt_video_id": "ohx_yuLB9k4",
+      "yt_url": "https://www.youtube.com/shorts/ohx_yuLB9k4"
+    }
+  ]
+}

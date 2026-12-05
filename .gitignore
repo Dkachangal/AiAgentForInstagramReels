@@ -1,0 +1,9 @@
+.env
+token.json
+client_secret.json
+service_account.json
+generated_reel_final/
+__pycache__/
+*.pyc
+keyz.txt
+make_yt_token.py
