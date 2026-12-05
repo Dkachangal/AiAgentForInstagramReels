@@ -8,7 +8,8 @@
     "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
     "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
     "The Future Night Sky Where All Galaxies Disappear",
-    "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way"
+    "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
+    "When Sunspots Collide: The Physics of Magnetic Annihilation"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -18,7 +19,8 @@
     "lunar-regolith-oxygen-extraction",
     "dawn-cosmic-triangle-december-2026",
     "cosmic-isolation-local-group",
-    "gaia-hypervelocity-stars"
+    "gaia-hypervelocity-stars",
+    "colliding-sunspots-solar-flares"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -80,7 +82,15 @@
     "pixabay_33770",
     "pixabay_189437",
     "pixabay_img_10528056",
-    "pixabay_15299"
+    "pixabay_15299",
+    "nasa_JPL-20241121-SUNRSEf-0001-SunRISE_Monitoring_Solar_Radiation_Storms_From_Space",
+    "pixabay_10859",
+    "pixabay_img_312777",
+    "pixabay_13495",
+    "pixabay_8579",
+    "nasa_GSFC_20120307_SDO_m10925_Flare",
+    "nasa_01pp1018",
+    "nasa_GSFC_20181210_BlackMarble_m12616_PuertoRico"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -90,7 +100,8 @@
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Earth From Space Secrets (what satellites and astronauts see about our own planet that few people know)",
     "Dead Worlds & Deep Future (what happens to Earth, the Sun and the galaxy in the far future, with real physics)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
   ],
   "posts": [
     {
@@ -164,6 +175,15 @@
       "anchor": "Gaia's Newest Data Release Cements Its Status As A \"Discovery Machine\"",
       "score": 8.46,
       "ig_media_id": "18058776005815430"
+    },
+    {
+      "time": "2026-12-05T15:18:42+00:00",
+      "topic": "When Sunspots Collide: The Physics of Magnetic Annihilation",
+      "slug": "colliding-sunspots-solar-flares",
+      "hook": "DIRECT SOLAR IMPACT",
+      "anchor": "Colliding Sunspots Generate Powerful Flares",
+      "score": 8.38,
+      "ig_media_id": "17968674084224154"
     }
   ],
   "entries": [
@@ -403,6 +423,44 @@
       "permalink": "https://www.instagram.com/reel/DgkiMbNA9_w/",
       "yt_video_id": "ohx_yuLB9k4",
       "yt_url": "https://www.youtube.com/shorts/ohx_yuLB9k4"
+    },
+    {
+      "id": "2026-12-05T15:18:42+00:00-colliding-sunspots-solar-flares",
+      "title": "When Sunspots Collide: The Physics of Magnetic Annihilation",
+      "slug": "colliding-sunspots-solar-flares",
+      "canonical_subject": "sunspots",
+      "phenomenon": "magnetic reconnection triggered by colliding sunspots",
+      "key_entities": [
+        "sunspots",
+        "magnetic reconnection",
+        "solar flare",
+        "Earth magnetosphere"
+      ],
+      "angle": "Visualizing the violent collision of two Earth-sized sunspots triggering hyper-flares.",
+      "date": "2026-12-05T15:18:42+00:00",
+      "hook": "DIRECT SOLAR IMPACT",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+      "anchor": "Colliding Sunspots Generate Powerful Flares",
+      "score": 8.38,
+      "asset_ids": [
+        "nasa_JPL-20241121-SUNRSEf-0001-SunRISE_Monitoring_Solar_Radiation_Storms_From_Space",
+        "pixabay_10859",
+        "pixabay_img_312777",
+        "pixabay_13495",
+        "pixabay_8579",
+        "nasa_GSFC_20120307_SDO_m10925_Flare",
+        "nasa_01pp1018",
+        "nasa_GSFC_20181210_BlackMarble_m12616_PuertoRico"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/colliding-sunspots-generate-powerful-flares",
+        "https://sdo.gsfc.nasa.gov/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17968674084224154",
+      "permalink": "https://www.instagram.com/reel/DgklUMnTfQg/",
+      "yt_video_id": "zu0kpaASl5E",
+      "yt_url": "https://www.youtube.com/shorts/zu0kpaASl5E"
     }
   ]
 }
