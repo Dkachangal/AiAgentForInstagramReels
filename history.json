@@ -13,7 +13,8 @@
     "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
     "Saturn Is Less Dense Than Water",
     "NASA Just Captured the Sound of Solar Wind",
-    "What If Every Black Hole Is a New Universe?"
+    "What If Every Black Hole Is a New Universe?",
+    "Are There Undiscovered Elements?"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -28,7 +29,8 @@
     "jades-gs-z14-0-cosmic-dawn",
     "saturn-density-lower-than-water",
     "parker-solar-probe-sounds-of-solar-wind",
-    "black-hole-cosmology-baby-universes"
+    "black-hole-cosmology-baby-universes",
+    "undiscovered-elements-pbs-space-time"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -124,7 +126,15 @@
     "pixabay_25265",
     "pixabay_308989",
     "nasa_KSC-08pd2180",
-    "pixabay_313918"
+    "pixabay_313918",
+    "pixabay_198117",
+    "pixabay_12500",
+    "pixabay_img_1494506",
+    "pixabay_266936",
+    "pixabay_211787",
+    "pixabay_110637",
+    "pixabay_img_9221573",
+    "pixabay_293252"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -139,7 +149,8 @@
     "Latest Discovery Decoded (a cutting-edge finding and the implication most people miss)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
   ],
   "posts": [
     {
@@ -258,6 +269,15 @@
       "anchor": "YT1: What If Every Black Hole Is a New Universe?",
       "score": 9.4,
       "ig_media_id": "18086603063397473"
+    },
+    {
+      "time": "2026-12-06T14:55:58+00:00",
+      "topic": "Are There Undiscovered Elements?",
+      "slug": "undiscovered-elements-pbs-space-time",
+      "hook": "SECRET UNKNOWN ELEMENTS",
+      "anchor": "YT0: Are There Undiscovered Elements?",
+      "score": 9.5,
+      "ig_media_id": "17978808048151463"
     }
   ],
   "entries": [
@@ -675,6 +695,42 @@
       "permalink": "https://www.instagram.com/reel/Dgm46m5N6y3/",
       "yt_video_id": "bRnLWTmi5Iw",
       "yt_url": "https://www.youtube.com/shorts/bRnLWTmi5Iw"
+    },
+    {
+      "id": "2026-12-06T14:55:58+00:00-undiscovered-elements-pbs-space-time",
+      "title": "Are There Undiscovered Elements?",
+      "slug": "undiscovered-elements-pbs-space-time",
+      "canonical_subject": "superheavy elements and the periodic table limit",
+      "phenomenon": "Nuclear physics limits and the hypothetical island of stability beyond known atomic numbers",
+      "key_entities": [
+        "Periodic Table",
+        "Superheavy Elements",
+        "Island of Stability"
+      ],
+      "angle": "Mind-bending physics concept questioning if matter has a final absolute limit in our universe",
+      "date": "2026-12-06T14:55:58+00:00",
+      "hook": "SECRET UNKNOWN ELEMENTS",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+      "anchor": "YT0: Are There Undiscovered Elements?",
+      "score": 9.5,
+      "asset_ids": [
+        "pixabay_198117",
+        "pixabay_12500",
+        "pixabay_img_1494506",
+        "pixabay_266936",
+        "pixabay_211787",
+        "pixabay_110637",
+        "pixabay_img_9221573",
+        "pixabay_293252"
+      ],
+      "sources": [
+        "https://www.youtube.com/shorts/ZKFKSbmJk_I"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17978808048151463",
+      "permalink": "https://www.instagram.com/reel/DgnHgrQFMOX/",
+      "yt_video_id": "OYUJimQ0q0Y",
+      "yt_url": "https://www.youtube.com/shorts/OYUJimQ0q0Y"
     }
   ]
 }
