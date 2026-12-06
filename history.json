@@ -11,7 +11,8 @@
     "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
     "When Sunspots Collide: The Physics of Magnetic Annihilation",
     "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
-    "Saturn Is Less Dense Than Water"
+    "Saturn Is Less Dense Than Water",
+    "NASA Just Captured the Sound of Solar Wind"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -24,7 +25,8 @@
     "gaia-hypervelocity-stars",
     "colliding-sunspots-solar-flares",
     "jades-gs-z14-0-cosmic-dawn",
-    "saturn-density-lower-than-water"
+    "saturn-density-lower-than-water",
+    "parker-solar-probe-sounds-of-solar-wind"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -104,7 +106,15 @@
     "nasa_PIA05517",
     "pixabay_27391",
     "nasa_PIA21052",
-    "nasa_PIA12557"
+    "nasa_PIA12557",
+    "nasa_GSFC_20150626_IRIS_m11897_Sun",
+    "nasa_art002m1200912231A_SAJ-Jettison_SAW2",
+    "nasa_KSC-05pd2406",
+    "nasa_GSFC_20130715_SDO_m11199_Reconnection",
+    "pixabay_279624",
+    "nasa_GSFC_20150630_SDO_m11908_ArchingEruption",
+    "nasa_9259919",
+    "pixabay_31718"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -117,7 +127,8 @@
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Latest Discovery Decoded (a cutting-edge finding and the implication most people miss)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+    "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)"
   ],
   "posts": [
     {
@@ -218,6 +229,15 @@
       "anchor": "evergreen",
       "score": 8.0,
       "ig_media_id": "18123679463050194"
+    },
+    {
+      "time": "2026-12-06T11:56:16+00:00",
+      "topic": "NASA Just Captured the Sound of Solar Wind",
+      "slug": "parker-solar-probe-sounds-of-solar-wind",
+      "hook": "WHAT DOES THE SUN SOUND LIKE",
+      "anchor": "H0: APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
+      "score": 9.4,
+      "ig_media_id": "17978095388979501"
     }
   ],
   "entries": [
@@ -560,6 +580,43 @@
       "permalink": "https://www.instagram.com/reel/Dgmubrpoufv/",
       "yt_video_id": "eSB_BLTcPvQ",
       "yt_url": "https://www.youtube.com/shorts/eSB_BLTcPvQ"
+    },
+    {
+      "id": "2026-12-06T11:56:16+00:00-parker-solar-probe-sounds-of-solar-wind",
+      "title": "NASA Just Captured the Sound of Solar Wind",
+      "slug": "parker-solar-probe-sounds-of-solar-wind",
+      "canonical_subject": "parker solar probe solar wind plasma waves",
+      "phenomenon": "Electromagnetic field fluctuations in solar wind plasma converted into audible audio waves",
+      "key_entities": [
+        "Parker Solar Probe",
+        "NASA",
+        "Sun",
+        "Solar Wind"
+      ],
+      "angle": "Hearing what the Sun's atmosphere sounds like close-up using real satellite plasma wave data",
+      "date": "2026-12-06T11:56:16+00:00",
+      "hook": "WHAT DOES THE SUN SOUND LIKE",
+      "archetype": "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
+      "anchor": "H0: APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
+      "score": 9.4,
+      "asset_ids": [
+        "nasa_GSFC_20150626_IRIS_m11897_Sun",
+        "nasa_art002m1200912231A_SAJ-Jettison_SAW2",
+        "nasa_KSC-05pd2406",
+        "nasa_GSFC_20130715_SDO_m11199_Reconnection",
+        "pixabay_279624",
+        "nasa_GSFC_20150630_SDO_m11908_ArchingEruption",
+        "nasa_9259919",
+        "pixabay_31718"
+      ],
+      "sources": [
+        "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17978095388979501",
+      "permalink": "https://www.instagram.com/reel/Dgmy7wtJWvI/",
+      "yt_video_id": "mrMBpNOzwNQ",
+      "yt_url": "https://www.youtube.com/shorts/mrMBpNOzwNQ"
     }
   ]
 }
