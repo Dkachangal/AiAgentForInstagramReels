@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Space Reels Agent v5 (free-tier stack: Gemini free tier, edge-tts, NASA / Pixabay / Pexels, FFmpeg)
+Space Reels Agent v6 (free-tier stack: Gemini free tier, edge-tts, NASA / Pixabay / Pexels, FFmpeg)
 
 Pipeline (one Reel per run)
-  1. Live signals      : public space RSS feeds, Hacker News, space-filtered Google Trends & Wikipedia views.
-                         Zero Gemini quota spent on signal gathering.
-  2. Topic + storyboard: ONE Gemini request picks the hottest trending space story and writes the Hinglish
-                         storyboard. Smart failover rotates across configured keys & free-tier models (capped
-                         at 6 attempts total so it never loops). Offline 12-topic NASA fallback if all keys hit 429.
+  1. Live signals      : Instagram Reels top_media + YouTube trending/viral space videos & creator feeds
+                         (with public space RSS & Hacker News strictly as backup signals). Zero Gemini
+                         quota spent on signal gathering.
+  2. Topic + storyboard: ONE Gemini request picks the hottest trending Insta/YT space topic and writes a
+                         Gen-Z viral Hinglish storyboard. Smart failover rotates across configured keys
+                         & free-tier models (capped at 6 attempts total). Offline 12-topic NASA fallback
+                         if all keys hit 429.
   3. Normalization     : auto-repairs captions, keywords, and scene counts without rejecting on Hindi ratios.
   4. Voice             : per-scene Edge TTS using en-AU-WilliamMultilingualNeural by default with resilient
                          websocket retry logic; sample-exact concatenation.
   5. Natural timing    : gentle pause/tempo adjustment keeps total video in 20-40s without voice distortion.
   6. Real visuals      : 4-tier matching (strict subject -> scene topic -> reel topic -> curated space footage)
-                         across NASA, Pixabay, and Pexels so every scene shows real space visuals (no circle
-                         diagrams unless all media APIs fail).
+                         across NASA, Pixabay, and Pexels so every scene shows real space visuals.
   7. Render / QA       : 720x1280 H.264/AAC, continuous voice check, frame/timeline/sync checks, 20-40s guard.
   8. Publish           : Instagram Graph API + automatic YouTube Shorts upload; atomic history.json update.
 
@@ -65,8 +66,6 @@ URL_NASA_API = host("images-api", "nasa", "gov")
 URL_PIXABAY = host("pixabay", "com")
 URL_PEXELS = host("api", "pexels", "com")
 URL_HN = host("hn", "algolia", "com")
-URL_TRENDS = host("trends", "google", "com")
-URL_WIKIMEDIA = host("wikimedia", "org")
 URL_LITTERBOX = host("litterbox", "catbox", "moe")
 URL_0X0 = host("0x0", "st")
 URL_TMPFILES = host("tmpfiles", "org")
@@ -221,7 +220,7 @@ def make_session():
         respect_retry_after_header=True,
     )
     s.mount("https://", HTTPAdapter(max_retries=retry))
-    s.headers.update({"User-Agent": "Mozilla/5.0 (compatible; SpaceReelsAgent/5.0)"})
+    s.headers.update({"User-Agent": "Mozilla/5.0 (compatible; SpaceReelsAgent/6.0)"})
     return s
 
 
@@ -631,7 +630,7 @@ def history_digest(history, cap_chars=6500):
 
 
 # ==========================================================================================
-# 3. LIVE TREND SIGNALS (free public space feeds + filtered Google Trends & Wikipedia)
+# 3. LIVE TREND SIGNALS (Instagram Reels + YouTube Trending/Viral + Space RSS Backup)
 # ==========================================================================================
 RSS_FEEDS = [
     ("NASA", host("www", "nasa", "gov") + "/news-release/feed/"),
@@ -640,6 +639,21 @@ RSS_FEEDS = [
     ("Phys.org", host("phys", "org") + "/rss-feed/space-news/"),
     ("ScienceDaily", host("www", "sciencedaily", "com") + "/rss/space_time.xml"),
     ("EarthSky", host("earthsky", "org") + "/feed/"),
+]
+
+YT_SPACE_CHANNELS = [
+    ("NASA", "UCLA_DiR1FfKNvjuUpBHmylQ"),
+    ("Kurzgesagt", "UCsXVk37bltHxD1rDPwtNM8Q"),
+    ("Astrum", "UC-9b7aDP6ZN0coj9-xFnrtw"),
+    ("Anton Petrov", "UCciQ8wFcVoIIMi-lfu8-cjQ"),
+    ("PBS Space Time", "UC7_gcs09iThXybpVgjHZ_7g"),
+    ("Scott Manley", "UCxzC4EngIsMrPmbm6Nx28Fw"),
+]
+
+IG_SPACE_HASHTAGS = [
+    "space", "astronomy", "astrophysics", "nasa", "spacefacts",
+    "cosmos", "universe", "blackhole", "solarsystem", "isro",
+    "jwst", "galaxy", "exoplanet", "sciencefacts",
 ]
 
 SPACE_SIGNAL_RX = re.compile(
@@ -652,6 +666,183 @@ SPACE_SIGNAL_RX = re.compile(
     r"constellation|gaganyaan|aditya|voyager|parker|cassini|perseverance|curiosity|apophis|bennu)\b",
     re.I,
 )
+
+
+def _yt_api_get(endpoint, params):
+    """Calls YouTube Data API v3 using YT OAuth token first, falling back to Google API key."""
+    q = dict(params)
+    if YT_TOKEN_JSON:
+        try:
+            headers = {"Authorization": f"Bearer {yt_access_token()}"}
+            r = http_get(f"{URL_GOOGLE_API}/youtube/v3/{endpoint}", headers=headers, params=q, timeout=12)
+            if r.status_code == 200:
+                return r.json()
+            log(f"[Signals] YouTube OAuth {endpoint} HTTP {r.status_code}; trying API key fallback...")
+        except Exception as e:
+            log(f"[Signals] YouTube OAuth {endpoint} skipped ({redact(e)[:90]}); trying API key fallback...")
+    if GEMINI_KEYS:
+        try:
+            q["key"] = GEMINI_KEYS[0]
+            r = http_get(f"{URL_GOOGLE_API}/youtube/v3/{endpoint}", params=q, timeout=12)
+            if r.status_code == 200:
+                return r.json()
+            log(f"[Signals] YouTube key {endpoint} HTTP {r.status_code}")
+        except Exception as e:
+            log(f"[Signals] YouTube key {endpoint} skipped: {redact(e)[:100]}")
+    return None
+
+
+def fetch_youtube_space_trends():
+    """Fetches trending & viral space videos/Shorts from YouTube Data API v3 + top space creator feeds."""
+    items, seen = [], set()
+
+    # 1. Official YouTube Trending (Science & Technology = category 28) across IN and US
+    for region in ("IN", "US"):
+        data = _yt_api_get(
+            "videos",
+            {
+                "part": "snippet,statistics",
+                "chart": "mostPopular",
+                "videoCategoryId": "28",
+                "regionCode": region,
+                "maxResults": 25,
+            },
+        )
+        for v in (data or {}).get("items", []):
+            vid = v.get("id", "")
+            snip = v.get("snippet") or {}
+            title = (snip.get("title") or "").strip()
+            desc = (snip.get("description") or "")[:200]
+            if not title or vid in seen or not SPACE_SIGNAL_RX.search(f"{title} {desc}"):
+                continue
+            seen.add(vid)
+            views = int((v.get("statistics") or {}).get("viewCount", 0) or 0)
+            items.append({
+                "title": title,
+                "channel": snip.get("channelTitle", ""),
+                "views": views,
+                "url": f"{URL_YOUTUBE}/watch?v={vid}",
+                "tag": f"YT Trending ({region})",
+            })
+
+    # 2. High-view viral space videos/Shorts from the last 7 days
+    since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    sdata = _yt_api_get(
+        "search",
+        {
+            "part": "snippet",
+            "type": "video",
+            "order": "viewCount",
+            "publishedAfter": since,
+            "q": "space OR astronomy OR NASA OR ISRO OR black hole",
+            "maxResults": 15,
+        },
+    )
+    for v in (sdata or {}).get("items", []):
+        vid = (v.get("id") or {}).get("videoId", "")
+        snip = v.get("snippet") or {}
+        title = (snip.get("title") or "").strip()
+        if not title or vid in seen or not SPACE_SIGNAL_RX.search(title):
+            continue
+        seen.add(vid)
+        items.append({
+            "title": title,
+            "channel": snip.get("channelTitle", ""),
+            "views": 0,
+            "url": f"{URL_YOUTUBE}/watch?v={vid}",
+            "tag": "YT Viral 7d",
+        })
+
+    # 3. Zero-quota RSS fallback from top viral space YouTube channels
+    if len(items) < 6:
+        ns = {"atom": "http://www.w3.org/2005/Atom"}
+        for cname, cid in rotated(YT_SPACE_CHANNELS)[:4]:
+            try:
+                r = http_get(f"{URL_YOUTUBE}/feeds/videos.xml", params={"channel_id": cid}, timeout=10)
+                if r.status_code != 200:
+                    continue
+                root = ET.fromstring(r.content)
+                for entry in root.findall("atom:entry", ns)[:3]:
+                    title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
+                    link_el = entry.find("atom:link", ns)
+                    href = link_el.attrib.get("href", "") if link_el is not None else ""
+                    if title and href not in seen:
+                        seen.add(href)
+                        items.append({
+                            "title": title,
+                            "channel": cname,
+                            "views": 0,
+                            "url": href,
+                            "tag": "YT Space Creator",
+                        })
+            except Exception:
+                continue
+
+    items.sort(key=lambda x: x.get("views", 0), reverse=True)
+    return items[:15]
+
+
+def fetch_instagram_space_trends():
+    """
+    Fetches top-performing Instagram Reels/posts via Graph API hashtag top_media.
+    Uses 3 rotating hashtags/day (<= 21 unique tags/week, safely inside Meta's 30/7d limit).
+    """
+    if not (IG_USER_ID and IG_ACCESS_TOKEN):
+        return []
+    graph_root, _ = ig_roots()
+    reels, seen = [], set()
+
+    for tag in rotated(IG_SPACE_HASHTAGS)[:3]:
+        try:
+            sr = http_get(
+                f"{graph_root}/{IG_API_VERSION}/ig_hashtag_search",
+                params={"user_id": IG_USER_ID, "q": tag, "access_token": IG_ACCESS_TOKEN},
+                timeout=12,
+            )
+            sdata = sr.json() if sr.status_code == 200 else {}
+            hid = ((sdata.get("data") or [{}])[0]).get("id")
+            if not hid:
+                err_msg = ((sr.json().get("error") or {}).get("message") or f"HTTP {sr.status_code}")
+                log(f"[Signals] IG hashtag search skipped ({redact(err_msg)[:100]})")
+                break
+
+            mr = http_get(
+                f"{graph_root}/{IG_API_VERSION}/{hid}/top_media",
+                params={
+                    "user_id": IG_USER_ID,
+                    "fields": "id,caption,media_type,like_count,comments_count,permalink",
+                    "limit": 12,
+                    "access_token": IG_ACCESS_TOKEN,
+                },
+                timeout=12,
+            )
+            if mr.status_code != 200:
+                continue
+            for post in mr.json().get("data", []):
+                pid = post.get("id")
+                cap = re.sub(r"#\w+", "", post.get("caption") or "").strip()
+                cap = re.sub(r"\s+", " ", cap)[:180]
+                if not cap or pid in seen or not SPACE_SIGNAL_RX.search(cap):
+                    continue
+                seen.add(pid)
+                likes = int(post.get("like_count", 0) or 0)
+                comments = int(post.get("comments_count", 0) or 0)
+                is_reel = post.get("media_type") == "VIDEO"
+                score = (likes + comments * 3) * (1.5 if is_reel else 1.0)
+                reels.append({
+                    "hook_caption": cap,
+                    "hashtag": f"#{tag}",
+                    "media_type": post.get("media_type", ""),
+                    "engagement": likes + comments,
+                    "permalink": post.get("permalink", ""),
+                    "_rank": score,
+                })
+        except Exception as e:
+            log(f"[Signals] IG trends skipped: {redact(e)[:100]}")
+            break
+
+    reels.sort(key=lambda x: x.pop("_rank", 0), reverse=True)
+    return reels[:12]
 
 
 def fetch_rss_headlines():
@@ -697,57 +888,13 @@ def fetch_hn_space():
     return [{"title": f"{t} ({p} pts)", "link": u, "source": "Hacker News"} for p, t, u in ranked]
 
 
-def fetch_google_trends():
-    """Fetches daily Google Trends and surfaces any trending space/astronomy searches first."""
-    space_items, general_items = [], []
-    for geo in ("IN", "US", "GB"):
-        try:
-            r = http_get(f"{URL_TRENDS}/trending/rss", params={"geo": geo}, timeout=10)
-            root = ET.fromstring(r.content)
-            for it in root.findall(".//item")[:20]:
-                title = (it.findtext("title") or "").strip()
-                traffic = ""
-                for child in it:
-                    if child.tag.endswith("approx_traffic"):
-                        traffic = (child.text or "").strip()
-                if not title:
-                    continue
-                label = f"{title} [{geo} {traffic}]".strip()
-                if SPACE_SIGNAL_RX.search(title):
-                    space_items.append(label)
-                else:
-                    general_items.append(label)
-        except Exception:
-            continue
-    return {"space": space_items[:15], "general": general_items[:15]}
-
-
-def fetch_wikipedia_top():
-    """Fetches top viewed English Wikipedia articles and filters for space/science topics."""
-    bad_prefix = ("Main_Page", "Special:", "Wikipedia:", "Portal:", "Help:", "File:", "Category:", "Talk:", "-")
-    for back in (1, 2):
-        try:
-            d = datetime.now(timezone.utc) - timedelta(days=back)
-            url = f"{URL_WIKIMEDIA}/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{d:%Y}/{d:%m}/{d:%d}"
-            r = http_get(url, timeout=12)
-            if r.status_code != 200:
-                continue
-            arts = r.json()["items"][0]["articles"]
-            clean = [a["article"].replace("_", " ") for a in arts if not a["article"].startswith(bad_prefix)]
-            space_wiki = [t for t in clean if SPACE_SIGNAL_RX.search(t)]
-            return {"space": space_wiki[:20], "all_count": len(clean[:100])}
-        except Exception:
-            continue
-    return {"space": [], "all_count": 0}
-
-
 def gather_signals():
-    """Gathers live public space news and trending searches without touching Gemini quota."""
+    """Gathers live Instagram, YouTube, Space RSS, and Hacker News signals without using Gemini quota."""
     jobs = {
+        "instagram": fetch_instagram_space_trends,
+        "youtube": fetch_youtube_space_trends,
         "headlines": fetch_rss_headlines,
         "hn": fetch_hn_space,
-        "trends": fetch_google_trends,
-        "wiki": fetch_wikipedia_top,
     }
     results = {}
     with ThreadPoolExecutor(max_workers=4) as ex:
@@ -757,21 +904,20 @@ def gather_signals():
                 results[k] = f.result(timeout=60)
             except Exception as e:
                 log(f"[Signals] {k} failed: {redact(e)[:120]}")
-                results[k] = {} if k in ("trends", "wiki") else []
+                results[k] = []
 
-    trends_obj = results.get("trends") if isinstance(results.get("trends"), dict) else {"space": [], "general": []}
-    wiki_obj = results.get("wiki") if isinstance(results.get("wiki"), dict) else {"space": [], "all_count": 0}
-
+    ig_list = results.get("instagram") or []
+    yt_list = results.get("youtube") or []
     log(
-        f"[Signals] headlines={len(results.get('headlines') or [])}, "
-        f"hn={len(results.get('hn') or [])}, "
-        f"space_trends={len(trends_obj.get('space') or [])}, "
-        f"space_wiki={len(wiki_obj.get('space') or [])}"
+        f"[Signals] instagram={len(ig_list)}, "
+        f"youtube={len(yt_list)}, "
+        f"headlines={len(results.get('headlines') or [])}, "
+        f"hn={len(results.get('hn') or [])}"
     )
-    if trends_obj.get("space"):
-        log(f"[Signals] Trending space searches: {', '.join(trends_obj['space'][:5])}")
-    if wiki_obj.get("space"):
-        log(f"[Signals] Trending Wikipedia space pages: {', '.join(wiki_obj['space'][:5])}")
+    if ig_list:
+        log(f"[Signals] Top IG space reels: {', '.join(x['hook_caption'][:45] for x in ig_list[:3])}")
+    if yt_list:
+        log(f"[Signals] Top YT space trends: {', '.join(x['title'][:45] for x in yt_list[:3])}")
     return results
 
 
@@ -966,10 +1112,10 @@ def call_gemini_json(prompt):
 
 
 # ==========================================================================================
-# 5. STORYBOARD & VIRAL TREND SELECTION
+# 5. STORYBOARD & VIRAL INSTA / YT TREND SELECTION
 # ==========================================================================================
 ARCHETYPES = [
-    "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -1209,7 +1355,7 @@ def make_local_fallback_script(history, signals):
             "slug": "venus-rotation-longer-than-year",
             "subject": "venus",
             "phenomenon": "Venus sidereal rotation takes longer than its orbital year",
-            "url": "https://science.nasa.gov/venus/",
+            "url": "[https://science.nasa.gov/venus/](https://science.nasa.gov/venus/)",
             "facts": [
                 "Venus पर एक दिन उसके पूरे एक साल से भी लंबा होता है।",
                 "अपनी axis पर एक rotation पूरा करने में Venus को 243 Earth days लगते हैं।",
@@ -1237,7 +1383,7 @@ def make_local_fallback_script(history, signals):
             "slug": "bootes-void-cosmic-nothingness",
             "subject": "bootes void",
             "phenomenon": "A colossal 330 million light-year cosmic void with almost no galaxies",
-            "url": "https://science.nasa.gov/universe/",
+            "url": "[https://science.nasa.gov/universe/](https://science.nasa.gov/universe/)",
             "facts": [
                 "Universe में एक जगह ऐसी है जो 330 million light-years तक लगभग खाली है।",
                 "इसे Boötes Void कहते हैं, और यह space का सबसे eerie region है।",
@@ -1265,7 +1411,7 @@ def make_local_fallback_script(history, signals):
             "slug": "neutron-star-extreme-density",
             "subject": "neutron star",
             "phenomenon": "Extreme degenerate matter density inside collapsed stellar cores",
-            "url": "https://science.nasa.gov/universe/stars/neutron-stars/",
+            "url": "[https://science.nasa.gov/universe/stars/neutron-stars/](https://science.nasa.gov/universe/stars/neutron-stars/)",
             "facts": [
                 "एक neutron star का सिर्फ एक चम्मच matter Mount Everest से भारी होता है।",
                 "जब एक massive star supernova में explode होता है तो उसका core collapse कर जाता है।",
@@ -1293,7 +1439,7 @@ def make_local_fallback_script(history, signals):
             "slug": "rogue-planets-without-star",
             "subject": "rogue planet",
             "phenomenon": "Free-floating planetary-mass objects ejected from star systems",
-            "url": "https://science.nasa.gov/exoplanets/",
+            "url": "[https://science.nasa.gov/exoplanets/](https://science.nasa.gov/exoplanets/)",
             "facts": [
                 "Milky Way में billions ऐसे planets हैं जिनका कोई Sun ही नहीं है।",
                 "इन्हें rogue planets कहते हैं, जो eternal darkness में अकेले drift करते हैं।",
@@ -1321,7 +1467,7 @@ def make_local_fallback_script(history, signals):
             "slug": "magnetar-extreme-magnetic-field",
             "subject": "magnetar",
             "phenomenon": "Ultramagnetic neutron stars with 10^15 Gauss magnetic fields",
-            "url": "https://science.nasa.gov/universe/",
+            "url": "[https://science.nasa.gov/universe/](https://science.nasa.gov/universe/)",
             "facts": [
                 "Universe का सबसे powerful magnet एक star है जिसे magnetar कहते हैं।",
                 "इसकी magnetic field Earth से एक quadrillion गुना ज़्यादा strong होती है।",
@@ -1349,7 +1495,7 @@ def make_local_fallback_script(history, signals):
             "slug": "ton-618-ultramassive-black-hole",
             "subject": "ton 618",
             "phenomenon": "Ultramassive quasar black hole with 66 billion solar masses",
-            "url": "https://science.nasa.gov/universe/black-holes/",
+            "url": "[https://science.nasa.gov/universe/black-holes/](https://science.nasa.gov/universe/black-holes/)",
             "facts": [
                 "TON 618 इतना विशाल black hole है कि हमारा पूरा solar system इसके अंदर समा जाए।",
                 "इसका mass हमारे Sun से 66 billion गुना ज़्यादा है।",
@@ -1377,7 +1523,7 @@ def make_local_fallback_script(history, signals):
             "slug": "europa-subsurface-ocean-water",
             "subject": "europa",
             "phenomenon": "Subsurface liquid ocean beneath Jupiter moon Europa's ice shell",
-            "url": "https://europa.nasa.gov/",
+            "url": "[https://europa.nasa.gov/](https://europa.nasa.gov/)",
             "facts": [
                 "Jupiter के moon Europa पर Earth के सभी oceans से दोगुना पानी मौजूद है।",
                 "लेकिन यह सारा पानी 15 से 25 kilometers मोटी ice shell के नीचे छिपा है।",
@@ -1405,7 +1551,7 @@ def make_local_fallback_script(history, signals):
             "slug": "saturn-hexagon-polar-storm",
             "subject": "hexagon storm",
             "phenomenon": "Persistent hexagonal jet stream around Saturn's north pole",
-            "url": "https://science.nasa.gov/saturn/",
+            "url": "[https://science.nasa.gov/saturn/](https://science.nasa.gov/saturn/)",
             "facts": [
                 "Saturn के north pole पर एक giant storm है जिसका shape exact hexagon जैसा है।",
                 "इस six-sided hurricane की हर एक side करीब 14,500 kilometers लंबी है।",
@@ -1433,7 +1579,7 @@ def make_local_fallback_script(history, signals):
             "slug": "io-jupiter-volcanic-lava-moon",
             "subject": "io",
             "phenomenon": "Tidal heating driving over 400 active volcanoes on Jupiter's moon Io",
-            "url": "https://science.nasa.gov/jupiter/moons/io/",
+            "url": "[https://science.nasa.gov/jupiter/moons/io/](https://science.nasa.gov/jupiter/moons/io/)",
             "facts": [
                 "Jupiter का moon Io हमारे solar system की सबसे volcanic जगह है।",
                 "यहां पानी की lakes नहीं, बल्कि उबलते हुए molten lava के oceans हैं।",
@@ -1461,7 +1607,7 @@ def make_local_fallback_script(history, signals):
             "slug": "time-dilation-near-black-hole",
             "subject": "time dilation",
             "phenomenon": "Gravitational time dilation predicted by Einstein's General Relativity",
-            "url": "https://science.nasa.gov/universe/black-holes/",
+            "url": "[https://science.nasa.gov/universe/black-holes/](https://science.nasa.gov/universe/black-holes/)",
             "facts": [
                 "Black hole के पास समय सच में धीमा हो जाता है, और यह कोई movie trick नहीं है।",
                 "Einstein की General Relativity बताती है कि mass spacetime को bend करता है।",
@@ -1489,7 +1635,7 @@ def make_local_fallback_script(history, signals):
             "slug": "voyager-1-interstellar-space-signal",
             "subject": "voyager",
             "phenomenon": "Humanity's farthest spacecraft communicating across 24 billion kilometers",
-            "url": "https://voyager.jpl.nasa.gov/",
+            "url": "[https://voyager.jpl.nasa.gov/](https://voyager.jpl.nasa.gov/)",
             "facts": [
                 "1977 में launch हुआ Voyager 1 आज भी 24 billion kilometers दूर से Earth को signal भेज रहा है।",
                 "यह human history का पहला object है जो Sun के heliosphere को पार कर चुका है।",
@@ -1517,7 +1663,7 @@ def make_local_fallback_script(history, signals):
             "slug": "stephenson-2-18-largest-star",
             "subject": "stephenson 2-18",
             "phenomenon": "Extreme red supergiant star with radius over 2,150 times the Sun",
-            "url": "https://science.nasa.gov/universe/stars/",
+            "url": "[https://science.nasa.gov/universe/stars/](https://science.nasa.gov/universe/stars/)",
             "facts": [
                 "हमारा Sun Earth से 1.3 million गुना बड़ा है, फिर भी एक star के सामने धूल जैसा है।",
                 "इसका नाम Stephenson 2-18 है, जो known universe के सबसे बड़े stars में से एक है।",
@@ -1622,11 +1768,31 @@ def build_script(history, signals):
     archetype = choose_archetype(history)
     log(f"   Archetype: {archetype[:70]}")
 
-    headlines = (signals.get("headlines") or [])[:32]
-    hn = (signals.get("hn") or [])[:10]
-    trends_obj = signals.get("trends") if isinstance(signals.get("trends"), dict) else {"space": [], "general": []}
-    wiki_obj = signals.get("wiki") if isinstance(signals.get("wiki"), dict) else {"space": [], "all_count": 0}
+    ig_trends = (signals.get("instagram") or [])[:12]
+    yt_trends = (signals.get("youtube") or [])[:12]
+    headlines = (signals.get("headlines") or [])[:25]
+    hn = (signals.get("hn") or [])[:8]
 
+    ig_live = [
+        {
+            "id": f"IG{idx}",
+            "caption": x.get("hook_caption", ""),
+            "hashtag": x.get("hashtag", ""),
+            "media_type": x.get("media_type", ""),
+            "engagement": x.get("engagement", 0),
+        }
+        for idx, x in enumerate(ig_trends)
+    ]
+    yt_live = [
+        {
+            "id": f"YT{idx}",
+            "title": x.get("title", ""),
+            "channel": x.get("channel", ""),
+            "views": x.get("views", 0),
+            "url": x.get("url", ""),
+        }
+        for idx, x in enumerate(yt_trends)
+    ]
     live = [
         {"id": f"H{idx}", "title": h.get("title", ""), "source": h.get("source", ""), "url": h.get("link", "")}
         for idx, h in enumerate(headlines)
@@ -1635,29 +1801,33 @@ def build_script(history, signals):
 
     def make_prompt(extra_avoid=""):
         return f"""
-You are the creative director for a viral faceless Space & Astrophysics Instagram Reels / YouTube Shorts channel
-for Indian Gen-Z & millennial viewers (25-35 seconds, 8 scenes).
+You are the creative director and viral scriptwriter for a high-retention faceless Space & Astrophysics
+Instagram Reels / YouTube Shorts channel built for Indian Gen-Z & millennial viewers ({NUM_SCENES} scenes, 25-35s total).
 DATE: {datetime.now(timezone.utc):%A, %d %B %Y}
 
-PRIMARY GOAL - TRENDING & VIRAL:
-1. Pick ONE high-curiosity, factually accurate space topic that is TRENDING RIGHT NOW.
-   - Strongly prioritize a fresh, exciting story from [LIVE SPACE HEADLINES], [TRENDING SPACE SEARCHES],
-     [TRENDING WIKIPEDIA SPACE PAGES], or [HACKER NEWS SPACE] below!
-   - Put the exact ID (e.g. "H0", "H3") in "anchor" when based on a live headline, or "trending" if from trends/wiki.
-   - Only use an evergreen topic if every single live item below is already in RECENTLY COVERED.
-2. Make the hook impossible to scroll past in the first 1.5 seconds (shocking fact, contradiction, scale, or stake).
+PRIMARY GOAL - RIDE WHAT IS TRENDING ON INSTAGRAM & YOUTUBE RIGHT NOW:
+1. Pick ONE high-curiosity, factually accurate space topic from the live social trend feeds below in this strict priority order:
+   - FIRST priority: [TRENDING INSTAGRAM SPACE REELS] ("IG0", "IG1"...) or [TRENDING YOUTUBE SPACE VIDEOS] ("YT0", "YT1"...) — show viewers the exact space discovery, cosmic event, or mind-bending phenomenon blowing up on Insta/YT right now.
+   - BACKUP ONLY (if IG & YT blocks are empty or every item in them is already in [RECENTLY COVERED]): pick the single highest-curiosity story from [LIVE SPACE HEADLINES] ("H0"...) or [HACKER NEWS SPACE].
+   - You have NO external internet access beyond these blocks; NEVER invent fake trends or unverified numbers.
+   - Put the exact ID ("IG0", "YT0", or "H0") in "anchor".
+2. GEN-Z SCROLL-STOPPING 2.5-SECOND HOOK (CRITICAL):
+   - Goal is maximum retention, shares, and saves among Indian Gen-Z viewers.
+   - "on_screen_hook" (2-5 ALL-CAPS English words) + Scene 1 narration MUST hit like a pattern-interrupt in the first 2.5 seconds (an insane scale comparison, counterintuitive physics twist, or existential "what if").
+   - BANNED openings: never start with "Aaj hum baat karenge", "Kya aap jaante hain", "Did you know", or slow textbook intros.
+   - End Scene {NUM_SCENES} with a sharp loop or brain-melting question that forces comments and rewatches.
 
-[LIVE SPACE HEADLINES]:
-{json.dumps(live, ensure_ascii=False)[:9500]}
+[TRENDING INSTAGRAM SPACE REELS]:
+{json.dumps(ig_live, ensure_ascii=False)[:3000]}
 
-[TRENDING SPACE SEARCHES (Google Trends)]:
-{json.dumps(trends_obj.get("space") or [], ensure_ascii=False)[:1000]}
+[TRENDING YOUTUBE SPACE VIDEOS]:
+{json.dumps(yt_live, ensure_ascii=False)[:3500]}
 
-[TRENDING WIKIPEDIA SPACE PAGES]:
-{json.dumps(wiki_obj.get("space") or [], ensure_ascii=False)[:1000]}
+[BACKUP - LIVE SPACE HEADLINES]:
+{json.dumps(live, ensure_ascii=False)[:5500]}
 
-[HACKER NEWS SPACE]:
-{json.dumps([x.get("title", "") for x in hn], ensure_ascii=False)[:1500]}
+[BACKUP - HACKER NEWS SPACE]:
+{json.dumps([x.get("title", "") for x in hn], ensure_ascii=False)[:1000]}
 
 [RECENTLY COVERED - NEVER REPEAT ANY OF THESE SUBJECTS OR PHENOMENA]:
 {recent[:5000]}
@@ -1665,18 +1835,18 @@ PRIMARY GOAL - TRENDING & VIRAL:
 
 [SECONDARY ARCHETYPE INSPIRATION]: {archetype}
 
-NARRATION STYLE (CRITICAL):
-- Natural spoken Hinglish just like an Indian Gen-Z science creator talking to a friend!
-- Write Hindi sentence flow in Devanagari, while keeping normal English words in Latin script:
-  e.g., planet, black hole, orbit, gravity, telescope, NASA, ISRO, mission, galaxy, asteroid, speed, energy, light-years.
-- Do NOT translate common English words into stiff textbook Hindi, and do NOT force any artificial percentage.
-- Keep each scene's narration punchy (6-12 words per scene, ~60-80 words total across all {NUM_SCENES} scenes) so
-  the voice-over naturally lands between 24 and 34 seconds without needing speed changes.
+GEN-Z HINGLISH NARRATION STYLE & EXAMPLES (CRITICAL):
+- Sound like a sharp, high-energy Indian Gen-Z science creator dropping an insane realization to a friend—fast, crisp, zero cringe, zero stiff textbook Hindi.
+- Write Hindi sentence flow in Devanagari, keeping standard English science/tech words in Latin script:
+  e.g., planet, black hole, orbit, gravity, telescope, NASA, ISRO, mission, galaxy, asteroid, speed, energy, light-years, signal.
+- Good Gen-Z hook examples (match this energy, do NOT copy these topics):
+  * Hook: "THIS PLANET RAINS GLASS" -> Scene 1: "एक ऐसा exoplanet है जहां बारिश पानी की नहीं, पिघले हुए glass की होती है।"
+  * Hook: "NASA FOUND A MISSING STAR" -> Scene 1: "Scientists ने एक giant star को track किया, और अगले ही साल वो बिना supernova के गायब हो गया।"
+- Keep each scene punchy (6-12 words per scene, ~60-80 words total across all {NUM_SCENES} scenes) so voice-over lands naturally between 24 and 34 seconds without speed distortion.
 
-VISUALS RULE (CRITICAL):
-- Every scene MUST show REAL space footage or astronomy photography ("media": "video" or "image").
-- Do NOT use "diagram" unless strictly unavoidable; give concrete, searchable English "search_queries" for real
-  NASA / Pixabay / Pexels space footage (e.g. "sagittarius a black hole", "solar flare sun", "andromeda galaxy").
+VISUALS RULE (CRITICAL FOR REAL FOOTAGE MATCHING):
+- Every scene MUST use real space footage or astronomy photography ("media": "video" or "image", never "diagram").
+- Keep "subject" and "search_queries" concrete and physical (e.g., "sagittarius a black hole", "solar flare sun", "andromeda galaxy", "jwst nebula")—NEVER put abstract hype words like "viral", "aesthetic", "genz", "mystery", or "fear" in "subject" or "search_queries".
 
 Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
 {{
@@ -1685,19 +1855,19 @@ Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
   "canonical_subject": "specific named object / phenomenon in English",
   "phenomenon": "one-line physical mechanism",
   "key_entities": ["named objects"],
-  "angle": "why this is viral today",
-  "anchor": "H0 or trending or evergreen",
-  "score": 8.8,
-  "key_facts": ["verified facts from the headline/science"],
-  "sources": ["source URL from headlines if used"],
+  "angle": "why this hooks Gen-Z viewers on Insta & YT today",
+  "anchor": "IG0 or YT0 or H0",
+  "score": 9.0,
+  "key_facts": ["verified facts from the trend/science"],
+  "sources": ["source URL if used"],
   "on_screen_hook": "2-5 POWERFUL ENGLISH WORDS",
-  "instagram_caption": "Roman-script Hinglish hook + save-worthy fact + comment question + 5 hashtags",
+  "instagram_caption": "Roman-script Gen-Z Hinglish hook + save-worthy fact + comment bait question + 5 hashtags",
   "scenes": [{{
-    "narration": "natural Hinglish (Devanagari Hindi + Latin English science terms, 6-12 words)",
+    "narration": "natural Gen-Z Hinglish (Devanagari Hindi + Latin English science terms, 6-12 words)",
     "caption_en": "short punchy English caption matching this line (3-7 words)",
     "purpose": "hook / stakes / reveal / rehook / payoff / loop",
     "fact_ref": "source or fact ref",
-    "subject": "one named visual subject in English",
+    "subject": "one concrete named visual subject in English",
     "visual_concept": "real space footage/image shown for this line",
     "visual_keywords": ["2-5 English space keywords"],
     "search_queries": ["2-3 concrete English queries for NASA/Pixabay/Pexels"],
@@ -1705,7 +1875,6 @@ Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
   }}]
 }}
 """
-
     avoid_note = ""
     for attempt in range(2):
         try:
@@ -1716,12 +1885,24 @@ Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
 
             headline_anchor = str(raw.get("anchor") or "")
             src = list(clean.get("sources") or [])
-            m = re.search(r"H(\d+)", headline_anchor)
-            if m:
-                idx = int(m.group(1))
-                if 0 <= idx < len(headlines) and headlines[idx].get("link"):
+            m_ig = re.search(r"IG(\d+)", headline_anchor)
+            m_yt = re.search(r"YT(\d+)", headline_anchor)
+            m_h = re.search(r"H(\d+)", headline_anchor)
+            if m_ig and 0 <= int(m_ig.group(1)) < len(ig_trends):
+                idx = int(m_ig.group(1))
+                if ig_trends[idx].get("permalink"):
+                    src.append(ig_trends[idx]["permalink"])
+                headline_anchor = f"IG{idx}: {ig_trends[idx]['hook_caption'][:70]}"
+            elif m_yt and 0 <= int(m_yt.group(1)) < len(yt_trends):
+                idx = int(m_yt.group(1))
+                if yt_trends[idx].get("url"):
+                    src.append(yt_trends[idx]["url"])
+                headline_anchor = f"YT{idx}: {yt_trends[idx]['title']}"
+            elif m_h and 0 <= int(m_h.group(1)) < len(headlines):
+                idx = int(m_h.group(1))
+                if headlines[idx].get("link"):
                     src.append(headlines[idx]["link"])
-                    headline_anchor = f"H{idx}: {headlines[idx]['title']}"
+                headline_anchor = f"H{idx}: {headlines[idx]['title']}"
             clean["sources"] = list(dict.fromkeys(src))[:12]
 
             concept = {
@@ -1743,7 +1924,7 @@ Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
                 log(f"[Scout] Candidate '{clean['topic_title']}' clashed with history ({dup}); retrying once...")
                 avoid_note = (
                     f"\nIMPORTANT: Your previous choice '{clean['topic_title']}' was rejected because it overlaps "
-                    f"with '{dup}'. Choose a COMPLETELY DIFFERENT live headline from the list above!"
+                    f"with '{dup}'. Choose a COMPLETELY DIFFERENT trending item from the lists above!"
                 )
                 continue
 
@@ -3304,7 +3485,7 @@ def preflight_instagram():
 
 
 def stage_video_public_url(video_path):
-    headers = {"User-Agent": "SpaceReelsAgent/5.0"}
+    headers = {"User-Agent": "SpaceReelsAgent/6.0"}
     try:
         with open(video_path, "rb") as f:
             res = requests.post(
@@ -3722,10 +3903,10 @@ def main():
         else:
             log("AUTO_PUBLISH_IG=false -> DRY RUN (render only; nothing is uploaded).")
 
-        log("1. Gathering live trend signals...")
+        log("1. Gathering live Instagram & YouTube space trends...")
         signals = gather_signals()
 
-        log("2. Topic + Hinglish storyboard...")
+        log("2. Topic + Gen-Z Hinglish storyboard...")
         discover_models()
         script, concept, archetype = build_script(history, signals)
         scenes = script["scenes"]
@@ -4009,8 +4190,56 @@ def run_self_tests():
             self.assertEqual(len(repaired["scenes"]), NUM_SCENES)
             self.assertNotEqual(repaired["scenes"][-1]["narration"], repaired["scenes"][-2]["narration"])
 
+        def test_07_ig_and_yt_trend_anchors_and_no_wiki_google_trends(self):
+            global GEMINI_EXHAUSTED, GEMINI_KEYS, GEMINI_MODELS, _send_gemini, LOCKED_COMBO
+            self.assertFalse("fetch_google_trends" in globals())
+            self.assertFalse("fetch_wikipedia_top" in globals())
+            orig_keys, orig_models = GEMINI_KEYS, GEMINI_MODELS
+            orig_send, orig_locked, orig_exh = _send_gemini, LOCKED_COMBO, GEMINI_EXHAUSTED
+            seen_prompts = []
+            try:
+                GEMINI_KEYS = ["key1"]
+                GEMINI_MODELS = ["m1"]
+                FAILED_COMBOS.clear()
+                DEAD_MODELS.clear()
+                LOCKED_COMBO = None
+                GEMINI_EXHAUSTED = False
+
+                def fake_send(model, key, prompt, json_mode=True, timeout=150):
+                    seen_prompts.append(prompt)
+                    demo = _demo_script(NUM_SCENES)
+                    demo["anchor"] = "IG0"
+                    return {"candidates": [{"content": {"parts": [{"text": json.dumps(demo)}]}}]}
+
+                _send_gemini = fake_send
+                signals = {
+                    "instagram": [{
+                        "hook_caption": "Mercury is shrinking faster than scientists thought",
+                        "hashtag": "#space",
+                        "media_type": "VIDEO",
+                        "engagement": 45000,
+                        "permalink": "[https://www.instagram.com/reel/demo123/](https://www.instagram.com/reel/demo123/)",
+                    }],
+                    "youtube": [{
+                        "title": "JWST Just Spotted Something Impossible",
+                        "channel": "Astrum",
+                        "views": 900000,
+                        "url": "[https://www.youtube.com/watch?v=demo456](https://www.youtube.com/watch?v=demo456)",
+                    }],
+                    "headlines": [],
+                    "hn": [],
+                }
+                script, concept, _ = build_script(_empty_history(), signals)
+                self.assertIn("TRENDING INSTAGRAM SPACE REELS", seen_prompts[0])
+                self.assertIn("TRENDING YOUTUBE SPACE VIDEOS", seen_prompts[0])
+                self.assertTrue(concept["anchor"].startswith("IG0:"))
+                self.assertIn("[https://www.instagram.com/reel/demo123/](https://www.instagram.com/reel/demo123/)", script["sources"])
+            finally:
+                GEMINI_KEYS, GEMINI_MODELS = orig_keys, orig_models
+                _send_gemini, LOCKED_COMBO, GEMINI_EXHAUSTED = orig_send, orig_locked, orig_exh
+
         @unittest.skipUnless(has_ffmpeg, "ffmpeg/ffprobe not installed in this environment")
-        def test_07_audio_and_render_pipeline(self):
+        def test_08_audio_and_render_pipeline(self):
             global TTS_ENGINE
             TTS_ENGINE = _synthetic_tts
             clean, _ = check_script(_demo_script(NUM_SCENES))
