@@ -12,7 +12,8 @@
     "When Sunspots Collide: The Physics of Magnetic Annihilation",
     "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
     "Saturn Is Less Dense Than Water",
-    "NASA Just Captured the Sound of Solar Wind"
+    "NASA Just Captured the Sound of Solar Wind",
+    "What If Every Black Hole Is a New Universe?"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -26,7 +27,8 @@
     "colliding-sunspots-solar-flares",
     "jades-gs-z14-0-cosmic-dawn",
     "saturn-density-lower-than-water",
-    "parker-solar-probe-sounds-of-solar-wind"
+    "parker-solar-probe-sounds-of-solar-wind",
+    "black-hole-cosmology-baby-universes"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -114,7 +116,15 @@
     "pixabay_279624",
     "nasa_GSFC_20150630_SDO_m11908_ArchingEruption",
     "nasa_9259919",
-    "pixabay_31718"
+    "pixabay_31718",
+    "pixabay_153960",
+    "pixabay_288293",
+    "nasa_GSFC_20171208_Archive_e000259",
+    "pixabay_1358",
+    "pixabay_25265",
+    "pixabay_308989",
+    "nasa_KSC-08pd2180",
+    "pixabay_313918"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -128,7 +138,8 @@
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Latest Discovery Decoded (a cutting-edge finding and the implication most people miss)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)"
+    "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
   ],
   "posts": [
     {
@@ -238,6 +249,15 @@
       "anchor": "H0: APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
       "score": 9.4,
       "ig_media_id": "17978095388979501"
+    },
+    {
+      "time": "2026-12-06T12:48:28+00:00",
+      "topic": "What If Every Black Hole Is a New Universe?",
+      "slug": "black-hole-cosmology-baby-universes",
+      "hook": "BLACK HOLES ARE UNIVERSES",
+      "anchor": "YT1: What If Every Black Hole Is a New Universe?",
+      "score": 9.4,
+      "ig_media_id": "18086603063397473"
     }
   ],
   "entries": [
@@ -617,6 +637,44 @@
       "permalink": "https://www.instagram.com/reel/Dgmy7wtJWvI/",
       "yt_video_id": "mrMBpNOzwNQ",
       "yt_url": "https://www.youtube.com/shorts/mrMBpNOzwNQ"
+    },
+    {
+      "id": "2026-12-06T12:48:28+00:00-black-hole-cosmology-baby-universes",
+      "title": "What If Every Black Hole Is a New Universe?",
+      "slug": "black-hole-cosmology-baby-universes",
+      "canonical_subject": "black hole cosmology and cosmological natural selection",
+      "phenomenon": "Gravitational collapse inside an event horizon warping spacetime to trigger a new Big Bang and baby universe expansion",
+      "key_entities": [
+        "Black Hole",
+        "Event Horizon",
+        "Singularity",
+        "Big Bang",
+        "Multiverse"
+      ],
+      "angle": "Explores the mind-bending cosmological theory that our entire observable universe exists inside a black hole located in a parent cosmos.",
+      "date": "2026-12-06T12:48:28+00:00",
+      "hook": "BLACK HOLES ARE UNIVERSES",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+      "anchor": "YT1: What If Every Black Hole Is a New Universe?",
+      "score": 9.4,
+      "asset_ids": [
+        "pixabay_153960",
+        "pixabay_288293",
+        "nasa_GSFC_20171208_Archive_e000259",
+        "pixabay_1358",
+        "pixabay_25265",
+        "pixabay_308989",
+        "nasa_KSC-08pd2180",
+        "pixabay_313918"
+      ],
+      "sources": [
+        "https://www.youtube.com/shorts/O5X5d0LY-ko"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18086603063397473",
+      "permalink": "https://www.instagram.com/reel/Dgm46m5N6y3/",
+      "yt_video_id": "bRnLWTmi5Iw",
+      "yt_url": "https://www.youtube.com/shorts/bRnLWTmi5Iw"
     }
   ]
 }
