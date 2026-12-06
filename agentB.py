@@ -10,7 +10,7 @@ Pipeline (one Reel per run)
   2. Topic scout       : candidates scored for hook / curiosity / novelty / shareability / rewatch / visuals / freshness,
                          then a hard, code-enforced semantic de-duplication against ALL stored history.
   3. Storyboard        : complete Hinglish narration + English on-screen captions + per-scene visual plan,
-                         validated by code, polished by an editor pass and fact-checked BEFORE any media download.
+                         validated by code and polished by an editor pass BEFORE any media download.
   4. Voice             : per-scene edge-tts synthesis (Hindi male voice, default hi-IN-MadhurNeural), silence-trimmed,
                          checked for gaps, concatenated sample-exactly with a short fixed pause -> exact scene timings.
   5. Media             : candidates ranked by real metadata relevance to each scene's subject; unrelated footage is
@@ -33,6 +33,7 @@ import time
 import wave
 import array
 import asyncio
+import base64
 import shutil
 import hashlib
 import subprocess
@@ -107,11 +108,17 @@ IG_API_VERSION = env_clean("IG_API_VERSION", "v24.0") or "v24.0"
 IG_GRAPH_HOST = env_clean("IG_GRAPH_HOST", "graph.facebook.com") or "graph.facebook.com"
 AUTO_PUBLISH_IG = env_bool("AUTO_PUBLISH_IG", True)  # false => dry run (render only, nothing uploaded)
 
+# ---- YouTube Shorts (YouTube Data API v3). Runs only after Instagram confirms the publish. ----
+AUTO_PUBLISH_YT = env_bool("AUTO_PUBLISH_YT", False)  # true => also upload the same reel as a YouTube Short
+YT_PRIVACY = env_clean("YT_PRIVACY", "public").lower() or "public"  # public | unlisted | private
+YT_TOKEN_JSON = env_clean("YT_TOKEN_JSON")                    # OAuth token JSON (must contain refresh_token)
+YT_CLIENT_SECRETS_JSON = env_clean("YT_CLIENT_SECRETS_JSON")  # OAuth client JSON ("installed" or "web")
+
 HISTORY_FILE = env_clean("HISTORY_FILE", "history.json") or "history.json"
 HISTORY_RECORD_DRY_RUN = env_bool("HISTORY_RECORD_DRY_RUN", False)  # optional: remember dry-run topics as "dry_run"
 
 # ---- Voice (edge-tts, free). Hindi male by default; only Hindi or multilingual voices are accepted. ----
-DEFAULT_VOICE = "hi-IN-MadhurNeural"
+DEFAULT_VOICE = "en-AU-WilliamMultilingualNeural"
 VOICE = env_clean("TTS_VOICE", DEFAULT_VOICE) or DEFAULT_VOICE
 VOICE_FALLBACKS = env_list("TTS_VOICE_FALLBACKS")  # optional extra Hindi / multilingual male voices
 _rate = env_clean("TTS_RATE", "+4%")
@@ -125,8 +132,6 @@ TTS_PITCH = _pitch if re.fullmatch(r"[+-]\d{1,2}Hz", _pitch) else "-2Hz"
 GEMINI_MODELS = env_list("GEMINI_MODELS") or [
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
-    "gemini-3.8-flash",
-    "gemini-4-hydrogen",
     "gemini-3.1-flash-lite",
     "gemini-3-flash-preview",
 ]
@@ -936,8 +941,7 @@ def scout_concepts(history, signals, archetype, avoid_note=""):
         "anchor": "H-number of the live signal it is based on, or 'evergreen'",
         "viral_angle": "why people stop, rewatch and share (1 sentence)",
         "opening_hook": "1.5-second opening idea (English)",
-        "key_facts": ["fact you are highly confident is true, with numbers"], "source_hints": ["agency/paper/mission"],
-        "factual_risk": False,
+        "key_facts": ["key fact, with numbers"], "source_hints": ["agency/paper/mission"],
         "hook_strength": 0, "curiosity_gap": 0, "novelty": 0, "shareability": 0, "rewatch_potential": 0,
         "visual_availability": 0, "freshness": 0}]}
     prompt = f"""
@@ -964,8 +968,7 @@ TASK: propose exactly 6 candidates.
   Do not force unrelated viral trends into space.
 - 3 evergreen wow-angles in the archetype focus with a twist few people know (anchor = "evergreen").
 RULES: real, evidence-based science only. A concrete named object/event/number beats a vague idea. No cliches.
-Every key fact must be something you are highly confident is TRUE and verifiable from NASA/ESA/peer-reviewed sources;
-speculation must be labelled as such; if unsure set factual_risk=true. Must be showable with real NASA/ESA imagery or
+Must be showable with real NASA/ESA imagery or
 honest diagrams. Score 1-10, be harsh, use the full range. freshness = how timely it is today.
 
 Return ONLY JSON in exactly this shape:
@@ -977,8 +980,6 @@ Return ONLY JSON in exactly this shape:
     for c in data.get("candidates", []):
         try:
             if not c.get("title") or not c.get("core_subject_slug"):
-                continue
-            if c.get("factual_risk") in (True, "true", "True"):
                 continue
             c["core_subject_slug"] = re.sub(r"[^a-z0-9-]+", "-", str(c["core_subject_slug"]).lower()).strip("-")
             c["canonical_subject"] = str(c.get("canonical_subject") or c["core_subject_slug"]).strip().lower()
@@ -1279,8 +1280,8 @@ def generate_hook_plan(concept, history):
         "spoken": "the reel's first spoken line, Hinglish (Devanagari + English science words), 4-12 words",
         "on_screen": "2-5 ENGLISH ALL-CAPS words shown in the first 2 seconds, no Devanagari",
         "mechanism": "which psychological trigger this uses, in 2-5 words",
-        "promise": "the exact thing the rest of the reel must reveal to pay this hook off (must be a verified fact)",
-        "scores": {"stop_power": 0, "curiosity": 0, "clarity": 0, "honesty": 0}}]}
+        "promise": "the exact thing the rest of the reel must reveal to pay this hook off",
+        "scores": {"stop_power": 0, "curiosity": 0, "clarity": 0}}]}
     prompt = f"""
 You are the best short-form hook writer in India. You have studied thousands of Instagram Reels that crossed a
 million views, and you know exactly what makes a thumb freeze in the first 1.5 seconds. Audience: Indian viewers
@@ -1291,7 +1292,7 @@ TOPIC
 - Canonical subject: {concept.get('canonical_subject')} | Phenomenon: {concept.get('phenomenon', '')}
 - Why people would care: {concept.get('viral_angle', '')}
 - Rough idea from the scout (improve it, do not just copy it): {concept.get('opening_hook', '')}
-- Verified facts (the ONLY facts a hook may rely on): {json.dumps(concept.get('key_facts', []), ensure_ascii=False)}
+- Key facts: {json.dumps(concept.get('key_facts', []), ensure_ascii=False)}
 
 TASK: invent 8 genuinely DIFFERENT opening lines for this reel. Each one must use a different psychological
 mechanism that you judge fits THIS topic. Mechanisms to draw from (these are mechanisms, never templates - do not
@@ -1306,8 +1307,7 @@ RULES FOR EVERY HOOK
 - 4-12 words, speakable in under 4 seconds. Natural spoken Hinglish: everyday Hindi in Devanagari, with English
   science words, names and numbers in Latin script.
 - It must open a LOOP: promise something the reel will really deliver, and never give the answer away.
-- 100% honest. Rely only on the verified facts above. Speculation must sound like speculation. A hook that the
-  reel cannot pay off is a failure, not a hook.
+- A hook that the reel cannot pay off is a failure, not a hook.
 - Concrete beats abstract: name the object, the number or the scene. No vague "mysterious secret" language.
 - Never start with a greeting, an introduction or a generic opener ("Did you know", "क्या आप जानते हैं",
   "Imagine", "Hello", "Welcome", "आज हम", "दोस्तों"). No ellipses, dashes or emojis.
@@ -1316,7 +1316,7 @@ RULES FOR EVERY HOOK
 - Do not echo the style or wording of these recent on-screen hooks: {json.dumps(recent, ensure_ascii=False) if recent else '(none yet)'}
 
 SCORING (1-10, be harsh, use the whole range): stop_power = would a bored scroller freeze?  curiosity = must they
-know the answer?  clarity = is it understood instantly?  honesty = is it fully backed by the verified facts?
+know the answer?  clarity = is it understood instantly?
 
 Return ONLY JSON in exactly this shape (8 items in "hooks"):
 {json.dumps(schema, indent=1, ensure_ascii=False)}
@@ -1345,9 +1345,7 @@ Return ONLY JSON in exactly this shape (8 items in "hooks"):
                     return float(sc.get(k, 0) or 0)
                 except (TypeError, ValueError):
                     return 0.0
-            if g("honesty") < 8:
-                continue
-            total = 0.40 * g("stop_power") + 0.30 * g("curiosity") + 0.15 * g("clarity") + 0.15 * g("honesty")
+            total = (0.40 * g("stop_power") + 0.30 * g("curiosity") + 0.15 * g("clarity")) / 0.85
             ranked.append({"spoken": spoken, "on_screen": on_screen, "mechanism": str(h.get("mechanism", ""))[:60],
                            "promise": str(h.get("promise", ""))[:240], "score": round(total, 2)})
         except Exception as e:
@@ -1390,7 +1388,7 @@ APPROVED CONCEPT
 - Title: {concept['title']}
 - Canonical subject: {concept.get('canonical_subject')}  | Phenomenon: {concept.get('phenomenon', '')}
 - Angle: {concept.get('viral_angle', '')}
-- Verified facts you may use (use NOTHING else as a factual claim): {json.dumps(concept.get('key_facts', []), ensure_ascii=False)}
+- Key facts to build the story from: {json.dumps(concept.get('key_facts', []), ensure_ascii=False)}
 - Source hints: {json.dumps(concept.get('source_hints', []) + concept.get('source_urls', []), ensure_ascii=False)}
 
 {hook_block}{prior}
@@ -1421,8 +1419,8 @@ WRITING CRAFT
 - Sound like a stunned person talking, not a narrator reading. Short punchy sentences mixed with a longer one for
   rhythm. Address the viewer directly (आप / तुम / हम) so the facts touch their life.
 - Be specific: exact numbers, named objects, named missions. At most one number per scene, spoken-friendly.
-- A relatable comparison (distance, time, size) is great ONLY when it is simple arithmetic from a verified fact and
-  you are certain it is correct. Otherwise skip it. Never invent numbers or discoveries.
+- A relatable comparison (distance, time, size) is great ONLY when it is simple arithmetic from a key fact.
+  Otherwise skip it. Never invent numbers or discoveries.
 - Pick the dominant emotion of this topic (awe, dread, disbelief, wonder) and escalate it. Make it feel
   new, not like a school lesson.
 - No filler, no intro, no outro, no "follow for more", no ellipses or dashes in narration.
@@ -1459,10 +1457,10 @@ def edit_script(script, concept, hook_plan=None):
     lock = ""
     if hook_plan:
         lock = (f"- Scene 1 is a locked, pre-approved hook ({json.dumps(hook_plan['spoken'], ensure_ascii=False)}) and "
-                f"on_screen_hook is {json.dumps(hook_plan['on_screen'])}. Keep both exactly; you may only change them if "
-                f"they are factually wrong. Make sure the rest of the reel pays off its promise.\n")
+                f"on_screen_hook is {json.dumps(hook_plan['on_screen'])}. Keep both exactly. "
+                f"Make sure the rest of the reel pays off its promise.\n")
     prompt = f"""
-You are a ruthless viral-retention editor and science fact-checker for Hinglish Instagram Reels. You know that
+You are a ruthless viral-retention editor for Hinglish Instagram Reels. You know that
 viewers decide in under 2 seconds and that most of them leave at the first boring or explanatory line. Review this
 storyboard as ONE connected story and return the SAME JSON shape, improved. Checklist - fix anything that fails:
 {lock}- HOOK: scene 1 stops the scroll in under 2 seconds, is concrete, opens a loop and does not answer it. If it does
@@ -1478,7 +1476,7 @@ storyboard as ONE connected story and return the SAME JSON shape, improved. Chec
 - CAPTION: line 1 is a curiosity-gap hook (it is the only line visible before "more"), then a save-worthy takeaway, then
   an easy opinion question, then exactly 5 hashtags, max 2 emojis, Roman-script Hinglish.
 - Narration sounds like natural spoken Hinglish (Hindi in Devanagari + common English science terms in Latin), not stiff.
-- No claim outside these verified facts: {json.dumps(concept.get('key_facts', []), ensure_ascii=False)}
+- Key facts of this reel: {json.dumps(concept.get('key_facts', []), ensure_ascii=False)}
 - Every visual_concept/search_query literally illustrates its own line and names the scene subject; replace any
   generic filler query (random galaxy, stars, earth) with a specific one or set media to "diagram".
 - caption_en, on_screen_hook and diagram labels are English only.
@@ -1488,38 +1486,6 @@ STORYBOARD:
 {json.dumps(slim, ensure_ascii=False)}
 """
     return call_gemini_json(prompt, temperature=0.6)
-
-
-def verify_script(script, concept):
-    """Fact-check pass. Uses free Google Search grounding when available, otherwise a strict self-check.
-    Returns (ok, problems, sources, mode)."""
-    lines = "\n".join(f"{s['index'] + 1}. {s['caption_en']} | {s['narration']}" for s in script["scenes"])
-    prompt = f"""Fact-check this short science script line by line. Topic: {script['topic_title']}.
-Lines (English meaning | Hinglish narration):
-{lines}
-Flag ONLY lines that state something false, unverifiable, exaggerated, outdated, or present speculation as fact.
-Return ONLY JSON: {{"verdict": "pass" or "fix", "problems": [{{"scene": 1, "issue": "...", "correction": "..."}}],
-"sources": ["URL of an authoritative source you relied on"]}}"""
-    sources = []
-    try:
-        res, raw = call_gemini(prompt, 0.1, json_out=True, models=GROUNDED_MODELS,
-                               tools=[{"google_search": {}}], return_raw=True)
-        mode = "grounded"
-        sources = grounding_sources(raw)
-    except Exception as e:
-        log(f"[FactCheck] grounded check unavailable ({redact(e)[:100]}); using non-grounded strict check")
-        try:
-            res = call_gemini(prompt, 0.1, json_out=True)
-            mode = "self-check"
-        except Exception as e2:
-            warn(f"Fact-check could not run ({redact(e2)[:100]}). Facts rely on the scout's high-confidence filter.")
-            return True, [], [], "unavailable"
-    probs = [p for p in (res.get("problems") or []) if isinstance(p, dict) and p.get("issue")]
-    for u in res.get("sources") or []:
-        if isinstance(u, str) and u.startswith("http"):
-            sources.append({"title": "", "url": u})
-    ok = str(res.get("verdict", "pass")).lower() == "pass" and not probs
-    return ok, probs, sources, mode
 
 
 def build_script(history, signals):
@@ -1570,17 +1536,10 @@ def build_script(history, signals):
                 log(f"[Script] Editor output rejected ({'; '.join(errs2)[:160]}), keeping writer version.")
         except Exception as e:
             log(f"[Script] Editor pass skipped ({redact(e)[:100]}).")
-        ok, probs, fsrc, mode = verify_script(clean, concept)
-        clean["fact_check"] = {"mode": mode, "passed": ok, "problems": probs, "sources": fsrc}
-        if ok:
-            log(f"[FactCheck] passed ({mode})")
-            script = clean
-            break
-        feedback = "FACT-CHECK FAILED: " + "; ".join(f"scene {p.get('scene')}: {p.get('issue')} -> "
-                                                       f"{p.get('correction', '')}" for p in probs)[:900]
-        log(f"[FactCheck] attempt {attempt + 1} failed: {feedback[:300]}")
+        script = clean
+        break
     if script is None:
-        raise RuntimeError(f"Could not get a valid, fact-checked storyboard: {feedback[:300]}")
+        raise RuntimeError(f"Could not get a valid storyboard: {feedback[:300]}")
     script["sources"] = list(dict.fromkeys(script.get("sources", []) + concept.get("source_urls", [])))
     return script, concept, archetype
 
@@ -3159,6 +3118,189 @@ def publish_to_instagram(video_path, caption):
 
 
 # ==========================================================================================
+# 13B. YOUTUBE SHORTS (official YouTube Data API v3, resumable upload). A failure here never fails the run.
+# ==========================================================================================
+URL_GOOGLE_OAUTH = host("oauth2", "googleapis", "com")
+URL_GOOGLE_API = host("www", "googleapis", "com")
+URL_YOUTUBE = host("www", "youtube", "com")
+YT_SCOPES = ("/auth/youtube.upload", "/auth/youtube", "/auth/youtube.force-ssl", "/auth/youtubepartner")
+
+
+def _yt_parse_json(raw, name):
+    """Accepts plain JSON or base64-encoded JSON. Error messages never include the secret itself."""
+    if not raw:
+        return {}
+    for decode in (lambda r: r, lambda r: base64.b64decode(r, validate=False).decode("utf-8")):
+        try:
+            data = json.loads(decode(raw))
+        except Exception:
+            continue
+        if isinstance(data, dict):
+            return data
+    raise RuntimeError(f"{name} is not valid JSON")
+
+
+def yt_credentials():
+    """Returns (client_id, client_secret, refresh_token) from YT_TOKEN_JSON + YT_CLIENT_SECRETS_JSON."""
+    if not YT_TOKEN_JSON:
+        raise RuntimeError("YT_TOKEN_JSON is empty (is it passed in the workflow 'env:' block?)")
+    token = _yt_parse_json(YT_TOKEN_JSON, "YT_TOKEN_JSON")
+    secrets = _yt_parse_json(YT_CLIENT_SECRETS_JSON, "YT_CLIENT_SECRETS_JSON")
+    client = secrets.get("installed") or secrets.get("web") or secrets
+    # a refresh token only works with the OAuth client that issued it, so the token file's own client wins
+    source = token if token.get("client_id") and token.get("client_secret") else client
+    creds = (source.get("client_id"), source.get("client_secret"), token.get("refresh_token"))
+    missing = [n for n, v in zip(("client_id", "client_secret", "refresh_token"), creds) if not v]
+    if missing:
+        raise RuntimeError(f"YouTube credentials are missing: {', '.join(missing)}")
+    SECRET_VALUES.extend(v for v in creds[1:] if len(v) > 6 and v not in SECRET_VALUES)
+    return creds
+
+
+def yt_access_token():
+    client_id, client_secret, refresh_token = yt_credentials()
+    res = requests.post(f"{URL_GOOGLE_OAUTH}/token", data={
+        "client_id": client_id, "client_secret": client_secret, "refresh_token": refresh_token,
+        "grant_type": "refresh_token"}, timeout=30)
+    data = _ig_json(res)
+    token = data.get("access_token")
+    if not token:
+        hint = ""
+        if data.get("error") == "invalid_grant":
+            hint = (" -> the refresh token is expired or revoked; create a new YT_TOKEN_JSON. (If the Google OAuth "
+                    "consent screen is in 'Testing', tokens expire after 7 days: set it to 'In production'.)")
+        raise RuntimeError(f"YouTube token refresh failed: {redact(data)[:300]}{hint}")
+    SECRET_VALUES.append(token)
+    granted = str(data.get("scope", "")).split()
+    if granted and not any(g.endswith(YT_SCOPES) for g in granted):
+        raise RuntimeError("YT_TOKEN_JSON has no upload permission; re-authorise with the youtube.upload scope.")
+    return token
+
+
+def preflight_youtube():
+    """Early token check. Only warns: a YouTube problem must never block the Instagram reel."""
+    try:
+        yt_access_token()
+        log("[YouTube] Preflight OK (token refreshed)")
+    except Exception as e:
+        warn(f"YouTube preflight failed (Instagram will continue as normal): {redact(e)[:400]}")
+
+
+def youtube_metadata(script):
+    def clean(text):
+        return str(text or "").replace("<", "").replace(">", "").strip()  # YouTube rejects angle brackets
+
+    suffix = " #Shorts"
+    title = " ".join(clean(script.get("topic_title") or script.get("on_screen_hook") or "Space Facts").split())
+    title = title[:100 - len(suffix)].rstrip() + suffix
+    description = clean(script.get("instagram_caption"))
+    if "#shorts" not in description.lower():
+        description = f"{description} #Shorts".strip()
+    description = description.encode("utf-8")[:4900].decode("utf-8", "ignore")
+    tags, seen, used = [], set(), 0
+    for raw in re.findall(r"#(\w+)", description) + list(script.get("key_entities") or []):
+        tag = " ".join(clean(raw).replace(",", " ").split())
+        if tag and tag.lower() not in seen and used + len(tag) + 3 <= 450:
+            seen.add(tag.lower())
+            tags.append(tag)
+            used += len(tag) + 3
+    privacy = YT_PRIVACY
+    if privacy not in ("public", "unlisted", "private"):
+        warn(f"YT_PRIVACY '{privacy}' is not public/unlisted/private; uploading as private.")
+        privacy = "private"
+    return {"snippet": {"title": title, "description": description, "tags": tags, "categoryId": "28"},
+            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}}
+
+
+def publish_to_youtube(video_path, script):
+    """Returns (video_id, url). Raises unless YouTube confirms the upload with a video id."""
+    if PUBLISH_BLOCKED:
+        raise RuntimeError("Publishing is blocked in this process (self-test).")
+    auth = {"Authorization": f"Bearer {yt_access_token()}"}
+    meta = youtube_metadata(script)
+    with open(video_path, "rb") as f:
+        blob = f.read()
+    total = len(blob)
+
+    log("[YouTube] Starting resumable upload...")
+    init = requests.post(f"{URL_GOOGLE_API}/upload/youtube/v3/videos",
+                         params={"uploadType": "resumable", "part": "snippet,status"},
+                         headers={**auth, "Content-Type": "application/json; charset=UTF-8",
+                                  "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(total)},
+                         data=json.dumps(meta, ensure_ascii=False).encode("utf-8"), timeout=40)
+    session_url = init.headers.get("Location")
+    if init.status_code != 200 or not session_url:
+        raise RuntimeError(f"YouTube upload init failed (HTTP {init.status_code}): {redact(init.text)[:300]}")
+
+    def received(res):
+        m = re.search(r"-(\d+)$", res.headers.get("Range", ""))
+        return int(m.group(1)) + 1 if m else 0
+
+    offset, done = 0, None
+    for attempt in range(4):
+        try:
+            headers = {**auth, "Content-Type": "video/mp4"}
+            if offset:
+                headers["Content-Range"] = f"bytes {offset}-{total - 1}/{total}"
+            res = requests.put(session_url, headers=headers, data=blob[offset:], timeout=180, allow_redirects=False)
+            if res.status_code in (200, 201):
+                done = res
+                break
+            if res.status_code != 308 and res.status_code < 500:
+                raise PermissionError(f"HTTP {res.status_code}: {redact(res.text)[:300]}")  # not retryable
+            log(f"[YouTube] Upload attempt {attempt + 1} incomplete (HTTP {res.status_code})")
+        except PermissionError as e:
+            raise RuntimeError(f"YouTube rejected the upload: {e}")
+        except requests.RequestException as e:
+            log(f"[YouTube] Upload attempt {attempt + 1} interrupted: {redact(e)[:120]}")
+        time.sleep(5 * (attempt + 1))
+        try:  # ask the SAME session what arrived, so a retry can never create a second video
+            st = requests.put(session_url, headers={**auth, "Content-Range": f"bytes */{total}"},
+                              timeout=40, allow_redirects=False)
+            if st.status_code in (200, 201):
+                done = st
+                break
+            if st.status_code == 308:
+                offset = received(st)
+        except requests.RequestException as e:
+            log(f"[YouTube] Status check failed: {redact(e)[:120]}")
+    if done is None:
+        raise RuntimeError("YouTube upload did not complete after retries.")
+
+    data = _ig_json(done)
+    video_id = data.get("id")
+    if not video_id:
+        raise RuntimeError(f"YouTube returned no video id: {redact(data)[:300]}")
+    url = f"{URL_YOUTUBE}/shorts/{video_id}"
+    actual = (data.get("status") or {}).get("privacyStatus")
+    log(f"[YouTube] SUCCESS - Short ID {video_id} (privacy: {actual or 'unknown'})")
+    log(f"[YouTube] {url}")
+    if actual and actual != meta["status"]["privacyStatus"]:
+        warn(f"YouTube set privacy to '{actual}' instead of '{meta['status']['privacyStatus']}'.")
+    return video_id, url
+
+
+def youtube_after_instagram(script, entry, history, summary):
+    """Uploads the already-published reel as a Short. Never raises, so history.json still gets committed."""
+    if not AUTO_PUBLISH_YT or PUBLISH_BLOCKED:
+        summary["youtube_status"] = "disabled"
+        log("7. YouTube Shorts skipped (AUTO_PUBLISH_YT is not true).")
+        return
+    log("7. Publishing to YouTube Shorts...")
+    try:
+        video_id, url = publish_to_youtube(FINAL_VIDEO, script)
+        summary.update(youtube_status="published", yt_video_id=video_id, yt_url=url)
+        entry.update(yt_video_id=video_id, yt_url=url)
+        save_history(history)
+    except Exception as e:
+        if summary.get("youtube_status") != "published":
+            summary["youtube_status"] = "failed"
+        warn(f"YouTube Shorts step failed (Instagram publish is unaffected): {redact(e)[:500]}")
+        if os.getenv("GITHUB_ACTIONS"):  # visible yellow annotation on an otherwise green run
+            print("::warning title=YouTube Shorts::YouTube step failed - see the log above.", flush=True)
+
+
+# ==========================================================================================
 # 14. MAIN PIPELINE
 # ==========================================================================================
 def record_history(history, script, concept, archetype, asset_ids, status, ig_media_id=None, permalink=None):
@@ -3220,20 +3362,22 @@ def main():
 
         if AUTO_PUBLISH_IG:
             preflight_instagram()
+            if AUTO_PUBLISH_YT:
+                preflight_youtube()
         else:
             log("AUTO_PUBLISH_IG=false -> DRY RUN (render only; nothing is uploaded).")
 
         log("1. Gathering live trend signals...")
         signals = gather_signals()
 
-        log("2. Topic + fact-checked Hinglish storyboard (complete before any media download)...")
+        log("2. Topic + Hinglish storyboard (complete before any media download)...")
         script, concept, archetype = build_script(history, signals)
         scenes = script["scenes"]
         summary.update(topic=script["topic_title"], canonical_subject=script["canonical_subject"])
         log(f"   Topic: {script['topic_title']}  |  hook: {script['on_screen_hook']}")
         atomic_write_json(STORYBOARD_FILE, safe_json({"script": script, "concept": concept, "archetype": archetype}))
         write_manifest("storyboard", topic=script["topic_title"], sources=script.get("sources"),
-                       fact_check=script.get("fact_check"), scenes=scenes)
+                       scenes=scenes)
 
         log("3. Voice-over (per-scene Hindi TTS, measured timings)...")
         voices = resolve_voices()
@@ -3290,9 +3434,10 @@ def main():
             media_id, permalink = publish_to_instagram(FINAL_VIDEO, script["instagram_caption"])
             summary.update(published=True, publish_status="published", ig_media_id=media_id, permalink=permalink)
             history = load_history()
-            record_history(history, script, concept, archetype, asset_ids, "published", media_id, permalink)
+            entry = record_history(history, script, concept, archetype, asset_ids, "published", media_id, permalink)
             save_history(history)
             log("Memory saved to history.json (commit it back to the repo in the workflow).")
+            youtube_after_instagram(script, entry, history, summary)
         else:
             summary["publish_status"] = "dry_run"
             log("6. Dry run - nothing uploaded.")
@@ -3449,7 +3594,7 @@ def run_self_tests():
             global TTS_ENGINE
             TTS_ENGINE = _synthetic_tts
             clean, _ = check_script(_demo_script(NUM_SCENES))
-            wavp, spans, voice, info = synthesize_scene_audio(clean["scenes"], ["hi-IN-MadhurNeural"], TEMP_DIR)
+            wavp, spans, voice, info = synthesize_scene_audio(clean["scenes"], ["en-AU-WilliamMultilingualNeural"], TEMP_DIR)
             self.assertEqual(len(spans), NUM_SCENES)
             for a, b in zip(spans, spans[1:]):
                 self.assertAlmostEqual(b[0] - a[1], SCENE_GAP, delta=1.5 / SR)

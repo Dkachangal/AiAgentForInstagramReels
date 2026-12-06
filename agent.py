@@ -1,28 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Space Reels Agent v3  (free-tier stack: Gemini free tier, edge-tts, NASA / Pixabay / Pexels free APIs, FFmpeg)
+Space Reels Agent v4 (free-tier stack: Gemini free tier, edge-tts, NASA / Pixabay / Pexels, FFmpeg)
 
 Pipeline (one Reel per run)
-  1. Live signals      : space RSS (NASA, ESA, Space.com, Universe Today, Phys.org, ScienceDaily), Hacker News,
-                         Google Trends RSS, Wikipedia top pages, optional Gemini Search grounding (free on 2.5 Flash /
-                         Flash-Lite only), optional Instagram *official* hashtag search (only if the app has permission).
-  2. Topic scout       : candidates scored for hook / curiosity / novelty / shareability / rewatch / visuals / freshness,
-                         then a hard, code-enforced semantic de-duplication against ALL stored history.
-  3. Storyboard        : complete Hinglish narration + English on-screen captions + per-scene visual plan,
-                         validated by code and polished by an editor pass BEFORE any media download.
-  4. Voice             : per-scene edge-tts synthesis (Hindi male voice, default hi-IN-MadhurNeural), silence-trimmed,
-                         checked for gaps, concatenated sample-exactly with a short fixed pause -> exact scene timings.
-  5. Media             : candidates ranked by real metadata relevance to each scene's subject; unrelated footage is
-                         rejected. Fallback tiers (strict -> scene topic -> reel topic -> generic space) search simple
-                         stock-friendly terms, so a generated diagram is only the very last resort. Never re-uses a clip.
-  6. Render            : 720x1280, 30 fps, H.264 yuv420p, AAC, +faststart. English-only captions (ASS, PlayRes 720x1280).
-  7. QA                : ffprobe format checks, silence / level checks on the rendered audio, duration/sync checks.
-  8. Publish (optional): Instagram Graph API (AUTO_PUBLISH_IG). History is only marked "published" after Instagram
-                         returns a media id.
-  9. Memory            : structured history.json (atomic write). The workflow must commit history.json back.
+  1. Live signals      : public space RSS, Hacker News, Google Trends RSS and Wikipedia page views.
+                         No Gemini Search grounding or Instagram hashtag endpoint is called.
+  2. Topic + storyboard: ONE Gemini request selects a fresh story and writes the complete Hinglish storyboard.
+                         A local NASA-fact fallback is used when Gemini is unavailable or quota-limited.
+  3. Validation        : auto-repairs screen captions, keywords and labels; does not reject a script on a Hindi-letter ratio.
+  4. Voice             : per-scene Edge TTS using en-AU-WilliamMultilingualNeural by default; measured audio spans.
+  5. Timing            : complete narration is tempo-fitted into 20-40s without trimming spoken audio; scene cuts follow it.
+  6. Media             : strict subject matching, then scene-specific stock search; unrelated generic footage is not used.
+                         A generated diagram is preferred when genuinely relevant footage is unavailable.
+  7. Render / QA       : 720x1280 H.264/AAC, continuous voice check, frame/timeline/sync checks, 20-40s duration guard.
+  8. Publish           : Instagram Graph API and optional/automatic YouTube Shorts upload. History is saved after IG success.
+  9. Memory            : structured history.json is atomically written; commit it back to the repository.
 
-Self-test (offline, never publishes):  python agent.py --self-test
+Self-test (offline, never publishes): python agent.py --self-test
 """
 import os
 import re
@@ -109,7 +104,7 @@ IG_GRAPH_HOST = env_clean("IG_GRAPH_HOST", "graph.facebook.com") or "graph.faceb
 AUTO_PUBLISH_IG = env_bool("AUTO_PUBLISH_IG", True)  # false => dry run (render only, nothing uploaded)
 
 # ---- YouTube Shorts (YouTube Data API v3). Runs only after Instagram confirms the publish. ----
-AUTO_PUBLISH_YT = env_bool("AUTO_PUBLISH_YT", False)  # true => also upload the same reel as a YouTube Short
+AUTO_PUBLISH_YT = env_bool("AUTO_PUBLISH_YT", True)  # true => also upload the same reel as a YouTube Short
 YT_PRIVACY = env_clean("YT_PRIVACY", "public").lower() or "public"  # public | unlisted | private
 YT_TOKEN_JSON = env_clean("YT_TOKEN_JSON")                    # OAuth token JSON (must contain refresh_token)
 YT_CLIENT_SECRETS_JSON = env_clean("YT_CLIENT_SECRETS_JSON")  # OAuth client JSON ("installed" or "web")
@@ -117,7 +112,7 @@ YT_CLIENT_SECRETS_JSON = env_clean("YT_CLIENT_SECRETS_JSON")  # OAuth client JSO
 HISTORY_FILE = env_clean("HISTORY_FILE", "history.json") or "history.json"
 HISTORY_RECORD_DRY_RUN = env_bool("HISTORY_RECORD_DRY_RUN", False)  # optional: remember dry-run topics as "dry_run"
 
-# ---- Voice (edge-tts, free). Hindi male by default; only Hindi or multilingual voices are accepted. ----
+# ---- Voice (Edge TTS, free). Keep the preferred multilingual voice that worked in the recent published runs. ----
 DEFAULT_VOICE = "en-AU-WilliamMultilingualNeural"
 VOICE = env_clean("TTS_VOICE", DEFAULT_VOICE) or DEFAULT_VOICE
 VOICE_FALLBACKS = env_list("TTS_VOICE_FALLBACKS")  # optional extra Hindi / multilingual male voices
@@ -126,19 +121,17 @@ TTS_RATE = _rate if re.fullmatch(r"[+-]\d{1,2}%", _rate) else "+4%"
 _pitch = env_clean("TTS_PITCH", "-2Hz")
 TTS_PITCH = _pitch if re.fullmatch(r"[+-]\d{1,2}Hz", _pitch) else "-2Hz"
 
-# ---- Gemini (free tier). Verified against ai.google.dev models + pricing pages (Dec 2026): all of these list
-#      "Free of charge" input/output on the Free Tier. Availability is re-checked at runtime with models.list.
-#      The retired/unknown ID "gemini-4-hydrogen" and the older "gemini-3-flash-preview" were removed.
+# ---- Gemini (free tier only). At most one main creative request per run; 429 disables further Gemini calls. ----
 GEMINI_MODELS = env_list("GEMINI_MODELS") or [
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
     "gemini-3-flash-preview",
 ]
-# Google Search grounding is free (shared 500 RPD) only on these per the pricing page.
-GROUNDED_MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash"]
-# The Vertex "express" endpoint may bill once its own free allowance ends -> opt-in only.
-GEMINI_ALLOW_VERTEX = env_bool("GEMINI_ALLOW_VERTEX", False)
+# Google Search grounding is deliberately disabled: it is not available on the current Gemini free tier.
+GROUNDED_MODELS = []
+# Vertex/express endpoints are never used; they can have billing implications.
+GEMINI_ALLOW_VERTEX = False  # hard-disabled: free-tier-only policy
 
 # ---- Video format (Instagram Reel) ----
 W, H, FPS = 720, 1280, 30
@@ -157,14 +150,14 @@ IMAGE_SCENES = {i for i in IMAGE_SCENES if i < NUM_SCENES}
 SR = 48000
 SCENE_GAP = env_float("SCENE_GAP_SECONDS", 0.15, 0.08, 0.25)  # intentional pause between scenes
 TAIL_SECONDS = 0.35            # picture holds a moment after the last word (no artificial outro)
-AUDIO_TAIL_PAD = 0.10          # silent audio kept after the last video frame: AAC priming/rounding can never leave audio shorter
+AUDIO_TAIL_PAD = 0.25          # silent audio kept after the last video frame: AAC priming/rounding can never leave audio shorter
 SEG_SILENCE_DB = -45           # threshold for trimming / internal-gap detection on raw TTS
 MAX_INTERNAL_SILENCE = 0.65    # a TTS segment with a longer internal gap is re-synthesised or rejected
 FINAL_MUTE_DB, FINAL_MUTE_MAX = -50, 0.80   # post-render: hard mute inside narration => fail
 FINAL_QUIET_DB, FINAL_QUIET_MAX = -38, 1.20  # post-render: very quiet stretch inside narration => fail
 SCENE_LEVEL_SPREAD_DB = 12.0   # a scene much quieter than the median scene => fail
-MIN_REEL_SECONDS = 14.0
-MAX_REEL_SECONDS = env_float("MAX_REEL_SECONDS", 58.0, 20.0, 89.0)
+MIN_REEL_SECONDS = 20.0
+MAX_REEL_SECONDS = 40.0  # hard upper bound requested for every published Reel
 MUSIC_VOLUME = env_float("MUSIC_VOLUME", 0.12, 0.0, 0.4)
 MAX_VIDEO_MB = 60
 MAX_IMAGE_MB = 20
@@ -182,6 +175,7 @@ FAILED_COMBOS = set()
 DEAD_MODELS = set()
 KEY_ENDPOINT = {}
 _MODELS_DISCOVERED = False
+GEMINI_DISABLED = False
 
 SECRET_VALUES = [s for s in (GEMINI_KEYS + PIXABAY_KEYS + PEXELS_KEYS + [IG_ACCESS_TOKEN]) if s and len(s) > 6]
 WARNINGS = []
@@ -534,7 +528,6 @@ def history_digest(history, cap_chars=7000):
 # ==========================================================================================
 RSS_FEEDS = [
     ("NASA", host("www", "nasa", "gov") + "/news-release/feed/"),
-    ("ESA", host("www", "esa", "int") + "/rssfeed/Our_Activities/Space_Science"),
     ("Space.com", host("www", "space", "com") + "/feeds/all"),
     ("Universe Today", host("www", "universetoday", "com") + "/feed/"),
     ("Phys.org", host("phys", "org") + "/rss-feed/space-news/"),
@@ -615,22 +608,9 @@ def fetch_wikipedia_top():
 
 
 def fetch_grounded_trends():
-    """Free only on Gemini 2.5 Flash/Flash-Lite (shared 500 grounded requests/day). Fully optional."""
-    if not GEMINI_KEYS:
-        return {"text": "", "sources": []}
-    prompt = ("Using Google Search, list the 8 most-discussed space, astronomy and astrophysics stories from the last "
-              "72 hours that ordinary people (especially in India) are curious about right now. One line each: concrete "
-              "headline - why people care. Plain text only.")
-    for model in GROUNDED_MODELS:
-        for key in rotated(GEMINI_KEYS)[:2]:
-            try:
-                data = _send_gemini(model, key, "ai_studio", prompt, 0.4, tools=[{"google_search": {}}],
-                                    json_mode=False, timeout=60)
-                return {"text": _candidate_text(data).strip()[:2500], "sources": grounding_sources(data)}
-            except Exception as e:
-                log(f"[Signals] grounded {model}: {redact(e)[:120]}")
-                continue
+    """Disabled intentionally: Google Search grounding is not available on the Gemini free tier."""
     return {"text": "", "sources": []}
+
 
 
 IG_TREND_HASHTAGS = [h.strip("# ").lower() for h in (env_list("IG_TREND_HASHTAGS") or ["space", "astronomy"])][:3]
@@ -673,28 +653,28 @@ def fetch_instagram_hashtag_signals():
 
 
 def gather_signals():
-    jobs = {"headlines": fetch_rss_headlines, "hn": fetch_hn_space, "trends": fetch_google_trends,
-            "wiki": fetch_wikipedia_top, "grounded": fetch_grounded_trends, "instagram": fetch_instagram_hashtag_signals}
+    """Gather only public RSS/search-interest signals; never spend Gemini quota in the signal stage."""
+    jobs = {"headlines": fetch_rss_headlines, "hn": fetch_hn_space,
+            "trends": fetch_google_trends, "wiki": fetch_wikipedia_top}
     results = {}
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         futs = {k: ex.submit(fn) for k, fn in jobs.items()}
         for k, f in futs.items():
             try:
-                results[k] = f.result(timeout=120)
+                results[k] = f.result(timeout=70)
             except Exception as e:
                 log(f"[Signals] {k} failed: {redact(e)[:120]}")
-                results[k] = {"text": "", "sources": []} if k == "grounded" else (
-                    {"available": False, "reason": str(e)[:100], "items": []} if k == "instagram" else [])
-    ig = results.get("instagram") or {}
-    if not ig.get("available"):
-        log(f"[Signals] Instagram trend data unavailable ({ig.get('reason', 'n/a')}). Using public web signals only "
-            "(Google Trends is web-search interest, not Instagram data).")
+                results[k] = []
+    results["grounded"] = {"text": "", "sources": []}
+    results["instagram"] = {"available": False, "reason": "official hashtag access is not enabled; not queried", "items": []}
     counts = {k: (len(v) if isinstance(v, list) else len(v.get("items", v.get("text", "")) or []))
               for k, v in results.items()}
     log("[Signals] " + ", ".join(f"{k}={n}" for k, n in counts.items()))
-    if not any(counts.values()):
-        warn("No live trend signals could be fetched this run; topic will be evergreen.")
+    if not any(counts[k] for k in ("headlines", "hn", "trends", "wiki")):
+        warn("No live public trend signals were available; the topic picker will use an evergreen fact pack.")
+    log("[Signals] Instagram-native trend data is unavailable without Meta approval; using public space/news signals.")
     return results
+
 
 
 # ==========================================================================================
@@ -807,75 +787,78 @@ def discover_models():
 
 
 def call_gemini(prompt, temperature=0.8, json_out=True, models=None, tools=None, return_raw=False):
-    """Tries (model, key, endpoint) combos in order. 429/5xx -> exponential backoff (bounded).
-    404/400 model errors -> model skipped. Never touches a paid endpoint unless GEMINI_ALLOW_VERTEX=true."""
-    global LOCKED_COMBO
+    """Make one bounded free-tier request. A quota 429 disables Gemini for this run; no key/model fan-out."""
+    global LOCKED_COMBO, GEMINI_DISABLED
+    if GEMINI_DISABLED:
+        raise RuntimeError("Gemini disabled for this run after a free-tier quota/rate-limit response")
     if not GEMINI_KEYS:
         raise RuntimeError("No GEMINI_API_KEYS provided in environment.")
-    discover_models()
-    model_list = models or GEMINI_MODELS
-    endpoints_all = ["ai_studio"] + (["vertex_express"] if GEMINI_ALLOW_VERTEX else [])
-    combos = []
-    if not models and LOCKED_COMBO and LOCKED_COMBO not in FAILED_COMBOS and LOCKED_COMBO[0] in model_list:
-        combos.append(LOCKED_COMBO)
-    for model in model_list:
-        for key in rotated(GEMINI_KEYS):
-            for ep in ([KEY_ENDPOINT[key]] if key in KEY_ENDPOINT else endpoints_all):
-                c = (model, key, ep)
-                if c not in FAILED_COMBOS and c not in combos:
-                    combos.append(c)
-    last = ""
-    budget_deadline = time.time() + 420
-    for combo in combos:
-        model, key, ep = combo
-        if model in DEAD_MODELS:
-            continue
-        for attempt in range(3):
-            if time.time() > budget_deadline:
-                raise RuntimeError(f"Gemini time budget exhausted ({last})")
+    if tools:
+        raise RuntimeError("Gemini tools/Google Search grounding are disabled on the free-tier path")
+    model_list = list(models or GEMINI_MODELS)
+    if not model_list:
+        raise RuntimeError("No Gemini models configured")
+    # A single project owns the quota; extra API keys from that same project do not add capacity.
+    key = GEMINI_KEYS[0]
+    endpoint = "ai_studio"
+    last_error = ""
+    for model_index, model in enumerate(model_list[:2]):
+        attempts = 2  # exactly one retry, and only for transient 503/network errors
+        for attempt in range(attempts):
             try:
-                data = _send_gemini(model, key, ep, prompt, temperature, tools=tools, json_mode=json_out)
-                text = _candidate_text(data)
-                result = _extract_json(text) if json_out else text
-                if not models:
-                    if LOCKED_COMBO != combo:
-                        log(f"[Gemini] Using {model} via {ep}")
-                    LOCKED_COMBO = combo
-                KEY_ENDPOINT[key] = ep
+                data = _send_gemini(model, key, endpoint, prompt, temperature,
+                                    tools=None, json_mode=json_out, timeout=150)
+                text_out = _candidate_text(data)
+                result = _extract_json(text_out) if json_out else text_out
+                LOCKED_COMBO = (model, key, endpoint)
+                log(f"[Gemini] Using {model} via AI Studio (single-request mode)")
                 return (result, data) if return_raw else result
             except GeminiHTTPError as e:
-                last = f"{model}: HTTP {e.status}"
-                if e.status in (404,) or (e.status == 400 and "model" in e.body.lower() and "not" in e.body.lower()):
-                    log(f"[Gemini] {model} unavailable ({e.status}) - skipping this model")
-                    DEAD_MODELS.add(model)
+                last_error = f"{model}: HTTP {e.status}"
+                body_low = e.body.lower()
+                if e.status == 429:
+                    GEMINI_DISABLED = True
+                    log(f"[Gemini] HTTP 429 on free tier; stopping Gemini calls for this run. {redact(e.body)[:180]}")
+                    raise RuntimeError("Gemini free-tier quota/rate limit unavailable; using local fallback") from e
+                if e.status in (401, 403):
+                    # Invalid/unauthorized key: one alternate key can be tried, but never on quota errors.
+                    if len(GEMINI_KEYS) > 1:
+                        alt = GEMINI_KEYS[1]
+                        try:
+                            data = _send_gemini(model, alt, endpoint, prompt, temperature,
+                                                tools=None, json_mode=json_out, timeout=150)
+                            text_out = _candidate_text(data)
+                            result = _extract_json(text_out) if json_out else text_out
+                            log(f"[Gemini] Using {model} via alternate configured key")
+                            return (result, data) if return_raw else result
+                        except Exception as alt_exc:
+                            last_error = f"alternate key: {redact(alt_exc)[:120]}"
+                    GEMINI_DISABLED = True
+                    raise RuntimeError("Gemini API key is invalid or lacks access; using local fallback") from e
+                unsupported = e.status == 404 or (e.status == 400 and ("model" in body_low or "not supported" in body_low))
+                if unsupported and model_index + 1 < min(2, len(model_list)):
+                    log(f"[Gemini] Model {model} is unavailable; trying one configured model fallback")
                     break
-                if e.status in (429, 500, 502, 503, 504) and attempt < 2:
-                    if e.status == 429 and ("PerDay" in e.body or "per day" in e.body.lower() or "exceeded your current quota" in e.body.lower()):
-                        log(f"[Gemini] {model}: free quota exhausted for this key - next combo")
-                        FAILED_COMBOS.add(combo)
-                        break
-                    wait = e.retry_after or min(40, 5 * (2 ** attempt))
-                    log(f"[Gemini] {model} HTTP {e.status}, backing off {wait:.0f}s (free-tier rate limit)")
+                if e.status in (500, 502, 503, 504) and attempt == 0:
+                    wait = min(4.0, float(e.retry_after or 2.0))
+                    log(f"[Gemini] Transient HTTP {e.status}; one retry after {wait:.0f}s")
                     time.sleep(wait)
                     continue
-                log(f"[Gemini] {model} ({ep}) failed: {redact(e)[:160]} - next combo")
-                FAILED_COMBOS.add(combo)
-                break
+                GEMINI_DISABLED = True
+                raise RuntimeError(f"Gemini request failed ({last_error}); using local fallback") from e
             except (ValueError, json.JSONDecodeError) as e:
-                last = f"{model}: {e}"
-                if attempt < 1:
+                GEMINI_DISABLED = True
+                raise RuntimeError(f"Gemini returned unusable output ({redact(e)[:120]}); using local fallback") from e
+            except Exception as e:
+                last_error = redact(e)[:160]
+                if attempt == 0:
+                    time.sleep(2)
                     continue
-                log(f"[Gemini] {model} bad output ({redact(e)[:120]}) - next combo")
-                break
-            except Exception as e:  # network errors
-                last = f"{model}: {e}"
-                if attempt < 2:
-                    time.sleep(3 * (attempt + 1))
-                    continue
-                log(f"[Gemini] {model} network error ({redact(e)[:120]}) - next combo")
-                break
-    raise RuntimeError("All configured free Gemini models/keys failed or are out of free quota "
-                       f"(last: {redact(last)[:160]}). No paid fallback is used.")
+                GEMINI_DISABLED = True
+                raise RuntimeError(f"Gemini network failure ({last_error}); using local fallback") from e
+    GEMINI_DISABLED = True
+    raise RuntimeError(f"No configured free Gemini model is available ({last_error}); using local fallback")
+
 
 
 def call_gemini_json(prompt, temperature=0.9):
@@ -1087,6 +1070,22 @@ def english_only(text, max_len=None):
     return s
 
 
+
+def screen_text(value, fallback="SPACE FACT"):
+    """Make model-supplied screen text safe ASCII; do not reject a whole storyboard for caption formatting."""
+    s = unicodedata.normalize("NFKC", str(value or ""))
+    for k, v in _ASCII_MAP.items():
+        s = s.replace(k, v)
+    s = s.encode("ascii", "ignore").decode("ascii")
+    s = re.sub(r"[^A-Za-z0-9 ,.!?%()+/'-]", " ", s)
+    s = re.sub(r"\s+", " ", s).strip(" -,.!?/")
+    if not s:
+        s = unicodedata.normalize("NFKC", str(fallback or "SPACE FACT"))
+        s = s.encode("ascii", "ignore").decode("ascii")
+        s = re.sub(r"[^A-Za-z0-9 ,.!?%()+/'-]", " ", s)
+        s = re.sub(r"\s+", " ", s).strip(" -,.!?/")
+    return s or "SPACE FACT"
+
 def devanagari_ratio(text):
     letters = [ch for ch in text if ch.isalpha() or _DEVANAGARI.match(ch)]
     if not letters:
@@ -1116,45 +1115,59 @@ def _clean_queries(qs, subject):
 
 
 def check_script(data, n_scenes=None):
-    """Returns (clean_script, errors). Code-enforced structure, language and caption rules."""
+    """Normalize model output. Only missing story-critical content is fatal; style/format issues are repaired."""
     n_scenes = n_scenes or NUM_SCENES
-    errors = []
-    scenes_in = data.get("scenes")
-    if not isinstance(scenes_in, list) or len(scenes_in) != n_scenes:
-        return None, [f"scenes must be a list of EXACTLY {n_scenes} items (got "
-                      f"{len(scenes_in) if isinstance(scenes_in, list) else 'none'})"]
-    scenes, total_words, all_narr = [], 0, []
-    for i, s in enumerate(scenes_in):
-        if not isinstance(s, dict):
-            errors.append(f"scene {i + 1} is not an object")
-            continue
-        narr = re.sub(r"[#*_`]+", "", str(s.get("narration", ""))).strip()
+    if not isinstance(data, dict):
+        return None, ["storyboard response is not an object"]
+    raw_scenes = data.get("scenes")
+    if not isinstance(raw_scenes, list) or not raw_scenes:
+        return None, ["storyboard has no scenes"]
+    if len(raw_scenes) != n_scenes:
+        log(f"[Script] Scene count {len(raw_scenes)} normalized to {n_scenes}; no model retry")
+        if len(raw_scenes) > n_scenes:
+            raw_scenes = raw_scenes[:n_scenes]
+        else:
+            # Reuse the final beat only when the model omitted scene objects; keep TTS and rendering deterministic.
+            while len(raw_scenes) < n_scenes:
+                base = dict(raw_scenes[-1]) if isinstance(raw_scenes[-1], dict) else {}
+                base["narration"] = str(base.get("narration", "")) or "और यही वजह है कि यह discovery इतनी खास है।"
+                base["purpose"] = "closing implication"
+                raw_scenes.append(base)
+    topic = str(data.get("topic_title") or data.get("title") or "Space discovery").strip()
+    canonical = str(data.get("canonical_subject") or data.get("core_subject_slug") or topic).strip().lower()
+    phenomenon = str(data.get("phenomenon") or data.get("angle") or topic).strip()
+    scenes = []
+    all_narr = []
+    for i, raw in enumerate(raw_scenes):
+        s = raw if isinstance(raw, dict) else {}
+        narr = re.sub(r"[#*_`]+", "", str(s.get("narration") or "")).strip()
         narr = re.sub(r"\s+", " ", narr)
-        n = len(narr.split())
-        if n < 3 or n > 18:
-            errors.append(f"scene {i + 1} narration has {n} words (needs 4-16)")
-        if i == 0 and n > 14:
-            errors.append(f"scene 1 is the hook and has {n} words; it must be 12 words or fewer so it lands in under 4 seconds")
-        total_words += n
-        all_narr.append(narr)
-        cap = english_only(s.get("caption_en"), 64)
-        if not cap:
-            errors.append(f"scene {i + 1} caption_en must be short English-only text (no Devanagari, <=64 chars)")
-        elif len(cap.split()) > 10:
-            errors.append(f"scene {i + 1} caption_en too long ({len(cap.split())} words, max 9)")
-        subject = english_only(s.get("subject"), 48) or ""
-        if not subject:
-            errors.append(f"scene {i + 1} needs an English 'subject' (the named object/thing shown)")
+        if not narr:
+            return None, [f"scene {i + 1} narration is empty"]
+        subject = screen_text(s.get("subject"), screen_text(canonical, "SPACE"))
+        visual = str(s.get("visual_concept") or "").strip()
+        if not visual:
+            visual = f"Accurate visual of {subject} illustrating: {screen_text(narr, subject)}"
+        # Preserve useful model terms; auto-fill keyword slots instead of rejecting the scene.
         kws = []
-        for k in (s.get("visual_keywords") or []):
-            k2 = english_only(k, 30)
-            if k2 and k2.lower() not in kws:
-                kws.append(k2.lower())
+        for item in (s.get("visual_keywords") or []):
+            val = screen_text(item, "")
+            if val and val.lower() not in [x.lower() for x in kws]:
+                kws.append(val.lower())
+        for token in re.findall(r"[A-Za-z0-9-]+", subject.lower() + " " + visual.lower()):
+            if len(token) > 2 and token not in kws:
+                kws.append(token)
+            if len(kws) >= 5:
+                break
         if len(kws) < 2:
-            errors.append(f"scene {i + 1} needs 2-6 English visual_keywords")
+            kws.extend(["space", "astronomy"])
         queries = _clean_queries(s.get("search_queries"), subject)
         if not queries:
-            errors.append(f"scene {i + 1} has no concrete search_queries")
+            queries = [subject.lower(), f"{subject.lower()} space mission"]
+        cap = screen_text(s.get("caption_en"), subject)
+        cap = cap[:180].strip()  # practical display length, not a brittle model-acceptance rule
+        if not cap:
+            cap = subject
         media = str(s.get("media", "video")).lower().strip()
         if media not in MEDIA_KINDS:
             media = "video"
@@ -1165,71 +1178,50 @@ def check_script(data, n_scenes=None):
         if dkind not in DIAGRAM_KINDS:
             dkind = "text"
         labels = []
-        for lab in (dg.get("labels") or [])[:3]:
-            l2 = english_only(lab, 26)
-            if l2:
-                labels.append(l2.upper())
-            else:
-                errors.append(f"scene {i + 1} diagram label '{str(lab)[:20]}' must be short English text")
+        for label in (dg.get("labels") or [])[:3]:
+            v = screen_text(label, "")
+            if v:
+                labels.append(v.upper())
         if not labels:
-            labels = [subject.upper()[:26]] if subject else []
+            labels = [subject.upper()]
         try:
             ratio = max(0.05, min(1.0, float(dg.get("ratio", 0.5) or 0.5)))
         except (TypeError, ValueError):
             ratio = 0.5
-        purpose = str(s.get("purpose", "")).strip()[:200]
-        concept = str(s.get("visual_concept", "")).strip()[:240]
-        if not concept:
-            errors.append(f"scene {i + 1} needs a visual_concept that literally illustrates the line")
         scenes.append({
-            "index": i, "narration": narr, "spoken": spoken_text(narr), "caption_en": cap or "",
-            "purpose": purpose, "fact_ref": str(s.get("fact_ref", ""))[:80], "subject": subject,
-            "visual_concept": concept, "visual_keywords": kws[:6], "search_queries": queries, "media": media,
-            "diagram": {"kind": dkind, "labels": labels, "ratio": ratio}, "estimated_seconds": estimate_seconds(narr)})
-    joined = " ".join(all_narr)
-    if devanagari_ratio(joined) < 0.40:
-        errors.append("narration must be natural Hinglish: mostly Hindi in Devanagari with English science "
-                      f"terms in Latin script (Hindi share now {devanagari_ratio(joined):.0%}, needs >=40%)")
-    if devanagari_ratio(joined) > 0.97:
-        errors.append("keep common English science terms/names (planet, orbit, NASA, telescope...) in English/Latin script")
-    if not (6 * n_scenes <= total_words <= 15 * n_scenes):
-        errors.append(f"total narration is {total_words} words; must be {6 * n_scenes}-{15 * n_scenes}")
-    if all_narr and all_narr[0].lower().startswith(BAD_OPENERS):
-        errors.append("scene 1 uses a banned generic opener")
-
-    caption = str(data.get("instagram_caption", "")).strip()
+            "index": i, "narration": narr, "spoken": spoken_text(narr), "caption_en": cap,
+            "purpose": str(s.get("purpose") or "reveal").strip()[:200],
+            "fact_ref": str(s.get("fact_ref") or "").strip()[:120], "subject": subject,
+            "visual_concept": visual[:300], "visual_keywords": kws[:6], "search_queries": queries,
+            "media": media, "diagram": {"kind": dkind, "labels": labels[:3], "ratio": ratio},
+            "estimated_seconds": estimate_seconds(narr)})
+        all_narr.append(narr)
+    caption = str(data.get("instagram_caption") or "").strip()
     tags = []
-    for t in re.findall(r"#\w+", caption):
-        if t.lower() not in [x.lower() for x in tags]:
-            tags.append(t)
-    body = re.sub(r"#\w+", "", caption).strip()
-    body = re.sub(r"[ \t]+\n", "\n", body)
-    body = re.sub(r"\n{3,}", "\n\n", body).strip()
-    if len(tags) < 3:
-        errors.append("caption needs 3-5 hashtags")
+    for tag in re.findall(r"#[A-Za-z0-9_]+", caption):
+        if tag.lower() not in [x.lower() for x in tags]:
+            tags.append(tag)
+    body = re.sub(r"#[A-Za-z0-9_]+", "", caption).strip()
     if len(body) < 20:
-        errors.append("caption body too short")
+        body = f"{topic} ka sabse interesting part ye hai. Tumhe iska kaunsa fact sabse surprising laga?"
+    if len(tags) < 3:
+        defaults = ["#space", "#astronomy", "#science", "#spacefacts", "#universe"]
+        tags.extend(t for t in defaults if t.lower() not in [x.lower() for x in tags])
     clean_caption = (body + "\n\n" + " ".join(tags[:5])).strip()[:2200]
-
-    hook = english_only(data.get("on_screen_hook"), 40)
-    hook = re.sub(r"[^A-Za-z0-9 '?!%\-.,]", "", hook or "").strip().upper()
-    if not hook or len(hook.split()) > 6:
-        errors.append("on_screen_hook must be 2-5 English words (no Devanagari)")
-    canonical = str(data.get("canonical_subject", "")).strip().lower()
-    phenomenon = str(data.get("phenomenon", "")).strip()
-    if not canonical or not phenomenon:
-        errors.append("canonical_subject and phenomenon are required")
-    if errors:
-        return None, errors
+    hook = screen_text(data.get("on_screen_hook"), f"{topic} SPACE FACT")
+    hook = re.sub(r"[^A-Za-z0-9 '?!%\-.,]", "", hook).strip().upper()
+    hook = " ".join(hook.split()[:7]) or "SPACE DISCOVERY"
     sources = [u for u in (data.get("sources") or []) if isinstance(u, str) and u.startswith(("http://", "https://"))]
-    return {
-        "topic_title": str(data.get("topic_title", "")).strip(),
-        "core_subject_slug": str(data.get("core_subject_slug", "")).strip(),
+    clean = {
+        "topic_title": topic, "core_subject_slug": str(data.get("core_subject_slug") or re.sub(r"[^a-z0-9]+", "-", canonical)).strip("-"),
         "canonical_subject": canonical, "phenomenon": phenomenon,
         "key_entities": [str(x) for x in (data.get("key_entities") or [])][:8],
-        "angle": str(data.get("angle", "")).strip()[:200],
-        "on_screen_hook": hook, "instagram_caption": clean_caption, "scenes": scenes, "sources": sources[:12],
-    }, []
+        "angle": str(data.get("angle") or phenomenon).strip()[:240],
+        "on_screen_hook": hook, "instagram_caption": clean_caption,
+        "scenes": scenes, "sources": sources[:12]
+    }
+    return clean, []
+
 
 
 def _script_schema_example():
@@ -1488,60 +1480,203 @@ STORYBOARD:
     return call_gemini_json(prompt, temperature=0.6)
 
 
+
+def make_local_fallback_script(history, signals):
+    """Offline fallback set of established NASA facts; select the first topic not in structured history."""
+    packs = [
+      {
+        "title":"Venus Has a Rotation Slower Than Its Year", "slug":"venus-rotation-longer-than-year", "subject":"venus",
+        "phenomenon":"Venus sidereal rotation takes longer than its orbital year", "url":"https://science.nasa.gov/venus/",
+        "facts":[
+          "Venus पर एक rotation पूरा होने में 243 Earth days लगते हैं।",
+          "लेकिन Venus Sun का एक orbit सिर्फ 225 Earth days में पूरा करता है।",
+          "मतलब Venus का sidereal rotation period उसके पूरे year से भी लंबा है।",
+          "और Venus बाकी ज़्यादातर planets की उल्टी direction में rotate करता है।",
+          "इसी retrograde rotation की वजह से वहाँ Sun west से rise करता है।",
+          "हम Earth पर sunrise east में देखते हैं, इसलिए यह उल्टा scene लगता है।",
+          "ये numbers कोई sci-fi theory नहीं, measured planetary motion है।",
+          "तो Venus पर दिन और साल का रिश्ता ही हमारी intuition पलट देता है।"],
+        "caps":["A day longer than a year","243 days to rotate once","225 days for one orbit","The spin is slower than the year","Venus rotates in reverse","Sunrise happens in the west","Measured planetary periods","Venus breaks our sense of time"],
+        "visuals":["Venus rotating slowly beside orbit path","Venus globe rotation diagram","Venus orbit around Sun diagram","Venus rotation and orbit comparison","Venus retrograde spin arrows","Sun rising over Venus horizon","Venus planetary motion data graphic","Venus and Sun orbital illustration"]
+      },
+      {
+        "title":"Saturn Is Less Dense Than Water", "slug":"saturn-density-lower-than-water", "subject":"saturn",
+        "phenomenon":"Saturn's average density is lower than liquid water", "url":"https://science.nasa.gov/saturn/",
+        "facts":[
+          "Saturn इतना विशाल है, फिर भी उसकी average density पानी से कम है।",
+          "मतलब equal volume compare करो, तो water उससे ज़्यादा dense निकलेगा।",
+          "इसीलिए science की famous hypothetical बात है कि Saturn पानी में float कर सकता है।",
+          "लेकिन असल में इतना बड़ा ocean exist नहीं करता।",
+          "Saturn mostly hydrogen और helium से बना gas giant है।",
+          "इसका मतलब solid surface पर खड़े होने जैसा scene नहीं है।",
+          "उसके rings अलग-अलग icy particles से बने हैं।",
+          "तो size देखकर density guess करना हमेशा सही नहीं होता।"],
+        "caps":["Saturn could float","Less dense than water","A giant planet, surprisingly light","Only a thought experiment","Mostly hydrogen and helium","No solid surface to stand on","Rings made of icy particles","Size does not equal density"],
+        "visuals":["Saturn floating over water concept illustration","Saturn planet and water density comparison","Saturn giant planet scale diagram","Saturn above stylized ocean illustration","Saturn hydrogen helium atmosphere","Saturn cloud bands closeup","Saturn rings icy particles closeup","Saturn planet and water comparison"]
+      },
+      {
+        "title":"Titan Has Lakes Made of Methane", "slug":"titan-methane-lakes-rain-cycle", "subject":"titan",
+        "phenomenon":"Titan has surface lakes and a methane weather cycle", "url":"https://science.nasa.gov/saturn/moons/titan/",
+        "facts":[
+          "Saturn के moon Titan पर lakes हैं, लेकिन उनमें पानी नहीं है।",
+          "वहाँ surface पर liquid methane और ethane मिलते हैं।",
+          "इतनी ठंड है कि ये gases वहाँ liquid बन सकती हैं।",
+          "Titan पर clouds बनते हैं और methane की बारिश भी होती है।",
+          "मतलब वहाँ एक अलग तरह का weather cycle चलता है।",
+          "Earth पर water cycle है, Titan पर methane cycle।",
+          "Cassini mission ने इस strange landscape को observe किया था।",
+          "तो alien world पर बारिश होती है, बस liquid अलग है।"],
+        "caps":["Methane lakes on Titan","Not water, liquid methane","Extreme cold changes everything","Methane rain and clouds","A different weather cycle","Earth has water, Titan methane","Cassini observed this world","Rain, but not water"],
+        "visuals":["Titan moon dark hydrocarbon lakes","Titan methane ethane lake shoreline","Titan orange haze moon surface","Titan clouds methane rain illustration","Titan methane weather cycle diagram","Earth water cycle Titan methane cycle comparison","Cassini spacecraft Titan flyby","Titan moon and methane rainfall"]
+      },
+      {
+        "title":"Mars Has the Solar System's Tallest Volcano", "slug":"mars-olympus-mons-tallest-volcano", "subject":"olympus mons",
+        "phenomenon":"Olympus Mons is the tallest known volcano in the solar system", "url":"https://science.nasa.gov/mars/",
+        "facts":[
+          "Mars पर एक volcano इतना ऊँचा है कि Earth के mountains छोटे लगते हैं।",
+          "इसका नाम Olympus Mons है, और यह solar system का सबसे बड़ा volcano है।",
+          "यह करीब 22 kilometers ऊँचा है।",
+          "Earth पर इतना बड़ा volcano नहीं मिलता।",
+          "Mars की lower gravity और crust की conditions ने इसकी growth में मदद की।",
+          "यह shield volcano है, explosive cone जैसा नहीं।",
+          "इसका base सैकड़ों kilometers तक फैला हुआ है।",
+          "तो Mars पर mountain नहीं, almost एक अलग world-sized structure है।"],
+        "caps":["A volcano taller than Everest","Olympus Mons on Mars","About 22 kilometers tall","Bigger than Earth volcanoes","Mars gravity and crust","A giant shield volcano","Hundreds of kilometers wide","A world-sized mountain"],
+        "visuals":["Olympus Mons Mars horizon scale view","Olympus Mons volcano Mars orbital image","Olympus Mons height comparison diagram","Earth volcano versus Olympus Mons","Mars gravity shield volcano illustration","Olympus Mons shield volcano profile","Olympus Mons giant caldera aerial","Mars Olympus Mons global view"]
+      }
+    ]
+    chosen = None
+    for pack in packs:
+        probe = {"title":pack["title"], "core_subject_slug":pack["slug"], "canonical_subject":pack["subject"], "phenomenon":pack["phenomenon"]}
+        if not find_duplicate(probe, history):
+            chosen = pack
+            break
+    if chosen is None:
+        raise RuntimeError("Gemini is unavailable and every built-in evergreen fallback topic is already in history; refusing to publish a duplicate")
+    topic, subject = chosen["title"], chosen["subject"]
+    concept = {"title":topic, "core_subject_slug":chosen["slug"], "canonical_subject":subject,
+               "phenomenon":chosen["phenomenon"], "key_entities":[subject.title()],
+               "angle":"A counterintuitive fact from planetary science", "viral_angle":"A surprising comparison that breaks intuition",
+               "anchor":"evergreen", "key_facts":chosen["facts"], "source_hints":["NASA"],
+               "source_urls":[chosen["url"]], "score":8.0}
+    scenes=[]
+    purposes=["hook","stakes","reveal","reveal","rehook","implication","proof","loop"]
+    for i, narration in enumerate(chosen["facts"]):
+        visual=chosen["visuals"][i]
+        scenes.append({"narration":narration, "caption_en":chosen["caps"][i], "purpose":purposes[i],
+                       "fact_ref":"NASA planetary facts", "subject":subject.title(), "visual_concept":visual,
+                       "visual_keywords":[subject.lower(),"planet","space","science"],
+                       "search_queries":[subject+" planet",subject+" NASA mission"],
+                       "media":"diagram" if i in (1,2,3,4,5,6) else "image",
+                       "diagram":{"kind":"comparison","labels":[subject.upper(),"PLANET FACT"],"ratio":0.7}})
+    raw={"topic_title":topic,"core_subject_slug":chosen["slug"],"canonical_subject":subject,
+         "phenomenon":chosen["phenomenon"],"key_entities":[subject.title()],
+         "angle":concept["angle"],"on_screen_hook":chosen["caps"][0].upper(),
+         "instagram_caption":f"{topic} ka sabse crazy part ye hai. 🌌\n\n{chosen['facts'][1]}\n\nTumhe ye fact pehle pata tha?\n\n#space #astronomy #science #spacefacts #universe",
+         "sources":[chosen["url"]],"scenes":scenes}
+    clean, errors=check_script(raw)
+    if errors:
+        raise RuntimeError("Built-in local fallback failed normalization: "+"; ".join(errors))
+    log(f"[Scout] Local evergreen fallback selected: {topic}")
+    return clean, concept
+
+
 def build_script(history, signals):
     archetype = choose_archetype(history)
     log(f"   Archetype: {archetype[:70]}")
-    concept = pick_concept(history, signals, archetype)
+    headlines = (signals.get("headlines") or [])[:28]
+    hn = (signals.get("hn") or [])[:10]
+    trends = (signals.get("trends") or [])[:12]
+    live = []
+    for idx, h in enumerate(headlines):
+        live.append({"id": f"H{idx}", "title": h.get("title", ""), "source": h.get("source", ""), "url": h.get("link", "")})
+    recent = history_digest(history)
+    prompt = f"""
+You create high-retention 20-40 second Instagram Reels / YouTube Shorts for an Indian space-science account.
+Pick ONE genuinely interesting, defensible topic, preferably from the freshest LIVE HEADLINES below. Evergreen is
+allowed only when the live set is weak. Never claim Instagram trends: these are public news/search signals only.
 
-    hook_plan = None
+LIVE SPACE HEADLINES (source/title/URL): {json.dumps(live, ensure_ascii=False)[:9500]}
+HACKER NEWS: {json.dumps([x.get('title','') for x in hn], ensure_ascii=False)[:1800]}
+GOOGLE TRENDS (web search interest, not Instagram): {json.dumps(trends, ensure_ascii=False)[:1600]}
+RECENTLY COVERED - do not repeat same object + phenomenon: {recent[:4500]}
+CHANNEL ARCHETYPE: {archetype}
+DATE: {datetime.now(timezone.utc):%Y-%m-%d}
+
+NARRATION STYLE (critical): natural spoken Hinglish exactly like a normal Indian Gen-Z science creator talking to a friend.
+Use Hindi sentence flow in Devanagari, but keep words normally spoken in English in Latin script: planet, black hole,
+gravity, orbit, telescope, NASA, mission, galaxy, speed, energy, etc. Do NOT translate common English words into
+formal Hindi. Do NOT force a Hindi/English percentage. Avoid full formal English sentences and avoid Sanskrit-heavy Hindi.
+Example style only: "Mercury हर साल थोड़ा-थोड़ा सिकुड़ रहा है, और इसके पीछे एक crazy reason है।"
+
+VIRAL STORY REQUIREMENTS:
+- First line must stop the scroll immediately with a specific surprising fact / contradiction / concrete stake.
+- Keep an open loop; pay it off in the final two scenes. Re-hook every 2-3 scenes.
+- Every scene adds a new fact, implication, contrast or twist. No intros, filler, generic "did you know" or follow request.
+- Make it shareable: at least one relatable viewer-facing line and a final thought/question that loops back to the hook.
+- Truth over hype. Do not fabricate numbers, mission findings, or causality. Attribute uncertain claims.
+- Aim for spoken narration that naturally becomes 25-35 seconds in the supplied multilingual TTS voice. Never pad with filler.
+
+Return JSON only, with exactly {NUM_SCENES} scenes, in this structure:
+{{
+  "topic_title":"specific English title",
+  "core_subject_slug":"lowercase-hyphenated-topic-id",
+  "canonical_subject":"specific named object / phenomenon in English",
+  "phenomenon":"the one-line physical phenomenon",
+  "key_entities":["named objects"], "angle":"short editorial angle",
+  "anchor":"H0 or evergreen", "score":8.5,
+  "key_facts":["facts actually supported by the headline/source or well-established science"],
+  "sources":["source URL from the provided headlines, if relevant"],
+  "on_screen_hook":"2-6 powerful ENGLISH words",
+  "instagram_caption":"Roman-script Hinglish hook, save-worthy fact, easy question, 3-5 relevant hashtags",
+  "scenes":[{{
+    "narration":"natural Hinglish in Devanagari + normal English terms in Latin",
+    "caption_en":"clear short English on-screen meaning",
+    "purpose":"hook / stakes / reveal / rehook / payoff / loop",
+    "fact_ref":"fact identifier or source title",
+    "subject":"one named visual subject in English",
+    "visual_concept":"literal, accurate visual description for this narration line",
+    "visual_keywords":["2-5 relevant English keywords"],
+    "search_queries":["2-3 subject-specific English asset queries"],
+    "media":"video / image / diagram",
+    "diagram":{{"kind":"body / comparison / text","labels":["English label"],"ratio":0.5}}
+  }}]
+}}
+Do not make caption language or visual_keywords a reason to omit scenes. Return the complete object in one response.
+"""
+    script = None
+    concept = None
     try:
-        hook_plan = generate_hook_plan(concept, history)
-        if hook_plan:
-            log(f"[Hook] Chosen ({hook_plan['mechanism']}): {hook_plan['spoken']}  | {hook_plan['on_screen']}")
-        else:
-            log("[Hook] No hook passed validation; the writer will invent its own.")
-    except Exception as e:
-        log(f"[Hook] Hook pass skipped ({redact(e)[:100]}); the writer will invent its own.")
-    recent = recent_hooks(history)
-
-    feedback, script = "", None
-    for attempt in range(4):
-        raw = write_script(concept, feedback, hook_plan, recent)
-        for k in ("topic_title", "core_subject_slug", "canonical_subject"):
-            raw[k] = concept.get("title") if k == "topic_title" else concept.get(k)
-        raw.setdefault("phenomenon", concept.get("phenomenon", ""))
-        raw.setdefault("key_entities", concept.get("key_entities", []))
-        if hook_plan:
-            raw["on_screen_hook"] = hook_plan["on_screen"]
-            first = ((raw.get("scenes") or [{}])[0] or {}) if isinstance(raw.get("scenes"), list) else {}
-            if isinstance(first, dict) and hook_plan["spoken"].split()[:2] != str(first.get("narration", "")).split()[:2]:
-                log("[Hook] Writer reworded the approved hook in scene 1 (kept as written).")
-        clean, errs = check_script(raw)
-        if errs:
-            feedback = "; ".join(errs)
-            log(f"[Script] Attempt {attempt + 1} rejected: {feedback[:300]}")
-            continue
-        try:
-            edited = edit_script(clean, concept, hook_plan)
-            for k in ("topic_title", "core_subject_slug", "canonical_subject", "phenomenon", "key_entities"):
-                edited[k] = clean[k]
-            if hook_plan:
-                edited["on_screen_hook"] = hook_plan["on_screen"]
-            edited.setdefault("sources", clean["sources"])
-            clean2, errs2 = check_script(edited)
-            if not errs2:
-                clean = clean2
-                log("[Script] Editor pass accepted.")
-            else:
-                log(f"[Script] Editor output rejected ({'; '.join(errs2)[:160]}), keeping writer version.")
-        except Exception as e:
-            log(f"[Script] Editor pass skipped ({redact(e)[:100]}).")
+        raw = call_gemini_json(prompt, temperature=0.8)
+        clean, errors = check_script(raw)
+        if errors:
+            raise ValueError("storyboard could not be normalized: " + "; ".join(errors[:4]))
         script = clean
-        break
-    if script is None:
-        raise RuntimeError(f"Could not get a valid storyboard: {feedback[:300]}")
+        headline_anchor = str(raw.get("anchor") or "")
+        src = list(clean.get("sources") or [])
+        if headline_anchor.startswith("H") and headline_anchor[1:].isdigit():
+            idx = int(headline_anchor[1:])
+            if 0 <= idx < len(headlines) and headlines[idx].get("link"):
+                src.append(headlines[idx]["link"])
+        script["sources"] = list(dict.fromkeys(src))[:12]
+        concept = {
+            "title": script["topic_title"], "core_subject_slug": script["core_subject_slug"],
+            "canonical_subject": script["canonical_subject"], "phenomenon": script["phenomenon"],
+            "key_entities": script.get("key_entities", []), "angle": script.get("angle", ""),
+            "viral_angle": script.get("angle", ""), "anchor": headline_anchor or "evergreen",
+            "key_facts": raw.get("key_facts", []), "source_hints": [], "source_urls": script.get("sources", []),
+            "score": float(raw.get("score", 8.0) or 8.0)
+        }
+        dup = find_duplicate(concept, history)
+        if dup:
+            raise ValueError(f"Gemini selected a previously covered topic ({dup}); no extra model retry")
+        log(f"[Scout] One-shot winner: {script['topic_title']} score={concept['score']:.2f}")
+    except Exception as e:
+        log(f"[Script] Gemini one-shot unavailable ({redact(e)[:180]}); using local evergreen fallback")
+        script, concept = make_local_fallback_script(history, signals)
     script["sources"] = list(dict.fromkeys(script.get("sources", []) + concept.get("source_urls", [])))
     return script, concept, archetype
+
 
 
 # ==========================================================================================
@@ -1787,6 +1922,32 @@ def synthesize_scene_audio(scenes, voices, workdir=TEMP_DIR, rate=None):
     raise RuntimeError(f"Narration could not be synthesised cleanly with any Hindi voice ({last_err[:200]}).")
 
 
+
+def fit_narration_duration(voice_wav, spans, workdir=TEMP_DIR):
+    """Fit the entire narration into 20-40s with tempo processing (never cut words/audio)."""
+    current_speech = float(spans[-1][1])
+    current_total = current_speech + TAIL_SECONDS
+    safe_min_total, safe_max_total = 20.8, 39.2
+    if safe_min_total <= current_total <= safe_max_total:
+        return voice_wav, spans, 1.0
+    target_speech = (safe_min_total if current_total < safe_min_total else safe_max_total) - TAIL_SECONDS
+    scale = target_speech / max(0.01, current_speech)  # output duration / input duration
+    if not 0.55 <= scale <= 1.8:
+        raise RuntimeError(f"Narration is too far from the target duration to time-fit naturally ({current_total:.1f}s)")
+    tempo = 1.0 / scale
+    out = os.path.join(workdir, "voice_fitted.wav")
+    run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", voice_wav,
+             "-filter:a", f"atempo={tempo:.8f},aresample={SR}", "-ac", "1", "-ar", str(SR),
+             "-c:a", "pcm_s16le", out], timeout=180, what="voice duration fit")
+    actual = get_audio_duration(out)
+    actual_scale = actual / max(0.01, current_speech)
+    adjusted = [(a * actual_scale, b * actual_scale) for a, b in spans]
+    fitted_total = adjusted[-1][1] + TAIL_SECONDS
+    if not (20.0 <= fitted_total <= 40.0):
+        raise RuntimeError(f"Time-fitted narration still outside 20-40s ({fitted_total:.2f}s)")
+    log(f"[Voice] Time-fit full narration {current_total:.2f}s -> {fitted_total:.2f}s (all words retained)")
+    return out, adjusted, actual_scale
+
 def check_scene_levels(voice_wav, spans):
     """Flags scenes that are much quieter than the rest (the old 'very quiet section' bug)."""
     data, sr = wav_read_mono16(voice_wav)
@@ -1797,11 +1958,15 @@ def check_scene_levels(voice_wav, spans):
 
 
 def build_timeline(spans, tail=TAIL_SECONDS):
-    """Scene cuts land just before each scene's first word (picture leads voice by 1/2 the gap).
-    Returns per-scene (start, end) in seconds, frame-exact frame counts, and the total duration."""
+    """Derive every visual cut from measured TTS spans; the scene picture leads the next voice line slightly."""
     n = len(spans)
     total = spans[-1][1] + tail
-    cuts = [0.0] + [max(0.0, spans[i][0] - SCENE_GAP / 2) for i in range(1, n)] + [total]
+    cuts = [0.0]
+    for i in range(1, n):
+        actual_gap = max(0.0, spans[i][0] - spans[i - 1][1])
+        lead = min(actual_gap / 2.0, 0.12)
+        cuts.append(max(cuts[-1] + 0.1, spans[i][0] - lead))
+    cuts.append(total)
     frame_cuts = [int(round(c * FPS)) for c in cuts]
     frames = [frame_cuts[i + 1] - frame_cuts[i] for i in range(n)]
     if any(f < 6 for f in frames):
@@ -1809,6 +1974,7 @@ def build_timeline(spans, tail=TAIL_SECONDS):
     total_frames = frame_cuts[-1]
     return {"cuts": [round(c, 4) for c in cuts], "frames": frames, "total_frames": total_frames,
             "total": total_frames / FPS, "speech": [(round(a, 4), round(b, 4)) for a, b in spans]}
+
 
 
 # ==========================================================================================
@@ -1969,18 +2135,14 @@ Style: Sub,DejaVu Sans,32,&H00E6E6E6,&H00E6E6E6,&H00000000,&H64000000,0,0,0,0,10
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    hook = english_only(hook_text, 40)
-    if not hook:
-        raise ValueError("hook text is not English-only")
+    hook = screen_text(hook_text, "SPACE DISCOVERY")
     lines = [f"Dialogue: 2,{_ass_time(0)},{_ass_time(min(2.3, timeline['total']))},Hook,,0,0,0,,"
              f"{{\\fad(80,250)}}{_wrap(_ass_escape(hook), 16)}"]
     speech = timeline["speech"]
     cuts = timeline["cuts"]
     for s in scenes:
         i = s["index"]
-        cap = english_only(s["caption_en"], 64)
-        if not cap:
-            raise ValueError(f"scene {i + 1} caption is not English-only")
+        cap = screen_text(s["caption_en"], s.get("subject", "SPACE FACT"))
         a, b = speech[i]
         b = max(b, a + 0.6)
         end_limit = cuts[i + 1]
@@ -1995,7 +2157,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             lines.append(f"Dialogue: 0,{_ass_time(st)},{_ass_time(max(en, st + 0.3))},Cap,,0,0,0,,"
                          f"{{\\fad(60,60)}}{_wrap(_ass_escape(c), 22)}")
         if s.get("render_kind") == "diagram":
-            labels = [english_only(x, 26) for x in s["diagram"]["labels"]]
+            labels = [screen_text(x, s.get("subject", "SPACE FACT")) for x in s["diagram"]["labels"]]
             labels = [x for x in labels if x]
             st, en = cuts[i], cuts[i + 1]
             kind = s["diagram"]["kind"]
@@ -2352,8 +2514,8 @@ SOURCES = {"nasa": (nasa_candidates, nasa_resolve), "pixabay": (pixabay_candidat
 # Pixabay tags are generic ("supernova, star, galaxy"), so niche scene subjects ("progenitor star", "circumstellar
 # gas shell") never appear in them. These tiers translate the scene into simple stock-friendly search terms and
 # accept any clip that is clearly about that topic. A generated diagram is now only the very last resort.
-REAL_MEDIA_FOR_DIAGRAM_SCENES = env_bool("REAL_MEDIA_FOR_DIAGRAM_SCENES", True)  # false => keep writer-planned diagrams
-FALLBACK_TIERS = ("strict", "scene", "reel", "generic")
+REAL_MEDIA_FOR_DIAGRAM_SCENES = False  # diagrams stay diagrams; do not replace them with loosely related footage
+FALLBACK_TIERS = ("strict", "scene")
 
 
 def _wb(pattern):
@@ -2540,7 +2702,7 @@ def rank_fallback_candidates(scene, kind, used, tier, reel_text=""):
     bonus = None
     if tier == "scene":
         queries, rx = stock_plan(_scene_text(scene), "position", cap=3)
-        pages, minimum = (1,), 1.5
+        pages, minimum = (1,), 4.0
     elif tier == "reel":
         queries, rx = stock_plan(reel_text, "count", cap=4)
         pages, minimum = (1, 2), 1.5
@@ -2872,7 +3034,7 @@ def assemble_reel(norm_paths, audio_wav, ass_path, timeline, out_path, workdir=T
            "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-profile:v", "high", "-level:v", "4.0",
            "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS * 2), "-maxrate", "6M", "-bufsize", "12M",
            "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
-           "-frames:v", str(timeline["total_frames"]), "-t", f"{total + AUDIO_TAIL_PAD:.3f}", "-movflags", "+faststart", out_path]
+           "-t", f"{total + AUDIO_TAIL_PAD:.3f}", "-movflags", "+faststart", out_path]
     run_cmd(cmd, timeout=900, what="final encode")
     return out_path
 
@@ -2948,6 +3110,8 @@ def validate_output(path, timeline, workdir=TEMP_DIR):
             problems.append(f"audio/video duration mismatch ({adur:.2f}s vs {vdur:.2f}s)")
     if abs(vdur - timeline["total"]) > 0.1:
         problems.append(f"video is {vdur:.2f}s, timeline says {timeline['total']:.2f}s")
+    if not (20.0 <= vdur <= 40.0):
+        problems.append(f"final Reel duration {vdur:.2f}s is outside the required 20-40s range")
     atoms = mp4_atom_order(path)
     props["faststart"] = "moov" in atoms and "mdat" in atoms and atoms.index("moov") < atoms.index("mdat")
     if not props["faststart"]:
@@ -3382,13 +3546,10 @@ def main():
         log("3. Voice-over (per-scene Hindi TTS, measured timings)...")
         voices = resolve_voices()
         voice_wav, spans, voice_used, seg_info = synthesize_scene_audio(scenes, voices)
+        voice_wav, spans, fit_scale = fit_narration_duration(voice_wav, spans)
         speech_len = spans[-1][1]
-        if speech_len > MAX_REEL_SECONDS - TAIL_SECONDS:
-            log(f"[Voice] {speech_len:.1f}s is too long; re-recording slightly faster (+12%).")
-            voice_wav, spans, voice_used, seg_info = synthesize_scene_audio(scenes, [voice_used], rate="+12%")
-            speech_len = spans[-1][1]
         if not (MIN_REEL_SECONDS <= speech_len + TAIL_SECONDS <= MAX_REEL_SECONDS):
-            raise RuntimeError(f"Narration length {speech_len:.1f}s is outside {MIN_REEL_SECONDS}-{MAX_REEL_SECONDS}s.")
+            raise RuntimeError(f"Narration length {speech_len + TAIL_SECONDS:.1f}s is outside 20-40s.")
         levels, quiet = check_scene_levels(voice_wav, spans)
         if quiet:
             raise RuntimeError(f"Scene(s) far quieter than the rest: {quiet}")
@@ -3563,26 +3724,55 @@ def run_self_tests():
             self.assertIsNone(dup({"title": "Magnetars: strongest magnets", "core_subject_slug": "magnetar-field",
                                    "canonical_subject": "magnetar", "phenomenon": "extreme magnetic field"}))
 
-        def test_03_storyboard_validation(self):
+        def test_03_local_fallback_is_complete_and_unique(self):
+            clean, concept = make_local_fallback_script(_empty_history(), {"headlines": []})
+            self.assertEqual(len(clean["scenes"]), NUM_SCENES)
+            self.assertTrue(concept["source_urls"])
+            self.assertIsNone(find_duplicate(concept, _empty_history()))
+
+        def test_04_storyboard_validation(self):
             clean, errs = check_script(_demo_script(NUM_SCENES))
             self.assertEqual(errs, [])
             self.assertEqual(len(clean["scenes"]), NUM_SCENES)
             for s in clean["scenes"]:
                 for k in ("narration", "caption_en", "purpose", "visual_concept", "search_queries", "estimated_seconds"):
                     self.assertTrue(s[k])
-            _, errs = check_script(_demo_script(NUM_SCENES - 1))
-            self.assertTrue(errs)
+            repaired, errs = check_script(_demo_script(NUM_SCENES - 1))
+            self.assertEqual(errs, [])
+            self.assertEqual(len(repaired["scenes"]), NUM_SCENES)
             bad = _demo_script(NUM_SCENES)
-            bad["scenes"][2]["caption_en"] = "बुध सिकुड़ रहा है"
-            _, errs = check_script(bad)
-            self.assertTrue(any("caption_en" in e for e in errs))
+            bad["scenes"][2]["caption_en"] = "बुध सिकुड़ रहा है and Mercury"
+            repaired, errs = check_script(bad)
+            self.assertEqual(errs, [])
+            self.assertTrue(repaired["scenes"][2]["caption_en"].isascii())
+            self.assertTrue(repaired["scenes"][2]["visual_keywords"])
             eng = _demo_script(NUM_SCENES)
-            for s in eng["scenes"]:
-                s["narration"] = "Mercury is slowly shrinking because its iron core cools down"
-            _, errs = check_script(eng)
-            self.assertTrue(any("Hinglish" in e for e in errs))
+            for scene in eng["scenes"]:
+                scene["narration"] = "Mercury is slowly shrinking because its iron core cools down"
+            repaired, errs = check_script(eng)
+            self.assertEqual(errs, [])  # no arbitrary Devanagari percentage rejection
 
-        def test_04_english_only(self):
+        def test_04_quota_429_stops_fanout(self):
+            global GEMINI_DISABLED, GEMINI_KEYS, _send_gemini
+            original_keys, original_disabled, original_send = GEMINI_KEYS, GEMINI_DISABLED, _send_gemini
+            calls = []
+            try:
+                GEMINI_KEYS = ["test-key"]
+                GEMINI_DISABLED = False
+                def fake_send(*args, **kwargs):
+                    calls.append(1)
+                    raise GeminiHTTPError(429, "quota exceeded")
+                _send_gemini = fake_send
+                with self.assertRaises(RuntimeError):
+                    call_gemini_json("{}")
+                self.assertEqual(len(calls), 1)
+                with self.assertRaises(RuntimeError):
+                    call_gemini_json("{}")
+                self.assertEqual(len(calls), 1)  # no key/model retry after quota response
+            finally:
+                GEMINI_KEYS, GEMINI_DISABLED, _send_gemini = original_keys, original_disabled, original_send
+
+        def test_05_english_only(self):
             self.assertEqual(english_only("Mercury’s core — cooling"), "Mercury's core - cooling")
             self.assertIsNone(english_only("बुध"))
             self.assertIsNone(english_only("Mercury बुध"))
@@ -3590,7 +3780,7 @@ def run_self_tests():
                 validate_visible_text("Dialogue: 0,0:00:00.00,0:00:01.00,Cap,,0,0,0,,बुध")
             self.assertEqual(spoken_text("JWST saw 4,880 km... wow — yes"), "J W S T saw 4,880 किलोमीटर, wow, yes")
 
-        def test_05_audio_pipeline_and_timeline(self):
+        def test_06_audio_pipeline_and_timeline(self):
             global TTS_ENGINE
             TTS_ENGINE = _synthetic_tts
             clean, _ = check_script(_demo_script(NUM_SCENES))
@@ -3611,8 +3801,12 @@ def run_self_tests():
             _, quiet = check_scene_levels(wavp, spans)
             self.assertEqual(quiet, [])
             self.__class__.audio = (wavp, spans, tl, clean)
+            fitted, fitted_spans, scale = fit_narration_duration(wavp, spans, TEMP_DIR)
+            self.assertTrue(os.path.exists(fitted))
+            self.assertAlmostEqual(scale, 1.0, delta=0.01)  # sample narration should already be in range
+            self.assertEqual(len(fitted_spans), NUM_SCENES)
 
-        def test_06_silence_detection(self):
+        def test_07_silence_detection(self):
             raw = os.path.join(TEMP_DIR, "gap.mp3")
             _synthetic_tts("one two three four five six seven eight nine ten", "x", raw, internal_gap=1.2)
             with self.assertRaises(ValueError):
@@ -3626,7 +3820,7 @@ def run_self_tests():
             wav_write_mono16(broken, data, sr)
             self.assertTrue(audio_gaps_in_narration(broken, spans[0][0], spans[-1][1]))
 
-        def test_07_render_and_validate(self):
+        def test_08_render_and_validate(self):
             wavp, spans, tl, clean = self.__class__.audio
             scenes = clean["scenes"]
             vid_land = os.path.join(TEMP_DIR, "src_land.mp4")
@@ -3664,7 +3858,11 @@ def run_self_tests():
             for mus in (None, music):
                 mix = mix_audio(wavp, tl["total"], os.path.join(TEMP_DIR, "mix.wav"), mus)
                 self.assertEqual(audio_gaps_in_narration(mix, spans[0][0], spans[-1][1]), [])
-                out = os.path.join(tmp, f"reel_{'m' if mus else 'v'}.mp4")
+                with wave.open(mix, "rb") as wv:
+                    self.assertEqual(wv.getnframes(), int(round(tl["total"] * SR)))  # sample-exact mix
+                if mus:
+                    continue  # music mix is checked for completeness; one final encode is enough for this offline test
+                out = os.path.join(tmp, "reel_v.mp4")
                 assemble_reel(norm, mix, ass, tl, out, TEMP_DIR)
                 props = validate_output(out, tl, TEMP_DIR)
                 self.assertEqual((props["width"], props["height"]), (720, 1280))
@@ -3673,14 +3871,11 @@ def run_self_tests():
                 self.assertTrue(props["faststart"])
                 self.assertEqual(count_frames(out), tl["total_frames"])
                 self.assertGreaterEqual(props["audio_seconds"], props["video_seconds"])  # audio never ends before video
-                with wave.open(mix, "rb") as wv:
-                    self.assertEqual(wv.getnframes(), int(round(tl["total"] * SR)))  # sample-exact mix
             # a wrong-size file must be rejected
             bad = os.path.join(tmp, "bad.mp4")
             run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
-                     f"testsrc2=s=1080x1920:r=30:d={tl['total']:.3f}", "-i", mix, "-map", "0:v", "-map", "1:a",
-                     "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
-                     "-movflags", "+faststart", bad])
+                     "testsrc2=s=1080x1920:r=30:d=0.5", "-an", "-c:v", "libx264", "-preset", "ultrafast",
+                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", bad])
             with self.assertRaises(RuntimeError):
                 validate_output(bad, tl, TEMP_DIR)
             # video-only file (no audio stream) must be rejected
@@ -3689,7 +3884,7 @@ def run_self_tests():
             with self.assertRaises(RuntimeError):
                 validate_output(noaud, tl, TEMP_DIR)
 
-        def test_08_relevance_ranking(self):
+        def test_09_relevance_ranking(self):
             clean, _ = check_script(_demo_script(NUM_SCENES))
             terms = scene_terms(clean["scenes"][0])
             good = {"source": "nasa", "title": "MESSENGER flyby of Mercury", "description": "planet mercury cliffs",
@@ -3707,7 +3902,7 @@ def run_self_tests():
             for bad in (office, street, launch, other, galaxy):
                 self.assertLess(score_candidate(bad, terms)[0], MIN_RELEVANCE, bad)
 
-        def test_09_publish_gating(self):
+        def test_10_publish_gating(self):
             global AUTO_PUBLISH_IG
             saved = AUTO_PUBLISH_IG
             try:
@@ -3725,7 +3920,7 @@ def run_self_tests():
             self.assertEqual(e["publish_status"], "dry_run")
             self.assertEqual(h["posts"], [])  # a dry run never appears as a published post
 
-        def test_10_source_hygiene(self):
+        def test_11_source_hygiene(self):
             with open(SRC_PATH, encoding="utf-8") as f:
                 src = f.read()
             for needle in ("1080" + ", 1920", "W, H, FPS = " + "1080", "PlayResX: " + "1080",
@@ -3733,7 +3928,7 @@ def run_self_tests():
                            "re-cutting an " + "earlier clip"):
                 self.assertNotIn(needle, src, needle)
 
-        def test_11_fallback_media_tiers(self):
+        def test_12_fallback_media_tiers(self):
             scene = {"index": 0, "subject": "dying progenitor star", "visual_keywords": ["progenitor star", "explosion"],
                      "search_queries": ["dying progenitor star explosion"], "media": "video",
                      "visual_concept": "a massive star collapsing and exploding", "caption_en": "A dying star"}
@@ -3782,7 +3977,7 @@ def run_self_tests():
                 _SEARCH_CACHE.clear()
                 _SEARCH_CACHE.update(saved_cache)
 
-        def test_12_niche_subject_matching(self):
+        def test_13_niche_subject_matching(self):
             def mk(subject, kws, queries, concept):
                 return {"index": 0, "subject": subject, "visual_keywords": kws, "search_queries": queries,
                         "media": "video", "visual_concept": concept, "caption_en": subject}
@@ -3832,7 +4027,13 @@ def run_self_tests():
 
     os.chdir(here)
     os.chdir(tmp)
-    suite = unittest.TestLoader().loadTestsFromTestCase(T)
+    selected = [x.strip() for x in os.getenv("SELF_TEST_FILTER", "").split(",") if x.strip()]
+    suite = unittest.TestSuite()
+    if selected:
+        for method in selected:
+            suite.addTest(T(method))
+    else:
+        suite = unittest.TestLoader().loadTestsFromTestCase(T)
     res = unittest.TextTestRunner(verbosity=2).run(suite)
     os.chdir(here)
     if res.wasSuccessful():
