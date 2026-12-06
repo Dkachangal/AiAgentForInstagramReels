@@ -1140,16 +1140,16 @@ _ASCII_MAP = {
 }
 
 PRONUNCIATION = [
-    (r"\bJWST\b", "J W S T"),
+    (r"\bJWST\b", "James Webb Space Telescope"),
     (r"\bNASA\b", "नासा"),
     (r"\bISRO\b", "इसरो"),
     (r"\bESA\b", "E S A"),
     (r"\bISS\b", "I S S"),
-    (r"\bAU\b", "A U"),
-    (r"(\d)\s*km/s\b", r"\1 किलोमीटर प्रति सेकंड"),
-    (r"(\d)\s*km\b", r"\1 किलोमीटर"),
-    (r"(\d)\s*°C\b", r"\1 डिग्री सेल्सियस"),
-    (r"(\d)\s*%", r"\1 प्रतिशत"),
+    (r"\bAU\b", "astronomical units"),
+    (r"(\d)\s*km/s\b", r"\1 kilometers per second"),
+    (r"(\d)\s*km\b", r"\1 kilometers"),
+    (r"(\d)\s*°C\b", r"\1 degrees Celsius"),
+    (r"(\d)\s*%", r"\1 percent"),
     (r"\bSgr A\*", "Sagittarius A star"),
     (r"\bvs\.?\b", "versus"),
 ]
@@ -1355,7 +1355,7 @@ def make_local_fallback_script(history, signals):
             "slug": "venus-rotation-longer-than-year",
             "subject": "venus",
             "phenomenon": "Venus sidereal rotation takes longer than its orbital year",
-            "url": "[https://science.nasa.gov/venus/](https://science.nasa.gov/venus/)",
+            "url": "https://science.nasa.gov/venus/",
             "facts": [
                 "Venus पर एक दिन उसके पूरे एक साल से भी लंबा होता है।",
                 "अपनी axis पर एक rotation पूरा करने में Venus को 243 Earth days लगते हैं।",
@@ -1383,7 +1383,7 @@ def make_local_fallback_script(history, signals):
             "slug": "bootes-void-cosmic-nothingness",
             "subject": "bootes void",
             "phenomenon": "A colossal 330 million light-year cosmic void with almost no galaxies",
-            "url": "[https://science.nasa.gov/universe/](https://science.nasa.gov/universe/)",
+            "url": "https://science.nasa.gov/universe/",
             "facts": [
                 "Universe में एक जगह ऐसी है जो 330 million light-years तक लगभग खाली है।",
                 "इसे Boötes Void कहते हैं, और यह space का सबसे eerie region है।",
@@ -1411,7 +1411,7 @@ def make_local_fallback_script(history, signals):
             "slug": "neutron-star-extreme-density",
             "subject": "neutron star",
             "phenomenon": "Extreme degenerate matter density inside collapsed stellar cores",
-            "url": "[https://science.nasa.gov/universe/stars/neutron-stars/](https://science.nasa.gov/universe/stars/neutron-stars/)",
+            "url": "https://science.nasa.gov/universe/stars/neutron-stars/",
             "facts": [
                 "एक neutron star का सिर्फ एक चम्मच matter Mount Everest से भारी होता है।",
                 "जब एक massive star supernova में explode होता है तो उसका core collapse कर जाता है।",
@@ -1439,7 +1439,7 @@ def make_local_fallback_script(history, signals):
             "slug": "rogue-planets-without-star",
             "subject": "rogue planet",
             "phenomenon": "Free-floating planetary-mass objects ejected from star systems",
-            "url": "[https://science.nasa.gov/exoplanets/](https://science.nasa.gov/exoplanets/)",
+            "url": "https://science.nasa.gov/exoplanets/",
             "facts": [
                 "Milky Way में billions ऐसे planets हैं जिनका कोई Sun ही नहीं है।",
                 "इन्हें rogue planets कहते हैं, जो eternal darkness में अकेले drift करते हैं।",
@@ -1467,7 +1467,7 @@ def make_local_fallback_script(history, signals):
             "slug": "magnetar-extreme-magnetic-field",
             "subject": "magnetar",
             "phenomenon": "Ultramagnetic neutron stars with 10^15 Gauss magnetic fields",
-            "url": "[https://science.nasa.gov/universe/](https://science.nasa.gov/universe/)",
+            "url": "https://science.nasa.gov/universe/",
             "facts": [
                 "Universe का सबसे powerful magnet एक star है जिसे magnetar कहते हैं।",
                 "इसकी magnetic field Earth से एक quadrillion गुना ज़्यादा strong होती है।",
@@ -1495,7 +1495,7 @@ def make_local_fallback_script(history, signals):
             "slug": "ton-618-ultramassive-black-hole",
             "subject": "ton 618",
             "phenomenon": "Ultramassive quasar black hole with 66 billion solar masses",
-            "url": "[https://science.nasa.gov/universe/black-holes/](https://science.nasa.gov/universe/black-holes/)",
+            "url": "https://science.nasa.gov/universe/black-holes/",
             "facts": [
                 "TON 618 इतना विशाल black hole है कि हमारा पूरा solar system इसके अंदर समा जाए।",
                 "इसका mass हमारे Sun से 66 billion गुना ज़्यादा है।",
@@ -1523,7 +1523,7 @@ def make_local_fallback_script(history, signals):
             "slug": "europa-subsurface-ocean-water",
             "subject": "europa",
             "phenomenon": "Subsurface liquid ocean beneath Jupiter moon Europa's ice shell",
-            "url": "[https://europa.nasa.gov/](https://europa.nasa.gov/)",
+            "url": "https://europa.nasa.gov/",
             "facts": [
                 "Jupiter के moon Europa पर Earth के सभी oceans से दोगुना पानी मौजूद है।",
                 "लेकिन यह सारा पानी 15 से 25 kilometers मोटी ice shell के नीचे छिपा है।",
@@ -1551,7 +1551,7 @@ def make_local_fallback_script(history, signals):
             "slug": "saturn-hexagon-polar-storm",
             "subject": "hexagon storm",
             "phenomenon": "Persistent hexagonal jet stream around Saturn's north pole",
-            "url": "[https://science.nasa.gov/saturn/](https://science.nasa.gov/saturn/)",
+            "url": "https://science.nasa.gov/saturn/",
             "facts": [
                 "Saturn के north pole पर एक giant storm है जिसका shape exact hexagon जैसा है।",
                 "इस six-sided hurricane की हर एक side करीब 14,500 kilometers लंबी है।",
@@ -1579,7 +1579,7 @@ def make_local_fallback_script(history, signals):
             "slug": "io-jupiter-volcanic-lava-moon",
             "subject": "io",
             "phenomenon": "Tidal heating driving over 400 active volcanoes on Jupiter's moon Io",
-            "url": "[https://science.nasa.gov/jupiter/moons/io/](https://science.nasa.gov/jupiter/moons/io/)",
+            "url": "https://science.nasa.gov/jupiter/moons/io/",
             "facts": [
                 "Jupiter का moon Io हमारे solar system की सबसे volcanic जगह है।",
                 "यहां पानी की lakes नहीं, बल्कि उबलते हुए molten lava के oceans हैं।",
@@ -1607,7 +1607,7 @@ def make_local_fallback_script(history, signals):
             "slug": "time-dilation-near-black-hole",
             "subject": "time dilation",
             "phenomenon": "Gravitational time dilation predicted by Einstein's General Relativity",
-            "url": "[https://science.nasa.gov/universe/black-holes/](https://science.nasa.gov/universe/black-holes/)",
+            "url": "https://science.nasa.gov/universe/black-holes/",
             "facts": [
                 "Black hole के पास समय सच में धीमा हो जाता है, और यह कोई movie trick नहीं है।",
                 "Einstein की General Relativity बताती है कि mass spacetime को bend करता है।",
@@ -1635,7 +1635,7 @@ def make_local_fallback_script(history, signals):
             "slug": "voyager-1-interstellar-space-signal",
             "subject": "voyager",
             "phenomenon": "Humanity's farthest spacecraft communicating across 24 billion kilometers",
-            "url": "[https://voyager.jpl.nasa.gov/](https://voyager.jpl.nasa.gov/)",
+            "url": "https://voyager.jpl.nasa.gov/",
             "facts": [
                 "1977 में launch हुआ Voyager 1 आज भी 24 billion kilometers दूर से Earth को signal भेज रहा है।",
                 "यह human history का पहला object है जो Sun के heliosphere को पार कर चुका है।",
@@ -1663,7 +1663,7 @@ def make_local_fallback_script(history, signals):
             "slug": "stephenson-2-18-largest-star",
             "subject": "stephenson 2-18",
             "phenomenon": "Extreme red supergiant star with radius over 2,150 times the Sun",
-            "url": "[https://science.nasa.gov/universe/stars/](https://science.nasa.gov/universe/stars/)",
+            "url": "https://science.nasa.gov/universe/stars/",
             "facts": [
                 "हमारा Sun Earth से 1.3 million गुना बड़ा है, फिर भी एक star के सामने धूल जैसा है।",
                 "इसका नाम Stephenson 2-18 है, जो known universe के सबसे बड़े stars में से एक है।",
@@ -1811,11 +1811,21 @@ PRIMARY GOAL - RIDE WHAT IS TRENDING ON INSTAGRAM & YOUTUBE RIGHT NOW:
    - BACKUP ONLY (if IG & YT blocks are empty or every item in them is already in [RECENTLY COVERED]): pick the single highest-curiosity story from [LIVE SPACE HEADLINES] ("H0"...) or [HACKER NEWS SPACE].
    - You have NO external internet access beyond these blocks; NEVER invent fake trends or unverified numbers.
    - Put the exact ID ("IG0", "YT0", or "H0") in "anchor".
-2. GEN-Z SCROLL-STOPPING 2.5-SECOND HOOK (CRITICAL):
-   - Goal is maximum retention, shares, and saves among Indian Gen-Z viewers.
-   - "on_screen_hook" (2-5 ALL-CAPS English words) + Scene 1 narration MUST hit like a pattern-interrupt in the first 2.5 seconds (an insane scale comparison, counterintuitive physics twist, or existential "what if").
+2. GEN-Z SCROLL-STOPPING 2.5-SECOND HOOK & MIXED-SCRIPT VOICE RULES (CRITICAL):
+   - Goal: maximum retention, shares, and saves among Indian Gen-Z viewers with sharp, punchy, zero-cringe energy—never stiff textbook Hindi.
+   - "on_screen_hook" (2-5 ALL-CAPS English words) + Scene 1 narration MUST hit like an immediate pattern-interrupt in the first 2.5 seconds (insane scale comparison, counterintuitive physics twist, or existential "what if").
    - BANNED openings: never start with "Aaj hum baat karenge", "Kya aap jaante hain", "Did you know", or slow textbook intros.
-   - End Scene {NUM_SCENES} with a sharp loop or brain-melting question that forces comments and rewatches.
+   - STRICT SCRIPT SPLIT (MANDATORY FOR en-AU-WilliamMultilingualNeural):
+     * Every single Hindi word MUST be written in pure Devanagari script (e.g., है, क्या, में, और, नहीं, होता, करते)—NEVER write Romanized/Hinglish Hindi words in Latin letters (no "hai", "kya", "mein", "aur", "nahi", "karne").
+     * Every English word, number, and science/tech term MUST be written in normal English/Latin script (e.g., exoplanet, glass, black hole, gravity, neutron stars, light-years, NASA, ISRO, 243 Earth days).
+     * Result: every narration sentence is a natural mix of pure Devanagari Hindi words and plain English words—zero Romanized Hindi.
+   - Pacing & punctuation for clean TTS delivery:
+     * Keep each scene crisp (6-11 words per scene, ~60-80 words total across all {NUM_SCENES} scenes) so total runtime lands naturally in 24-34s with zero speed distortion.
+     * Keep sentences direct and punchy; avoid ellipses (...), em-dashes (—), parentheses, or awkward symbols. Spell out units in English words (e.g., "kilometers", "percent", "degrees Celsius").
+     * End every scene's narration with a single clean period (। or .) or question mark (?).
+   - High-energy Gen-Z examples (match the punchy hook energy, do NOT copy topics these are examples just to tell u the format English in english, and Hindi in Devnagri !):
+     * Hook: "THIS PLANET RAINS GLASS" -> Scene 1: "एक ऐसा exoplanet है जहां बारिश पिघले glass की होती है।"
+     * Hook: "NASA FOUND A MISSING STAR" -> Scene 1: "Scientists ने एक giant star को track किया और अगले साल वो गायब हो गया।"
 
 [TRENDING INSTAGRAM SPACE REELS]:
 {json.dumps(ig_live, ensure_ascii=False)[:3000]}
@@ -1827,7 +1837,7 @@ PRIMARY GOAL - RIDE WHAT IS TRENDING ON INSTAGRAM & YOUTUBE RIGHT NOW:
 {json.dumps(live, ensure_ascii=False)[:5500]}
 
 [BACKUP - HACKER NEWS SPACE]:
-{json.dumps([x.get("title", "") for x in hn], ensure_ascii=False)[:1000]}
+{json.dumps([x.get("title", "") for x in hn], ensure_ascii=False)[:1000]}   
 
 [RECENTLY COVERED - NEVER REPEAT ANY OF THESE SUBJECTS OR PHENOMENA]:
 {recent[:5000]}
@@ -1835,14 +1845,6 @@ PRIMARY GOAL - RIDE WHAT IS TRENDING ON INSTAGRAM & YOUTUBE RIGHT NOW:
 
 [SECONDARY ARCHETYPE INSPIRATION]: {archetype}
 
-GEN-Z HINGLISH NARRATION STYLE & EXAMPLES (CRITICAL):
-- Sound like a sharp, high-energy Indian Gen-Z science creator dropping an insane realization to a friend—fast, crisp, zero cringe, zero stiff textbook Hindi.
-- Write Hindi sentence flow in Devanagari, keeping standard English science/tech words in Latin script:
-  e.g., planet, black hole, orbit, gravity, telescope, NASA, ISRO, mission, galaxy, asteroid, speed, energy, light-years, signal.
-- Good Gen-Z hook examples (match this energy, do NOT copy these topics):
-  * Hook: "THIS PLANET RAINS GLASS" -> Scene 1: "एक ऐसा exoplanet है जहां बारिश पानी की नहीं, पिघले हुए glass की होती है।"
-  * Hook: "NASA FOUND A MISSING STAR" -> Scene 1: "Scientists ने एक giant star को track किया, और अगले ही साल वो बिना supernova के गायब हो गया।"
-- Keep each scene punchy (6-12 words per scene, ~60-80 words total across all {NUM_SCENES} scenes) so voice-over lands naturally between 24 and 34 seconds without speed distortion.
 
 VISUALS RULE (CRITICAL FOR REAL FOOTAGE MATCHING):
 - Every scene MUST use real space footage or astronomy photography ("media": "video" or "image", never "diagram").
@@ -4218,13 +4220,13 @@ def run_self_tests():
                         "hashtag": "#space",
                         "media_type": "VIDEO",
                         "engagement": 45000,
-                        "permalink": "[https://www.instagram.com/reel/demo123/](https://www.instagram.com/reel/demo123/)",
+                        "permalink": "https://www.instagram.com/reel/demo123/",
                     }],
                     "youtube": [{
                         "title": "JWST Just Spotted Something Impossible",
                         "channel": "Astrum",
                         "views": 900000,
-                        "url": "[https://www.youtube.com/watch?v=demo456](https://www.youtube.com/watch?v=demo456)",
+                        "url": "https://www.youtube.com/watch?v=demo456",
                     }],
                     "headlines": [],
                     "hn": [],
@@ -4233,7 +4235,7 @@ def run_self_tests():
                 self.assertIn("TRENDING INSTAGRAM SPACE REELS", seen_prompts[0])
                 self.assertIn("TRENDING YOUTUBE SPACE VIDEOS", seen_prompts[0])
                 self.assertTrue(concept["anchor"].startswith("IG0:"))
-                self.assertIn("[https://www.instagram.com/reel/demo123/](https://www.instagram.com/reel/demo123/)", script["sources"])
+                self.assertIn("https://www.instagram.com/reel/demo123/", script["sources"])
             finally:
                 GEMINI_KEYS, GEMINI_MODELS = orig_keys, orig_models
                 _send_gemini, LOCKED_COMBO, GEMINI_EXHAUSTED = orig_send, orig_locked, orig_exh
