@@ -10,7 +10,8 @@
     "The Future Night Sky Where All Galaxies Disappear",
     "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
     "When Sunspots Collide: The Physics of Magnetic Annihilation",
-    "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old"
+    "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
+    "Saturn Is Less Dense Than Water"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -22,7 +23,8 @@
     "cosmic-isolation-local-group",
     "gaia-hypervelocity-stars",
     "colliding-sunspots-solar-flares",
-    "jades-gs-z14-0-cosmic-dawn"
+    "jades-gs-z14-0-cosmic-dawn",
+    "saturn-density-lower-than-water"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -100,7 +102,9 @@
     "pixabay_121186",
     "pixabay_37440",
     "nasa_PIA05517",
-    "pixabay_27391"
+    "pixabay_27391",
+    "nasa_PIA21052",
+    "nasa_PIA12557"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -112,7 +116,8 @@
     "Dead Worlds & Deep Future (what happens to Earth, the Sun and the galaxy in the far future, with real physics)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Latest Discovery Decoded (a cutting-edge finding and the implication most people miss)"
+    "Latest Discovery Decoded (a cutting-edge finding and the implication most people miss)",
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
   ],
   "posts": [
     {
@@ -204,6 +209,15 @@
       "anchor": "evergreen",
       "score": 8.45,
       "ig_media_id": "18199931578415117"
+    },
+    {
+      "time": "2026-12-06T11:16:51+00:00",
+      "topic": "Saturn Is Less Dense Than Water",
+      "slug": "saturn-density-lower-than-water",
+      "hook": "SATURN COULD FLOAT",
+      "anchor": "evergreen",
+      "score": 8.0,
+      "ig_media_id": "18123679463050194"
     }
   ],
   "entries": [
@@ -518,6 +532,34 @@
       "permalink": "https://www.instagram.com/reel/Dgl-39-Jide/",
       "yt_video_id": "TGtCSDgG8xg",
       "yt_url": "https://www.youtube.com/shorts/TGtCSDgG8xg"
+    },
+    {
+      "id": "2026-12-06T11:16:51+00:00-saturn-density-lower-than-water",
+      "title": "Saturn Is Less Dense Than Water",
+      "slug": "saturn-density-lower-than-water",
+      "canonical_subject": "saturn",
+      "phenomenon": "Saturn's average density is lower than liquid water",
+      "key_entities": [
+        "Saturn"
+      ],
+      "angle": "A counterintuitive fact from planetary science",
+      "date": "2026-12-06T11:16:51+00:00",
+      "hook": "SATURN COULD FLOAT",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+      "anchor": "evergreen",
+      "score": 8.0,
+      "asset_ids": [
+        "nasa_PIA21052",
+        "nasa_PIA12557"
+      ],
+      "sources": [
+        "https://science.nasa.gov/saturn/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18123679463050194",
+      "permalink": "https://www.instagram.com/reel/Dgmubrpoufv/",
+      "yt_video_id": "eSB_BLTcPvQ",
+      "yt_url": "https://www.youtube.com/shorts/eSB_BLTcPvQ"
     }
   ]
 }
