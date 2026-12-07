@@ -14,7 +14,8 @@
     "Saturn Is Less Dense Than Water",
     "NASA Just Captured the Sound of Solar Wind",
     "What If Every Black Hole Is a New Universe?",
-    "Are There Undiscovered Elements?"
+    "Are There Undiscovered Elements?",
+    "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -30,7 +31,8 @@
     "saturn-density-lower-than-water",
     "parker-solar-probe-sounds-of-solar-wind",
     "black-hole-cosmology-baby-universes",
-    "undiscovered-elements-pbs-space-time"
+    "undiscovered-elements-pbs-space-time",
+    "neptune-interior-mysteries"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -134,7 +136,15 @@
     "pixabay_211787",
     "pixabay_110637",
     "pixabay_img_9221573",
-    "pixabay_293252"
+    "pixabay_293252",
+    "nasa_JPL-20191001-WHATSUf-0001-Whats Up October 2019",
+    "pixabay_10851",
+    "pixabay_img_571900",
+    "pixabay_188508",
+    "pixabay_1020",
+    "pixabay_201947",
+    "nasa_GSFC_20171208_Archive_e000101",
+    "pixabay_20042"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -150,7 +160,8 @@
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
   ],
   "posts": [
     {
@@ -278,6 +289,15 @@
       "anchor": "YT0: Are There Undiscovered Elements?",
       "score": 9.5,
       "ig_media_id": "17978808048151463"
+    },
+    {
+      "time": "2026-12-07T04:07:22+00:00",
+      "topic": "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
+      "slug": "neptune-interior-mysteries",
+      "hook": "NEPTUNE IS BREAKING PHYSICS",
+      "anchor": "YT5: Something Is Very Wrong Inside Neptune",
+      "score": 9.3,
+      "ig_media_id": "18022108949957827"
     }
   ],
   "entries": [
@@ -731,6 +751,40 @@
       "permalink": "https://www.instagram.com/reel/DgnHgrQFMOX/",
       "yt_video_id": "OYUJimQ0q0Y",
       "yt_url": "https://www.youtube.com/shorts/OYUJimQ0q0Y"
+    },
+    {
+      "id": "2026-12-07T04:07:22+00:00-neptune-interior-mysteries",
+      "title": "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
+      "slug": "neptune-interior-mysteries",
+      "canonical_subject": "neptune",
+      "phenomenon": "Supersonic atmospheric winds, anomalous internal heat generation, and mantle diamond precipitation",
+      "key_entities": [
+        "Neptune"
+      ],
+      "angle": "Explores the bizarre, extreme interior conditions of Neptune where extreme pressure crushes carbon into actual falling diamonds",
+      "date": "2026-12-07T04:07:22+00:00",
+      "hook": "NEPTUNE IS BREAKING PHYSICS",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+      "anchor": "YT5: Something Is Very Wrong Inside Neptune",
+      "score": 9.3,
+      "asset_ids": [
+        "nasa_JPL-20191001-WHATSUf-0001-Whats Up October 2019",
+        "pixabay_10851",
+        "pixabay_img_571900",
+        "pixabay_188508",
+        "pixabay_1020",
+        "pixabay_201947",
+        "nasa_GSFC_20171208_Archive_e000101",
+        "pixabay_20042"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=or7HNFrK3Lg"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18022108949957827",
+      "permalink": "https://www.instagram.com/reel/DgoiEw8AXl2/",
+      "yt_video_id": "7uXLWO0FDEA",
+      "yt_url": "https://www.youtube.com/shorts/7uXLWO0FDEA"
     }
   ]
 }
