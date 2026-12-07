@@ -16,7 +16,8 @@
     "What If Every Black Hole Is a New Universe?",
     "Are There Undiscovered Elements?",
     "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
-    "The Moon Is Shrinking and Triggering Moonquakes"
+    "The Moon Is Shrinking and Triggering Moonquakes",
+    "First Images from NASA's Roman Space Telescope Revealed"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -34,7 +35,8 @@
     "black-hole-cosmology-baby-universes",
     "undiscovered-elements-pbs-space-time",
     "neptune-interior-mysteries",
-    "moon-shrinking-moonquakes"
+    "moon-shrinking-moonquakes",
+    "roman-space-telescope-first-images"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -154,7 +156,15 @@
     "pixabay_22034",
     "nasa_PROMISE - 1",
     "pixabay_img_7570297",
-    "pixabay_1981"
+    "pixabay_1981",
+    "nasa_15081- Roman Mission Trailer - Long",
+    "pixabay_1209",
+    "nasa_0200205",
+    "pixabay_129643",
+    "pixabay_126662",
+    "pixabay_31420",
+    "nasa_GSFC_20171208_Archive_e000791",
+    "nasa_Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -172,7 +182,8 @@
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
   ],
   "posts": [
     {
@@ -318,6 +329,15 @@
       "anchor": "YT6: The Moon Is Shrinking",
       "score": 9.2,
       "ig_media_id": "17932096035434151"
+    },
+    {
+      "time": "2026-12-07T12:33:31+00:00",
+      "topic": "First Images from NASA's Roman Space Telescope Revealed",
+      "slug": "roman-space-telescope-first-images",
+      "hook": "100X WIDER THAN HUBBLE",
+      "anchor": "YT1: First Images from NASA's Nancy Grace Roman Space Telescope (Official NASA Broadcast)",
+      "score": 9.5,
+      "ig_media_id": "18356851855255431"
     }
   ],
   "entries": [
@@ -841,6 +861,43 @@
       "permalink": "https://www.instagram.com/reel/DgpGneWs9Z5/",
       "yt_video_id": "WnxYz4jhnN8",
       "yt_url": "https://www.youtube.com/shorts/WnxYz4jhnN8"
+    },
+    {
+      "id": "2026-12-07T12:33:31+00:00-roman-space-telescope-first-images",
+      "title": "First Images from NASA's Roman Space Telescope Revealed",
+      "slug": "roman-space-telescope-first-images",
+      "canonical_subject": "nancy grace roman space telescope",
+      "phenomenon": "Wide-field infrared space astronomy capturing high-resolution deep space panoramas over 100 times larger than Hubble's field of view",
+      "key_entities": [
+        "Nancy Grace Roman Space Telescope",
+        "NASA",
+        "Hubble Space Telescope"
+      ],
+      "angle": "NASA just unveiled the first views from the Nancy Grace Roman Space Telescope, boasting a 100x wider view than Hubble to decode dark energy and hunt exoplanets.",
+      "date": "2026-12-07T12:33:31+00:00",
+      "hook": "100X WIDER THAN HUBBLE",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+      "anchor": "YT1: First Images from NASA's Nancy Grace Roman Space Telescope (Official NASA Broadcast)",
+      "score": 9.5,
+      "asset_ids": [
+        "nasa_15081- Roman Mission Trailer - Long",
+        "pixabay_1209",
+        "nasa_0200205",
+        "pixabay_129643",
+        "pixabay_126662",
+        "pixabay_31420",
+        "nasa_GSFC_20171208_Archive_e000791",
+        "nasa_Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=sdqmf-ZuWJ4",
+        "https://phys.org/news/2026-12-nasa-unveil-images-wide-eyed.html"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18356851855255431",
+      "permalink": "https://www.instagram.com/reel/Dgpb__UhPMc/",
+      "yt_video_id": "lrDxEqB2Jac",
+      "yt_url": "https://www.youtube.com/shorts/lrDxEqB2Jac"
     }
   ]
 }
