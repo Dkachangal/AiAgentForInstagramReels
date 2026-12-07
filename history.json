@@ -15,7 +15,8 @@
     "NASA Just Captured the Sound of Solar Wind",
     "What If Every Black Hole Is a New Universe?",
     "Are There Undiscovered Elements?",
-    "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain"
+    "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
+    "The Moon Is Shrinking and Triggering Moonquakes"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -32,7 +33,8 @@
     "parker-solar-probe-sounds-of-solar-wind",
     "black-hole-cosmology-baby-universes",
     "undiscovered-elements-pbs-space-time",
-    "neptune-interior-mysteries"
+    "neptune-interior-mysteries",
+    "moon-shrinking-moonquakes"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -144,7 +146,15 @@
     "pixabay_1020",
     "pixabay_201947",
     "nasa_GSFC_20171208_Archive_e000101",
-    "pixabay_20042"
+    "pixabay_20042",
+    "nasa_ARC-20201026-AAV3259-SOFIA-MoonWater-ResourceReel-NASAWeb",
+    "pixabay_101057",
+    "nasa_PIA03600",
+    "nasa_jsc2019m000631_Researching_Regolith_on_the_International_Space_Station_MP4",
+    "pixabay_22034",
+    "nasa_PROMISE - 1",
+    "pixabay_img_7570297",
+    "pixabay_1981"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -161,7 +171,8 @@
     "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
   ],
   "posts": [
     {
@@ -298,6 +309,15 @@
       "anchor": "YT5: Something Is Very Wrong Inside Neptune",
       "score": 9.3,
       "ig_media_id": "18022108949957827"
+    },
+    {
+      "time": "2026-12-07T09:26:41+00:00",
+      "topic": "The Moon Is Shrinking and Triggering Moonquakes",
+      "slug": "moon-shrinking-moonquakes",
+      "hook": "THE MOON IS SHRINKING",
+      "anchor": "YT6: The Moon Is Shrinking",
+      "score": 9.2,
+      "ig_media_id": "17932096035434151"
     }
   ],
   "entries": [
@@ -785,6 +805,42 @@
       "permalink": "https://www.instagram.com/reel/DgoiEw8AXl2/",
       "yt_video_id": "7uXLWO0FDEA",
       "yt_url": "https://www.youtube.com/shorts/7uXLWO0FDEA"
+    },
+    {
+      "id": "2026-12-07T09:26:41+00:00-moon-shrinking-moonquakes",
+      "title": "The Moon Is Shrinking and Triggering Moonquakes",
+      "slug": "moon-shrinking-moonquakes",
+      "canonical_subject": "moon shrinkage and lunar faults",
+      "phenomenon": "Thermal contraction of the lunar interior causing crustal faulting and shallow moonquakes",
+      "key_entities": [
+        "Moon",
+        "NASA",
+        "Artemis Program"
+      ],
+      "angle": "Explaining why the Moon is physically shrinking like a dry raisin and how moonquakes threaten future NASA missions.",
+      "date": "2026-12-07T09:26:41+00:00",
+      "hook": "THE MOON IS SHRINKING",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+      "anchor": "YT6: The Moon Is Shrinking",
+      "score": 9.2,
+      "asset_ids": [
+        "nasa_ARC-20201026-AAV3259-SOFIA-MoonWater-ResourceReel-NASAWeb",
+        "pixabay_101057",
+        "nasa_PIA03600",
+        "nasa_jsc2019m000631_Researching_Regolith_on_the_International_Space_Station_MP4",
+        "pixabay_22034",
+        "nasa_PROMISE - 1",
+        "pixabay_img_7570297",
+        "pixabay_1981"
+      ],
+      "sources": [
+        "https://www.youtube.com/shorts/WBFBGBg5Myk"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17932096035434151",
+      "permalink": "https://www.instagram.com/reel/DgpGneWs9Z5/",
+      "yt_video_id": "WnxYz4jhnN8",
+      "yt_url": "https://www.youtube.com/shorts/WnxYz4jhnN8"
     }
   ]
 }
