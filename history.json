@@ -17,7 +17,8 @@
     "Are There Undiscovered Elements?",
     "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
     "The Moon Is Shrinking and Triggering Moonquakes",
-    "First Images from NASA's Roman Space Telescope Revealed"
+    "First Images from NASA's Roman Space Telescope Revealed",
+    "The Deep Alien Ocean of Europa"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -36,7 +37,8 @@
     "undiscovered-elements-pbs-space-time",
     "neptune-interior-mysteries",
     "moon-shrinking-moonquakes",
-    "roman-space-telescope-first-images"
+    "roman-space-telescope-first-images",
+    "europa-subsurface-ocean"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -164,7 +166,15 @@
     "pixabay_126662",
     "pixabay_31420",
     "nasa_GSFC_20171208_Archive_e000791",
-    "nasa_Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel"
+    "nasa_Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel",
+    "nasa_JPL-20240909-CLIPPRf-0001-Spacecraft Makers EP06 Planetary Protection",
+    "nasa_What You Need to Know About Europa",
+    "nasa_PIA25240",
+    "nasa_JPL-20230601-CLIPPRf-0001-Ada Limon In Praise of Mystery",
+    "pixabay_31611",
+    "pixabay_134169",
+    "nasa_PIA22773",
+    "pixabay_44335"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -183,7 +193,8 @@
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
   ],
   "posts": [
     {
@@ -338,6 +349,15 @@
       "anchor": "YT1: First Images from NASA's Nancy Grace Roman Space Telescope (Official NASA Broadcast)",
       "score": 9.5,
       "ig_media_id": "18356851855255431"
+    },
+    {
+      "time": "2026-12-07T14:48:18+00:00",
+      "topic": "The Deep Alien Ocean of Europa",
+      "slug": "europa-subsurface-ocean",
+      "hook": "OCEAN UNDER ALIEN ICE",
+      "anchor": "YT0: The Europa Concept (Full Documentary)",
+      "score": 9.3,
+      "ig_media_id": "18139172548664840"
     }
   ],
   "entries": [
@@ -898,6 +918,42 @@
       "permalink": "https://www.instagram.com/reel/Dgpb__UhPMc/",
       "yt_video_id": "lrDxEqB2Jac",
       "yt_url": "https://www.youtube.com/shorts/lrDxEqB2Jac"
+    },
+    {
+      "id": "2026-12-07T14:48:18+00:00-europa-subsurface-ocean",
+      "title": "The Deep Alien Ocean of Europa",
+      "slug": "europa-subsurface-ocean",
+      "canonical_subject": "europa subsurface ocean",
+      "phenomenon": "Tidal flexing from Jupiter's massive gravitational pull generates internal thermal heat, sustaining a liquid water ocean beneath a 15-mile-thick ice shell.",
+      "key_entities": [
+        "Europa",
+        "Jupiter",
+        "NASA Europa Clipper"
+      ],
+      "angle": "Mind-bending cosmic reality that a frozen moon in our solar system hides more liquid ocean water than all of Earth combined.",
+      "date": "2026-12-07T14:48:18+00:00",
+      "hook": "OCEAN UNDER ALIEN ICE",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+      "anchor": "YT0: The Europa Concept (Full Documentary)",
+      "score": 9.3,
+      "asset_ids": [
+        "nasa_JPL-20240909-CLIPPRf-0001-Spacecraft Makers EP06 Planetary Protection",
+        "nasa_What You Need to Know About Europa",
+        "nasa_PIA25240",
+        "nasa_JPL-20230601-CLIPPRf-0001-Ada Limon In Praise of Mystery",
+        "pixabay_31611",
+        "pixabay_134169",
+        "nasa_PIA22773",
+        "pixabay_44335"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=Lbnb_HZP9io"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18139172548664840",
+      "permalink": "https://www.instagram.com/reel/DgprbXRye-u/",
+      "yt_video_id": "5c5caHeRZJo",
+      "yt_url": "https://www.youtube.com/shorts/5c5caHeRZJo"
     }
   ]
 }
