@@ -18,7 +18,8 @@
     "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
     "The Moon Is Shrinking and Triggering Moonquakes",
     "First Images from NASA's Roman Space Telescope Revealed",
-    "The Deep Alien Ocean of Europa"
+    "The Deep Alien Ocean of Europa",
+    "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -38,7 +39,8 @@
     "neptune-interior-mysteries",
     "moon-shrinking-moonquakes",
     "roman-space-telescope-first-images",
-    "europa-subsurface-ocean"
+    "europa-subsurface-ocean",
+    "stephenson-2-18-largest-star"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -174,7 +176,15 @@
     "pixabay_31611",
     "pixabay_134169",
     "nasa_PIA22773",
-    "pixabay_44335"
+    "pixabay_44335",
+    "nasa_Will the Sun Ever Burn Out",
+    "pixabay_6231",
+    "nasa_0302064",
+    "nasa_GSFC_20190626_WFIRST_m13235_WideField_60",
+    "nasa_GSFC_20140404_SDO_m11517_Flare",
+    "nasa_20190530-SPITZRf-0001-Stars of Cephus",
+    "nasa_PIA03096",
+    "pixabay_46767"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -194,7 +204,8 @@
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
   ],
   "posts": [
     {
@@ -358,6 +369,15 @@
       "anchor": "YT0: The Europa Concept (Full Documentary)",
       "score": 9.3,
       "ig_media_id": "18139172548664840"
+    },
+    {
+      "time": "2026-12-07T16:42:29+00:00",
+      "topic": "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
+      "slug": "stephenson-2-18-largest-star",
+      "hook": "OUR SUN LOOKS LIKE DUST BESIDE",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "ig_media_id": "18046669757831225"
     }
   ],
   "entries": [
@@ -954,6 +974,40 @@
       "permalink": "https://www.instagram.com/reel/DgprbXRye-u/",
       "yt_video_id": "5c5caHeRZJo",
       "yt_url": "https://www.youtube.com/shorts/5c5caHeRZJo"
+    },
+    {
+      "id": "2026-12-07T16:42:29+00:00-stephenson-2-18-largest-star",
+      "title": "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
+      "slug": "stephenson-2-18-largest-star",
+      "canonical_subject": "stephenson 2-18",
+      "phenomenon": "Extreme red supergiant star with radius over 2,150 times the Sun",
+      "key_entities": [
+        "Stephenson 2-18"
+      ],
+      "angle": "A counterintuitive fact from planetary & deep-space science",
+      "date": "2026-12-07T16:42:29+00:00",
+      "hook": "OUR SUN LOOKS LIKE DUST BESIDE",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "asset_ids": [
+        "nasa_Will the Sun Ever Burn Out",
+        "pixabay_6231",
+        "nasa_0302064",
+        "nasa_GSFC_20190626_WFIRST_m13235_WideField_60",
+        "nasa_GSFC_20140404_SDO_m11517_Flare",
+        "nasa_20190530-SPITZRf-0001-Stars of Cephus",
+        "nasa_PIA03096",
+        "pixabay_46767"
+      ],
+      "sources": [
+        "https://science.nasa.gov/universe/stars/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18046669757831225",
+      "permalink": "https://www.instagram.com/reel/Dgp4fwFBCSG/",
+      "yt_video_id": "TvarvcHx8Io",
+      "yt_url": "https://www.youtube.com/shorts/TvarvcHx8Io"
     }
   ]
 }
