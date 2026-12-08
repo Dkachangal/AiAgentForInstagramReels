@@ -21,7 +21,8 @@
     "The Deep Alien Ocean of Europa",
     "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
     "Proxima Centauri Terrestrial Planets Have Magnetospheres",
-    "Forget Planet 9: Simulations Point to Planet X2"
+    "Forget Planet 9: Simulations Point to Planet X2",
+    "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -44,7 +45,8 @@
     "europa-subsurface-ocean",
     "stephenson-2-18-largest-star",
     "proxima-centauri-planet-magnetospheres",
-    "planet-x2-kuiper-belt-simulation"
+    "planet-x2-kuiper-belt-simulation",
+    "nuclear-starship-enceladus-mission"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -204,7 +206,15 @@
     "pixabay_317",
     "pixabay_25433",
     "nasa_PIA21429",
-    "pixabay_358605"
+    "pixabay_358605",
+    "pixabay_19169",
+    "pixabay_36960",
+    "pixabay_img_8008071",
+    "nasa_KSC-03pd2147",
+    "pixabay_224",
+    "pixabay_5169",
+    "pixabay_img_1850235",
+    "pixabay_106311"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -227,7 +237,8 @@
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
   ],
   "posts": [
     {
@@ -418,6 +429,15 @@
       "anchor": "YT11: Forget Planet 9, Simulations Now Point to a Smaller Planet X2",
       "score": 9.3,
       "ig_media_id": "18132109853488264"
+    },
+    {
+      "time": "2026-12-08T12:34:37+00:00",
+      "topic": "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
+      "slug": "nuclear-starship-enceladus-mission",
+      "hook": "NUCLEAR STARSHIP TO ENCELADUS",
+      "anchor": "H14: A Nuclear-Powered Starship Mission Could Bring Back Pieces of Enceladus in Under 20 Years",
+      "score": 9.2,
+      "ig_media_id": "17912152596330969"
     }
   ],
   "entries": [
@@ -1121,6 +1141,43 @@
       "permalink": "https://www.instagram.com/reel/DgrrfYjPa0Y/",
       "yt_video_id": "n-zmvTSdLZA",
       "yt_url": "https://www.youtube.com/shorts/n-zmvTSdLZA"
+    },
+    {
+      "id": "2026-12-08T12:34:37+00:00-nuclear-starship-enceladus-mission",
+      "title": "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
+      "slug": "nuclear-starship-enceladus-mission",
+      "canonical_subject": "enceladus nuclear sample return mission",
+      "phenomenon": "Nuclear thermal propulsion enables high-speed round-trip sample retrieval from Saturn moon geysers",
+      "key_entities": [
+        "Enceladus",
+        "Saturn",
+        "Starship",
+        "NASA"
+      ],
+      "angle": "Nuclear engines could fly to Saturn's alien ocean moon and return with ice samples in under 20 years",
+      "date": "2026-12-08T12:34:37+00:00",
+      "hook": "NUCLEAR STARSHIP TO ENCELADUS",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+      "anchor": "H14: A Nuclear-Powered Starship Mission Could Bring Back Pieces of Enceladus in Under 20 Years",
+      "score": 9.2,
+      "asset_ids": [
+        "pixabay_19169",
+        "pixabay_36960",
+        "pixabay_img_8008071",
+        "nasa_KSC-03pd2147",
+        "pixabay_224",
+        "pixabay_5169",
+        "pixabay_img_1850235",
+        "pixabay_106311"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/a-nuclear-powered-starship-mission-could-bring-back-pieces-of-enceladus-in-under-20-years"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17912152596330969",
+      "permalink": "https://www.instagram.com/reel/DgsA66WMKrt/",
+      "yt_video_id": "T6geXiR7gcM",
+      "yt_url": "https://www.youtube.com/shorts/T6geXiR7gcM"
     }
   ]
 }
