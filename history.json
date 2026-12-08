@@ -22,7 +22,8 @@
     "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
     "Proxima Centauri Terrestrial Planets Have Magnetospheres",
     "Forget Planet 9: Simulations Point to Planet X2",
-    "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus"
+    "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
+    "Quantum Entanglement Proved Across Cosmic Distances"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -46,7 +47,8 @@
     "stephenson-2-18-largest-star",
     "proxima-centauri-planet-magnetospheres",
     "planet-x2-kuiper-belt-simulation",
-    "nuclear-starship-enceladus-mission"
+    "nuclear-starship-enceladus-mission",
+    "quantum-entanglement-space"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -214,7 +216,15 @@
     "pixabay_224",
     "pixabay_5169",
     "pixabay_img_1850235",
-    "pixabay_106311"
+    "pixabay_106311",
+    "pixabay_17692",
+    "pixabay_5072",
+    "pixabay_img_7509817",
+    "pixabay_19053",
+    "pixabay_25696",
+    "pixabay_10",
+    "nasa_PIA26141",
+    "nasa_GSFC_20080822_HST_m10232_COS_Door_Open_A_008"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -238,7 +248,8 @@
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
   ],
   "posts": [
     {
@@ -438,6 +449,15 @@
       "anchor": "H14: A Nuclear-Powered Starship Mission Could Bring Back Pieces of Enceladus in Under 20 Years",
       "score": 9.2,
       "ig_media_id": "17912152596330969"
+    },
+    {
+      "time": "2026-12-08T14:48:01+00:00",
+      "topic": "Quantum Entanglement Proved Across Cosmic Distances",
+      "slug": "quantum-entanglement-space",
+      "hook": "PHYSICS JUST BROKE AGAIN",
+      "anchor": "YT7: This Quantum Theory Sounded Impossible. We Just Proved It.",
+      "score": 9.4,
+      "ig_media_id": "18138832042735849"
     }
   ],
   "entries": [
@@ -1178,6 +1198,42 @@
       "permalink": "https://www.instagram.com/reel/DgsA66WMKrt/",
       "yt_video_id": "T6geXiR7gcM",
       "yt_url": "https://www.youtube.com/shorts/T6geXiR7gcM"
+    },
+    {
+      "id": "2026-12-08T14:48:01+00:00-quantum-entanglement-space",
+      "title": "Quantum Entanglement Proved Across Cosmic Distances",
+      "slug": "quantum-entanglement-space",
+      "canonical_subject": "quantum entanglement",
+      "phenomenon": "Instantaneous correlation between quantum states of entangled particles across light-years without signal delay",
+      "key_entities": [
+        "Quantum Entanglement",
+        "Albert Einstein",
+        "Starlight Experiments"
+      ],
+      "angle": "Mind-bending reality that two particles across the universe react instantly, defying the cosmic speed of light",
+      "date": "2026-12-08T14:48:01+00:00",
+      "hook": "PHYSICS JUST BROKE AGAIN",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+      "anchor": "YT7: This Quantum Theory Sounded Impossible. We Just Proved It.",
+      "score": 9.4,
+      "asset_ids": [
+        "pixabay_17692",
+        "pixabay_5072",
+        "pixabay_img_7509817",
+        "pixabay_19053",
+        "pixabay_25696",
+        "pixabay_10",
+        "nasa_PIA26141",
+        "nasa_GSFC_20080822_HST_m10232_COS_Door_Open_A_008"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18138832042735849",
+      "permalink": "https://www.instagram.com/reel/DgsQL8Pz7MB/",
+      "yt_video_id": "55ONdF-9mQE",
+      "yt_url": "https://www.youtube.com/shorts/55ONdF-9mQE"
     }
   ]
 }
