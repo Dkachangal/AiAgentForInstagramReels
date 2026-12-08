@@ -20,7 +20,8 @@
     "First Images from NASA's Roman Space Telescope Revealed",
     "The Deep Alien Ocean of Europa",
     "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
-    "Proxima Centauri Terrestrial Planets Have Magnetospheres"
+    "Proxima Centauri Terrestrial Planets Have Magnetospheres",
+    "Forget Planet 9: Simulations Point to Planet X2"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -42,7 +43,8 @@
     "roman-space-telescope-first-images",
     "europa-subsurface-ocean",
     "stephenson-2-18-largest-star",
-    "proxima-centauri-planet-magnetospheres"
+    "proxima-centauri-planet-magnetospheres",
+    "planet-x2-kuiper-belt-simulation"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -194,7 +196,15 @@
     "pixabay_131501",
     "pixabay_160403",
     "pixabay_img_10064625",
-    "nasa_GSFC_20181129_FERMI_m13104_Starlight"
+    "nasa_GSFC_20181129_FERMI_m13104_Starlight",
+    "pixabay_10065",
+    "pixabay_20033",
+    "nasa_PIA05569",
+    "pixabay_9135",
+    "pixabay_317",
+    "pixabay_25433",
+    "nasa_PIA21429",
+    "pixabay_358605"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -216,7 +226,8 @@
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
   ],
   "posts": [
     {
@@ -398,6 +409,15 @@
       "anchor": "YT9: Wow! Proxima Centauri Terrestrial Planets Have Magnetospheres!",
       "score": 9.3,
       "ig_media_id": "17946777462400619"
+    },
+    {
+      "time": "2026-12-08T09:27:24+00:00",
+      "topic": "Forget Planet 9: Simulations Point to Planet X2",
+      "slug": "planet-x2-kuiper-belt-simulation",
+      "hook": "PLANET 9 WAS WRONG",
+      "anchor": "YT11: Forget Planet 9, Simulations Now Point to a Smaller Planet X2",
+      "score": 9.3,
+      "ig_media_id": "18132109853488264"
     }
   ],
   "entries": [
@@ -1064,6 +1084,43 @@
       "permalink": "https://www.instagram.com/reel/DgrGbwKvtTg/",
       "yt_video_id": "Aas_fVbsGhA",
       "yt_url": "https://www.youtube.com/shorts/Aas_fVbsGhA"
+    },
+    {
+      "id": "2026-12-08T09:27:24+00:00-planet-x2-kuiper-belt-simulation",
+      "title": "Forget Planet 9: Simulations Point to Planet X2",
+      "slug": "planet-x2-kuiper-belt-simulation",
+      "canonical_subject": "planet x2",
+      "phenomenon": "gravitational perturbation of trans-Neptunian objects by an undiscovered Earth-sized planet",
+      "key_entities": [
+        "Planet X2",
+        "Planet 9",
+        "Kuiper belt",
+        "Neptune"
+      ],
+      "angle": "Explains why astronomers are shifting focus from a massive distant Planet 9 to a smaller, Earth-sized Planet X2 lurking in our outer solar system.",
+      "date": "2026-12-08T09:27:24+00:00",
+      "hook": "PLANET 9 WAS WRONG",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+      "anchor": "YT11: Forget Planet 9, Simulations Now Point to a Smaller Planet X2",
+      "score": 9.3,
+      "asset_ids": [
+        "pixabay_10065",
+        "pixabay_20033",
+        "nasa_PIA05569",
+        "pixabay_9135",
+        "pixabay_317",
+        "pixabay_25433",
+        "nasa_PIA21429",
+        "pixabay_358605"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=stuV5W1e_QE"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18132109853488264",
+      "permalink": "https://www.instagram.com/reel/DgrrfYjPa0Y/",
+      "yt_video_id": "n-zmvTSdLZA",
+      "yt_url": "https://www.youtube.com/shorts/n-zmvTSdLZA"
     }
   ]
 }
