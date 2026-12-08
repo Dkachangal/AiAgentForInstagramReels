@@ -23,7 +23,8 @@
     "Proxima Centauri Terrestrial Planets Have Magnetospheres",
     "Forget Planet 9: Simulations Point to Planet X2",
     "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
-    "Quantum Entanglement Proved Across Cosmic Distances"
+    "Quantum Entanglement Proved Across Cosmic Distances",
+    "How the Universe's Most Hellish Worlds Are Made"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -48,7 +49,8 @@
     "proxima-centauri-planet-magnetospheres",
     "planet-x2-kuiper-belt-simulation",
     "nuclear-starship-enceladus-mission",
-    "quantum-entanglement-space"
+    "quantum-entanglement-space",
+    "jwst-hellish-exoplanets-formation"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -224,7 +226,15 @@
     "pixabay_25696",
     "pixabay_10",
     "nasa_PIA26141",
-    "nasa_GSFC_20080822_HST_m10232_COS_Door_Open_A_008"
+    "nasa_GSFC_20080822_HST_m10232_COS_Door_Open_A_008",
+    "nasa_12395-Top_Ten_JWST_Facts_H264",
+    "pixabay_24858",
+    "pixabay_img_3087117",
+    "pixabay_216034",
+    "pixabay_10855",
+    "pixabay_6433",
+    "nasa_GSFC_20171208_Archive_e002059",
+    "nasa_GSFC_20190610_SET_m12589_Helio"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -249,7 +259,8 @@
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
   ],
   "posts": [
     {
@@ -458,6 +469,15 @@
       "anchor": "YT7: This Quantum Theory Sounded Impossible. We Just Proved It.",
       "score": 9.4,
       "ig_media_id": "18138832042735849"
+    },
+    {
+      "time": "2026-12-08T16:39:03+00:00",
+      "topic": "How the Universe's Most Hellish Worlds Are Made",
+      "slug": "jwst-hellish-exoplanets-formation",
+      "hook": "HOW HELL PLANETS FORM",
+      "anchor": "H9: James Webb Space Telescope reveals how the universe's most hellish worlds are made",
+      "score": 9.4,
+      "ig_media_id": "18290394148289891"
     }
   ],
   "entries": [
@@ -1234,6 +1254,42 @@
       "permalink": "https://www.instagram.com/reel/DgsQL8Pz7MB/",
       "yt_video_id": "55ONdF-9mQE",
       "yt_url": "https://www.youtube.com/shorts/55ONdF-9mQE"
+    },
+    {
+      "id": "2026-12-08T16:39:03+00:00-jwst-hellish-exoplanets-formation",
+      "title": "How the Universe's Most Hellish Worlds Are Made",
+      "slug": "jwst-hellish-exoplanets-formation",
+      "canonical_subject": "hot jupiters and hellish exoplanet formation",
+      "phenomenon": "Gravitational scattering pushing gas giants into extreme proximity to host stars, turning heavy metals into atmospheric clouds and iron rain",
+      "key_entities": [
+        "James Webb Space Telescope",
+        "Hot Jupiters",
+        "Exoplanets"
+      ],
+      "angle": "Explaining the terrifying physics of liquid iron rain and scorched exoplanets discovered by JWST using fast-paced Gen-Z storytelling",
+      "date": "2026-12-08T16:39:03+00:00",
+      "hook": "HOW HELL PLANETS FORM",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+      "anchor": "H9: James Webb Space Telescope reveals how the universe's most hellish worlds are made",
+      "score": 9.4,
+      "asset_ids": [
+        "nasa_12395-Top_Ten_JWST_Facts_H264",
+        "pixabay_24858",
+        "pixabay_img_3087117",
+        "pixabay_216034",
+        "pixabay_10855",
+        "pixabay_6433",
+        "nasa_GSFC_20171208_Archive_e002059",
+        "nasa_GSFC_20190610_SET_m12589_Helio"
+      ],
+      "sources": [
+        "https://www.space.com/astronomy/exoplanets/james-webb-space-telescope-reveals-how-the-universes-most-hellish-worlds-are-made"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18290394148289891",
+      "permalink": "https://www.instagram.com/reel/Dgsc5bRA69I/",
+      "yt_video_id": "QADDGOfORCQ",
+      "yt_url": "https://www.youtube.com/shorts/QADDGOfORCQ"
     }
   ]
 }
