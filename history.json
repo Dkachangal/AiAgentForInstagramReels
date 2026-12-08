@@ -19,7 +19,8 @@
     "The Moon Is Shrinking and Triggering Moonquakes",
     "First Images from NASA's Roman Space Telescope Revealed",
     "The Deep Alien Ocean of Europa",
-    "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit"
+    "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
+    "Proxima Centauri Terrestrial Planets Have Magnetospheres"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -40,7 +41,8 @@
     "moon-shrinking-moonquakes",
     "roman-space-telescope-first-images",
     "europa-subsurface-ocean",
-    "stephenson-2-18-largest-star"
+    "stephenson-2-18-largest-star",
+    "proxima-centauri-planet-magnetospheres"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -184,7 +186,15 @@
     "nasa_GSFC_20140404_SDO_m11517_Flare",
     "nasa_20190530-SPITZRf-0001-Stars of Cephus",
     "nasa_PIA03096",
-    "pixabay_46767"
+    "pixabay_46767",
+    "pixabay_139105",
+    "nasa_GSFC_20140825_SDO_m11629_SolarFlare",
+    "pixabay_img_2896662",
+    "pixabay_216036",
+    "pixabay_131501",
+    "pixabay_160403",
+    "pixabay_img_10064625",
+    "nasa_GSFC_20181129_FERMI_m13104_Starlight"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -205,7 +215,8 @@
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
   ],
   "posts": [
     {
@@ -378,6 +389,15 @@
       "anchor": "evergreen",
       "score": 8.2,
       "ig_media_id": "18046669757831225"
+    },
+    {
+      "time": "2026-12-08T04:03:34+00:00",
+      "topic": "Proxima Centauri Terrestrial Planets Have Magnetospheres",
+      "slug": "proxima-centauri-planet-magnetospheres",
+      "hook": "NEAREST ALIEN PLANET HAS SHIELD",
+      "anchor": "YT9: Wow! Proxima Centauri Terrestrial Planets Have Magnetospheres!",
+      "score": 9.3,
+      "ig_media_id": "17946777462400619"
     }
   ],
   "entries": [
@@ -1008,6 +1028,42 @@
       "permalink": "https://www.instagram.com/reel/Dgp4fwFBCSG/",
       "yt_video_id": "TvarvcHx8Io",
       "yt_url": "https://www.youtube.com/shorts/TvarvcHx8Io"
+    },
+    {
+      "id": "2026-12-08T04:03:34+00:00-proxima-centauri-planet-magnetospheres",
+      "title": "Proxima Centauri Terrestrial Planets Have Magnetospheres",
+      "slug": "proxima-centauri-planet-magnetospheres",
+      "canonical_subject": "proxima centauri b magnetosphere and space weather shielding",
+      "phenomenon": "Planetary magnetic fields shielding exoplanet atmospheres from red dwarf stellar flares",
+      "key_entities": [
+        "Proxima Centauri",
+        "Proxima Centauri b",
+        "magnetosphere"
+      ],
+      "angle": "Our nearest interstellar neighbor might actually protect life from brutal red dwarf radiation thanks to a hidden magnetic shield.",
+      "date": "2026-12-08T04:03:34+00:00",
+      "hook": "NEAREST ALIEN PLANET HAS SHIELD",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+      "anchor": "YT9: Wow! Proxima Centauri Terrestrial Planets Have Magnetospheres!",
+      "score": 9.3,
+      "asset_ids": [
+        "pixabay_139105",
+        "nasa_GSFC_20140825_SDO_m11629_SolarFlare",
+        "pixabay_img_2896662",
+        "pixabay_216036",
+        "pixabay_131501",
+        "pixabay_160403",
+        "pixabay_img_10064625",
+        "nasa_GSFC_20181129_FERMI_m13104_Starlight"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=oNAVDTTjxEo"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17946777462400619",
+      "permalink": "https://www.instagram.com/reel/DgrGbwKvtTg/",
+      "yt_video_id": "Aas_fVbsGhA",
+      "yt_url": "https://www.youtube.com/shorts/Aas_fVbsGhA"
     }
   ]
 }
