@@ -24,7 +24,8 @@
     "Forget Planet 9: Simulations Point to Planet X2",
     "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
     "Quantum Entanglement Proved Across Cosmic Distances",
-    "How the Universe's Most Hellish Worlds Are Made"
+    "How the Universe's Most Hellish Worlds Are Made",
+    "How Massive Stars Form inside Cosmic Dragon Eggs"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -50,7 +51,8 @@
     "planet-x2-kuiper-belt-simulation",
     "nuclear-starship-enceladus-mission",
     "quantum-entanglement-space",
-    "jwst-hellish-exoplanets-formation"
+    "jwst-hellish-exoplanets-formation",
+    "dragon-eggs-massive-star-formation"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -234,7 +236,15 @@
     "pixabay_10855",
     "pixabay_6433",
     "nasa_GSFC_20171208_Archive_e002059",
-    "nasa_GSFC_20190610_SET_m12589_Helio"
+    "nasa_GSFC_20190610_SET_m12589_Helio",
+    "pixabay_18741",
+    "pixabay_18899",
+    "nasa_GSFC_20171208_Archive_e000618",
+    "nasa_GSFC_20160624_IRIS_m12292_PlasmaRain",
+    "pixabay_3117",
+    "pixabay_20834",
+    "pixabay_img_1655503",
+    "pixabay_19641"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -260,7 +270,8 @@
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
   ],
   "posts": [
     {
@@ -478,6 +489,15 @@
       "anchor": "H9: James Webb Space Telescope reveals how the universe's most hellish worlds are made",
       "score": 9.4,
       "ig_media_id": "18290394148289891"
+    },
+    {
+      "time": "2026-12-09T04:03:53+00:00",
+      "topic": "How Massive Stars Form inside Cosmic Dragon Eggs",
+      "slug": "dragon-eggs-massive-star-formation",
+      "hook": "STARS BORN IN DRAGON EGGS",
+      "anchor": "YT6: Magnetic Fields and Dragon Eggs: How Massive Stars Actually Form",
+      "score": 9.2,
+      "ig_media_id": "18117470336267212"
     }
   ],
   "entries": [
@@ -1290,6 +1310,43 @@
       "permalink": "https://www.instagram.com/reel/Dgsc5bRA69I/",
       "yt_video_id": "QADDGOfORCQ",
       "yt_url": "https://www.youtube.com/shorts/QADDGOfORCQ"
+    },
+    {
+      "id": "2026-12-09T04:03:53+00:00-dragon-eggs-massive-star-formation",
+      "title": "How Massive Stars Form inside Cosmic Dragon Eggs",
+      "slug": "dragon-eggs-massive-star-formation",
+      "canonical_subject": "massive star formation and magnetic fields",
+      "phenomenon": "Interstellar magnetic fields guide gas collapse into dense nurseries that channel matter into massive stars without destroying them.",
+      "key_entities": [
+        "Dragon Eggs Nebulae",
+        "Massive Stars",
+        "Interstellar Magnetic Fields",
+        "Protostellar Disks"
+      ],
+      "angle": "Explaining the viral discovery of how cosmic magnetic fields shape mysterious 'Dragon Eggs' to create the universe's biggest stars.",
+      "date": "2026-12-09T04:03:53+00:00",
+      "hook": "STARS BORN IN DRAGON EGGS",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+      "anchor": "YT6: Magnetic Fields and Dragon Eggs: How Massive Stars Actually Form",
+      "score": 9.2,
+      "asset_ids": [
+        "pixabay_18741",
+        "pixabay_18899",
+        "nasa_GSFC_20171208_Archive_e000618",
+        "nasa_GSFC_20160624_IRIS_m12292_PlasmaRain",
+        "pixabay_3117",
+        "pixabay_20834",
+        "pixabay_img_1655503",
+        "pixabay_19641"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=mx0XG6p0JXI"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18117470336267212",
+      "permalink": "https://www.instagram.com/reel/DgtrRNbxxC4/",
+      "yt_video_id": "ELLG9_pQQ-8",
+      "yt_url": "https://www.youtube.com/shorts/ELLG9_pQQ-8"
     }
   ]
 }
