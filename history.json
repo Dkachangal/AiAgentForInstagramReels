@@ -27,7 +27,8 @@
     "How the Universe's Most Hellish Worlds Are Made",
     "How Massive Stars Form inside Cosmic Dragon Eggs",
     "Are There Infinite Versions of You in the Universe?",
-    "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space"
+    "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
+    "Quantum Time Dilation Proved"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -56,7 +57,8 @@
     "jwst-hellish-exoplanets-formation",
     "dragon-eggs-massive-star-formation",
     "multiverse-infinite-doppelgangers",
-    "temporary-mini-moon-qq8-drifting-away"
+    "temporary-mini-moon-qq8-drifting-away",
+    "quantum-time-dilation-proven"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -264,7 +266,15 @@
     "pixabay_10854",
     "nasa_GSFC_20160129_Dynamic_m12104_Magnetic",
     "nasa_0203045",
-    "pixabay_1393"
+    "pixabay_1393",
+    "pixabay_101214",
+    "nasa_GSFC_20181002_SMBH_m13043_Simulation",
+    "nasa_GSFC_20171208_Archive_e001098",
+    "pixabay_57050",
+    "pixabay_86488",
+    "pixabay_57523",
+    "pixabay_img_8306475",
+    "pixabay_1096"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -293,7 +303,8 @@
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
   ],
   "posts": [
     {
@@ -538,6 +549,15 @@
       "anchor": "H11: Earth's 'temporary moon' QQ8 drifts away from our planet into deep space",
       "score": 9.2,
       "ig_media_id": "18121608899144867"
+    },
+    {
+      "time": "2026-12-09T14:50:14+00:00",
+      "topic": "Quantum Time Dilation Proved",
+      "slug": "quantum-time-dilation-proven",
+      "hook": "TIME STOPS AT LIGHT SPEED",
+      "anchor": "YT4: This Quantum Theory Sounded Impossible. We Just Proved It.",
+      "score": 9.4,
+      "ig_media_id": "18118578755146254"
     }
   ],
   "entries": [
@@ -1459,6 +1479,43 @@
       "permalink": "https://www.instagram.com/reel/DgulqO5vCXW/",
       "yt_video_id": "BwMBamxtmlA",
       "yt_url": "https://www.youtube.com/shorts/BwMBamxtmlA"
+    },
+    {
+      "id": "2026-12-09T14:50:14+00:00-quantum-time-dilation-proven",
+      "title": "Quantum Time Dilation Proved",
+      "slug": "quantum-time-dilation-proven",
+      "canonical_subject": "quantum time dilation and special relativity",
+      "phenomenon": "time slows down relative to an observer as speed approaches light speed or near extreme gravitational fields",
+      "key_entities": [
+        "Albert Einstein",
+        "time dilation",
+        "black holes",
+        "speed of light"
+      ],
+      "angle": "Mind-bending breakdown of how traveling at light speed or near black holes literally freezes time, backed by recent quantum physics tests.",
+      "date": "2026-12-09T14:50:14+00:00",
+      "hook": "TIME STOPS AT LIGHT SPEED",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+      "anchor": "YT4: This Quantum Theory Sounded Impossible. We Just Proved It.",
+      "score": 9.4,
+      "asset_ids": [
+        "pixabay_101214",
+        "nasa_GSFC_20181002_SMBH_m13043_Simulation",
+        "nasa_GSFC_20171208_Archive_e001098",
+        "pixabay_57050",
+        "pixabay_86488",
+        "pixabay_57523",
+        "pixabay_img_8306475",
+        "pixabay_1096"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18118578755146254",
+      "permalink": "https://www.instagram.com/reel/Dgu1O_6sklJ/",
+      "yt_video_id": "xxObzUjKqUQ",
+      "yt_url": "https://www.youtube.com/shorts/xxObzUjKqUQ"
     }
   ]
 }
