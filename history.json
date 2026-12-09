@@ -26,7 +26,8 @@
     "Quantum Entanglement Proved Across Cosmic Distances",
     "How the Universe's Most Hellish Worlds Are Made",
     "How Massive Stars Form inside Cosmic Dragon Eggs",
-    "Are There Infinite Versions of You in the Universe?"
+    "Are There Infinite Versions of You in the Universe?",
+    "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -54,7 +55,8 @@
     "quantum-entanglement-space",
     "jwst-hellish-exoplanets-formation",
     "dragon-eggs-massive-star-formation",
-    "multiverse-infinite-doppelgangers"
+    "multiverse-infinite-doppelgangers",
+    "temporary-mini-moon-qq8-drifting-away"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -254,7 +256,15 @@
     "pixabay_25196",
     "pixabay_287578",
     "nasa_GSFC_20171208_Archive_e002077",
-    "nasa_GSFC_20170419_EarthFleet_m12586_2017"
+    "nasa_GSFC_20170419_EarthFleet_m12586_2017",
+    "nasa_GSFC_20130207_NEO_m11098_OSIRIS_REx",
+    "pixabay_30300",
+    "nasa_KSC-02pd2001",
+    "nasa_Europa Clipper - NASA’s Mission to Jupiter's Ocean Moon - Mission Trailer",
+    "pixabay_10854",
+    "nasa_GSFC_20160129_Dynamic_m12104_Magnetic",
+    "nasa_0203045",
+    "pixabay_1393"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -282,7 +292,8 @@
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
   ],
   "posts": [
     {
@@ -518,6 +529,15 @@
       "anchor": "YT9: Are There Infinite Versions of You?",
       "score": 9.6,
       "ig_media_id": "18084437423722096"
+    },
+    {
+      "time": "2026-12-09T12:34:08+00:00",
+      "topic": "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
+      "slug": "temporary-mini-moon-qq8-drifting-away",
+      "hook": "EARTH IS LOSING A MOON",
+      "anchor": "H11: Earth's 'temporary moon' QQ8 drifts away from our planet into deep space",
+      "score": 9.2,
+      "ig_media_id": "18121608899144867"
     }
   ],
   "entries": [
@@ -1403,6 +1423,42 @@
       "permalink": "https://www.instagram.com/reel/DguQQSvtxDc/",
       "yt_video_id": "yh_orZ8V2Zg",
       "yt_url": "https://www.youtube.com/shorts/yh_orZ8V2Zg"
+    },
+    {
+      "id": "2026-12-09T12:34:08+00:00-temporary-mini-moon-qq8-drifting-away",
+      "title": "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
+      "slug": "temporary-mini-moon-qq8-drifting-away",
+      "canonical_subject": "asteroid qq8 (earth's temporary mini-moon)",
+      "phenomenon": "Gravitational capture and orbital escape of temporary near-Earth mini-moons",
+      "key_entities": [
+        "Asteroid QQ8",
+        "Earth",
+        "Sun"
+      ],
+      "angle": "Mind-bending cosmic break-up story: Earth secretly had a second moon, and it is leaving us forever right now.",
+      "date": "2026-12-09T12:34:08+00:00",
+      "hook": "EARTH IS LOSING A MOON",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+      "anchor": "H11: Earth's 'temporary moon' QQ8 drifts away from our planet into deep space",
+      "score": 9.2,
+      "asset_ids": [
+        "nasa_GSFC_20130207_NEO_m11098_OSIRIS_REx",
+        "pixabay_30300",
+        "nasa_KSC-02pd2001",
+        "nasa_Europa Clipper - NASA’s Mission to Jupiter's Ocean Moon - Mission Trailer",
+        "pixabay_10854",
+        "nasa_GSFC_20160129_Dynamic_m12104_Magnetic",
+        "nasa_0203045",
+        "pixabay_1393"
+      ],
+      "sources": [
+        "https://www.space.com/astronomy/earth/earths-temporary-moon-qq8-drifts-away-from-our-planet-into-deep-space"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18121608899144867",
+      "permalink": "https://www.instagram.com/reel/DgulqO5vCXW/",
+      "yt_video_id": "BwMBamxtmlA",
+      "yt_url": "https://www.youtube.com/shorts/BwMBamxtmlA"
     }
   ]
 }
