@@ -25,7 +25,8 @@
     "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
     "Quantum Entanglement Proved Across Cosmic Distances",
     "How the Universe's Most Hellish Worlds Are Made",
-    "How Massive Stars Form inside Cosmic Dragon Eggs"
+    "How Massive Stars Form inside Cosmic Dragon Eggs",
+    "Are There Infinite Versions of You in the Universe?"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -52,7 +53,8 @@
     "nuclear-starship-enceladus-mission",
     "quantum-entanglement-space",
     "jwst-hellish-exoplanets-formation",
-    "dragon-eggs-massive-star-formation"
+    "dragon-eggs-massive-star-formation",
+    "multiverse-infinite-doppelgangers"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -244,7 +246,15 @@
     "pixabay_3117",
     "pixabay_20834",
     "pixabay_img_1655503",
-    "pixabay_19641"
+    "pixabay_19641",
+    "nasa_First Images from the James Webb Space Telescope (Official NASA Highlights)",
+    "pixabay_187285",
+    "nasa_0203046",
+    "pixabay_133518",
+    "pixabay_25196",
+    "pixabay_287578",
+    "nasa_GSFC_20171208_Archive_e002077",
+    "nasa_GSFC_20170419_EarthFleet_m12586_2017"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -271,7 +281,8 @@
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
   ],
   "posts": [
     {
@@ -498,6 +509,15 @@
       "anchor": "YT6: Magnetic Fields and Dragon Eggs: How Massive Stars Actually Form",
       "score": 9.2,
       "ig_media_id": "18117470336267212"
+    },
+    {
+      "time": "2026-12-09T09:27:06+00:00",
+      "topic": "Are There Infinite Versions of You in the Universe?",
+      "slug": "multiverse-infinite-doppelgangers",
+      "hook": "INFINITE COPIES OF YOU",
+      "anchor": "YT9: Are There Infinite Versions of You?",
+      "score": 9.6,
+      "ig_media_id": "18084437423722096"
     }
   ],
   "entries": [
@@ -1347,6 +1367,42 @@
       "permalink": "https://www.instagram.com/reel/DgtrRNbxxC4/",
       "yt_video_id": "ELLG9_pQQ-8",
       "yt_url": "https://www.youtube.com/shorts/ELLG9_pQQ-8"
+    },
+    {
+      "id": "2026-12-09T09:27:06+00:00-multiverse-infinite-doppelgangers",
+      "title": "Are There Infinite Versions of You in the Universe?",
+      "slug": "multiverse-infinite-doppelgangers",
+      "canonical_subject": "cosmological multiverse and repeating quantum states",
+      "phenomenon": "In an infinite universe with finite particle arrangements, quantum configurations must eventually repeat, creating exact identical duplicates of observers.",
+      "key_entities": [
+        "Multiverse",
+        "Observable Universe",
+        "Quantum Particle Arrangements"
+      ],
+      "angle": "Existential scale: quantum mechanics and cosmological physics imply an exact twin of you exists right now in deep space.",
+      "date": "2026-12-09T09:27:06+00:00",
+      "hook": "INFINITE COPIES OF YOU",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+      "anchor": "YT9: Are There Infinite Versions of You?",
+      "score": 9.6,
+      "asset_ids": [
+        "nasa_First Images from the James Webb Space Telescope (Official NASA Highlights)",
+        "pixabay_187285",
+        "nasa_0203046",
+        "pixabay_133518",
+        "pixabay_25196",
+        "pixabay_287578",
+        "nasa_GSFC_20171208_Archive_e002077",
+        "nasa_GSFC_20170419_EarthFleet_m12586_2017"
+      ],
+      "sources": [
+        "https://www.youtube.com/shorts/JyVvDgiowtg"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18084437423722096",
+      "permalink": "https://www.instagram.com/reel/DguQQSvtxDc/",
+      "yt_video_id": "yh_orZ8V2Zg",
+      "yt_url": "https://www.youtube.com/shorts/yh_orZ8V2Zg"
     }
   ]
 }
