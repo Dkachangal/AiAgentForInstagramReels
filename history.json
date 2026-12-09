@@ -28,7 +28,8 @@
     "How Massive Stars Form inside Cosmic Dragon Eggs",
     "Are There Infinite Versions of You in the Universe?",
     "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
-    "Quantum Time Dilation Proved"
+    "Quantum Time Dilation Proved",
+    "JWST Discovers First Moons Outside Our Solar System"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -58,7 +59,8 @@
     "dragon-eggs-massive-star-formation",
     "multiverse-infinite-doppelgangers",
     "temporary-mini-moon-qq8-drifting-away",
-    "quantum-time-dilation-proven"
+    "quantum-time-dilation-proven",
+    "jwst-first-exomoon-discovery"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -274,7 +276,15 @@
     "pixabay_86488",
     "pixabay_57523",
     "pixabay_img_8306475",
-    "pixabay_1096"
+    "pixabay_1096",
+    "pixabay_86676",
+    "pixabay_378350",
+    "pixabay_img_9015676",
+    "pixabay_14900",
+    "pixabay_135166",
+    "pixabay_55990",
+    "pixabay_img_5515241",
+    "pixabay_43027"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -304,7 +314,8 @@
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
   ],
   "posts": [
     {
@@ -558,6 +569,15 @@
       "anchor": "YT4: This Quantum Theory Sounded Impossible. We Just Proved It.",
       "score": 9.4,
       "ig_media_id": "18118578755146254"
+    },
+    {
+      "time": "2026-12-09T16:43:13+00:00",
+      "topic": "JWST Discovers First Moons Outside Our Solar System",
+      "slug": "jwst-first-exomoon-discovery",
+      "hook": "FIRST ALIEN MOONS DISCOVERED",
+      "anchor": "H7: The James Webb Space Telescope may have just discovered the 1st-known moons outside of our solar system",
+      "score": 9.5,
+      "ig_media_id": "17927559522450858"
     }
   ],
   "entries": [
@@ -1516,6 +1536,42 @@
       "permalink": "https://www.instagram.com/reel/Dgu1O_6sklJ/",
       "yt_video_id": "xxObzUjKqUQ",
       "yt_url": "https://www.youtube.com/shorts/xxObzUjKqUQ"
+    },
+    {
+      "id": "2026-12-09T16:43:13+00:00-jwst-first-exomoon-discovery",
+      "title": "JWST Discovers First Moons Outside Our Solar System",
+      "slug": "jwst-first-exomoon-discovery",
+      "canonical_subject": "james webb space telescope candidate exomoons",
+      "phenomenon": "Infrared transit detection of potential exomoons orbiting extrasolar planets",
+      "key_entities": [
+        "James Webb Space Telescope",
+        "exomoons",
+        "exoplanet"
+      ],
+      "angle": "JWST just detected potential alien moons beyond our solar system, unlocking a new frontier for ocean worlds and extraterrestrial life.",
+      "date": "2026-12-09T16:43:13+00:00",
+      "hook": "FIRST ALIEN MOONS DISCOVERED",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+      "anchor": "H7: The James Webb Space Telescope may have just discovered the 1st-known moons outside of our solar system",
+      "score": 9.5,
+      "asset_ids": [
+        "pixabay_86676",
+        "pixabay_378350",
+        "pixabay_img_9015676",
+        "pixabay_14900",
+        "pixabay_135166",
+        "pixabay_55990",
+        "pixabay_img_5515241",
+        "pixabay_43027"
+      ],
+      "sources": [
+        "https://www.space.com/astronomy/exoplanets/the-james-webb-space-telescope-may-have-just-discovered-the-1st-known-moons-outside-of-our-solar-system"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "17927559522450858",
+      "permalink": "https://www.instagram.com/reel/DgvCKV2zJLw/",
+      "yt_video_id": "OCfc-RAjNJo",
+      "yt_url": "https://www.youtube.com/shorts/OCfc-RAjNJo"
     }
   ]
 }
