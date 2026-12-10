@@ -33,7 +33,8 @@
     "Quantum Theory Sounded Impossible Until Experiment Proved It",
     "Rogue Moons: The Secret Habitability Frontier of Deep Space",
     "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
-    "A Teaspoon of a Neutron Star Weighs a Billion Tons"
+    "A Teaspoon of a Neutron Star Weighs a Billion Tons",
+    "Empty Space Behaves Like a Crystal"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -68,7 +69,8 @@
     "quantum-superposition-impossible-theory-proved",
     "rogue-moons-habitability-deep-space",
     "claude-ai-dwarf-planet-discovery",
-    "neutron-star-extreme-density"
+    "neutron-star-extreme-density",
+    "quantum-vacuum-birefringence-crystal-space"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -324,7 +326,15 @@
     "pixabay_118251",
     "nasa_JPL-20250409-NUSTARf-0001-Hunting_Hidden_Black_Holes_2160cc",
     "nasa_GSFC_20171208_Archive_e000042",
-    "pixabay_379155"
+    "pixabay_379155",
+    "pixabay_65959",
+    "pixabay_171764",
+    "nasa_sts091-378-028",
+    "pixabay_76335",
+    "pixabay_2654",
+    "pixabay_118545",
+    "pixabay_img_10402183",
+    "pixabay_918"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -359,7 +369,8 @@
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
   ],
   "posts": [
     {
@@ -658,6 +669,15 @@
       "anchor": "evergreen",
       "score": 8.2,
       "ig_media_id": "18665662399019696"
+    },
+    {
+      "time": "2026-12-10T18:00:55+00:00",
+      "topic": "Empty Space Behaves Like a Crystal",
+      "slug": "quantum-vacuum-birefringence-crystal-space",
+      "hook": "EMPTY SPACE IS A CRYSTAL",
+      "anchor": "YT2: We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
+      "score": 9.4,
+      "ig_media_id": "18096430874212664"
     }
   ],
   "entries": [
@@ -1797,6 +1817,43 @@
       "permalink": "https://www.instagram.com/reel/DgxaHJeil2_/",
       "yt_video_id": "TGr0WmpiW8s",
       "yt_url": "https://www.youtube.com/shorts/TGr0WmpiW8s"
+    },
+    {
+      "id": "2026-12-10T18:00:55+00:00-quantum-vacuum-birefringence-crystal-space",
+      "title": "Empty Space Behaves Like a Crystal",
+      "slug": "quantum-vacuum-birefringence-crystal-space",
+      "canonical_subject": "quantum vacuum birefringence",
+      "phenomenon": "Extreme magnetic fields polarize quantum vacuum fluctuations, causing empty space to refract light like a physical crystal.",
+      "key_entities": [
+        "Quantum Vacuum",
+        "Neutron Stars",
+        "Photons",
+        "Birefringence"
+      ],
+      "angle": "Bending Gen-Z minds by revealing that empty space is not nothingness, but a dynamic medium capable of acting like a solid crystal lattice.",
+      "date": "2026-12-10T18:00:55+00:00",
+      "hook": "EMPTY SPACE IS A CRYSTAL",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+      "anchor": "YT2: We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
+      "score": 9.4,
+      "asset_ids": [
+        "pixabay_65959",
+        "pixabay_171764",
+        "nasa_sts091-378-028",
+        "pixabay_76335",
+        "pixabay_2654",
+        "pixabay_118545",
+        "pixabay_img_10402183",
+        "pixabay_918"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18096430874212664",
+      "permalink": "https://www.instagram.com/reel/Dgxv2r3ulJY/",
+      "yt_video_id": "D1hmuoAzinQ",
+      "yt_url": "https://www.youtube.com/shorts/D1hmuoAzinQ"
     }
   ]
 }
