@@ -29,7 +29,8 @@
     "Are There Infinite Versions of You in the Universe?",
     "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
     "Quantum Time Dilation Proved",
-    "JWST Discovers First Moons Outside Our Solar System"
+    "JWST Discovers First Moons Outside Our Solar System",
+    "Quantum Theory Sounded Impossible Until Experiment Proved It"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -60,7 +61,8 @@
     "multiverse-infinite-doppelgangers",
     "temporary-mini-moon-qq8-drifting-away",
     "quantum-time-dilation-proven",
-    "jwst-first-exomoon-discovery"
+    "jwst-first-exomoon-discovery",
+    "quantum-superposition-impossible-theory-proved"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -284,7 +286,15 @@
     "pixabay_135166",
     "pixabay_55990",
     "pixabay_img_5515241",
-    "pixabay_43027"
+    "pixabay_43027",
+    "pixabay_92266",
+    "pixabay_5451",
+    "pixabay_img_1674878",
+    "pixabay_121743",
+    "pixabay_121223",
+    "pixabay_262464",
+    "pixabay_img_911785",
+    "pixabay_121591"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -315,7 +325,8 @@
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
   ],
   "posts": [
     {
@@ -578,6 +589,15 @@
       "anchor": "H7: The James Webb Space Telescope may have just discovered the 1st-known moons outside of our solar system",
       "score": 9.5,
       "ig_media_id": "17927559522450858"
+    },
+    {
+      "time": "2026-12-10T04:05:01+00:00",
+      "topic": "Quantum Theory Sounded Impossible Until Experiment Proved It",
+      "slug": "quantum-superposition-impossible-theory-proved",
+      "hook": "QUANTUM PHYSICS IS BROKEN",
+      "anchor": "YT2: This Quantum Theory Sounded Impossible. We Just Proved It.",
+      "score": 9.4,
+      "ig_media_id": "18083122463479992"
     }
   ],
   "entries": [
@@ -1572,6 +1592,43 @@
       "permalink": "https://www.instagram.com/reel/DgvCKV2zJLw/",
       "yt_video_id": "OCfc-RAjNJo",
       "yt_url": "https://www.youtube.com/shorts/OCfc-RAjNJo"
+    },
+    {
+      "id": "2026-12-10T04:05:01+00:00-quantum-superposition-impossible-theory-proved",
+      "title": "Quantum Theory Sounded Impossible Until Experiment Proved It",
+      "slug": "quantum-superposition-impossible-theory-proved",
+      "canonical_subject": "quantum superposition and wave function collapse",
+      "phenomenon": "Subatomic particles exist in multiple simultaneous states until an observation forces the wave function to collapse into a single physical reality.",
+      "key_entities": [
+        "quantum superposition",
+        "wave function collapse",
+        "subatomic particles",
+        "photons"
+      ],
+      "angle": "Mind-bending quantum physics twist proving reality literally changes when observed, giving viewers an existential scale shock.",
+      "date": "2026-12-10T04:05:01+00:00",
+      "hook": "QUANTUM PHYSICS IS BROKEN",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+      "anchor": "YT2: This Quantum Theory Sounded Impossible. We Just Proved It.",
+      "score": 9.4,
+      "asset_ids": [
+        "pixabay_92266",
+        "pixabay_5451",
+        "pixabay_img_1674878",
+        "pixabay_121743",
+        "pixabay_121223",
+        "pixabay_262464",
+        "pixabay_img_911785",
+        "pixabay_121591"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18083122463479992",
+      "permalink": "https://www.instagram.com/reel/DgwQMVEgU7i/",
+      "yt_video_id": "Ze3SDU-s8g0",
+      "yt_url": "https://www.youtube.com/shorts/Ze3SDU-s8g0"
     }
   ]
 }
