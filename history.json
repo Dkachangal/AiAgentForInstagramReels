@@ -31,7 +31,8 @@
     "Quantum Time Dilation Proved",
     "JWST Discovers First Moons Outside Our Solar System",
     "Quantum Theory Sounded Impossible Until Experiment Proved It",
-    "Rogue Moons: The Secret Habitability Frontier of Deep Space"
+    "Rogue Moons: The Secret Habitability Frontier of Deep Space",
+    "Claude AI Discovers Hidden Dwarf Planet in 5 Hours"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -64,7 +65,8 @@
     "quantum-time-dilation-proven",
     "jwst-first-exomoon-discovery",
     "quantum-superposition-impossible-theory-proved",
-    "rogue-moons-habitability-deep-space"
+    "rogue-moons-habitability-deep-space",
+    "claude-ai-dwarf-planet-discovery"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -304,7 +306,15 @@
     "pixabay_152174",
     "pixabay_13823",
     "nasa_GSFC_20171208_Archive_e001326",
-    "pixabay_2619"
+    "pixabay_2619",
+    "nasa_ksc_122205_nh_science",
+    "pixabay_40041",
+    "nasa_PIA20700",
+    "pixabay_39718",
+    "pixabay_116447",
+    "pixabay_2528",
+    "nasa_NHQ202202070002",
+    "pixabay_161333"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -337,7 +347,8 @@
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
   ],
   "posts": [
     {
@@ -618,6 +629,15 @@
       "anchor": "H18: Rogue Moons: The Next Frontier of Habitability?",
       "score": 9.3,
       "ig_media_id": "18174560470484024"
+    },
+    {
+      "time": "2026-12-10T12:33:46+00:00",
+      "topic": "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
+      "slug": "claude-ai-dwarf-planet-discovery",
+      "hook": "AI FOUND NEW PLANET",
+      "anchor": "H7: Claude AI discovered a possible dwarf planet hiding in public data in just 5 hours",
+      "score": 9.4,
+      "ig_media_id": "18024206078736402"
     }
   ],
   "entries": [
@@ -1686,6 +1706,43 @@
       "permalink": "https://www.instagram.com/reel/Dgw1AGou72o/",
       "yt_video_id": "Ml4kI9TK5L0",
       "yt_url": "https://www.youtube.com/shorts/Ml4kI9TK5L0"
+    },
+    {
+      "id": "2026-12-10T12:33:46+00:00-claude-ai-dwarf-planet-discovery",
+      "title": "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
+      "slug": "claude-ai-dwarf-planet-discovery",
+      "canonical_subject": "ai discovering candidate dwarf planet in archival data",
+      "phenomenon": "Machine learning algorithms processing archival astronomical datasets to detect faint moving objects at the edge of the Solar System",
+      "key_entities": [
+        "Claude AI",
+        "dwarf planet",
+        "Solar System",
+        "Kuiper Belt"
+      ],
+      "angle": "AI solved a cosmic puzzle in 5 hours that humans missed for years, finding a potential new world at the edge of our solar system",
+      "date": "2026-12-10T12:33:46+00:00",
+      "hook": "AI FOUND NEW PLANET",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+      "anchor": "H7: Claude AI discovered a possible dwarf planet hiding in public data in just 5 hours",
+      "score": 9.4,
+      "asset_ids": [
+        "nasa_ksc_122205_nh_science",
+        "pixabay_40041",
+        "nasa_PIA20700",
+        "pixabay_39718",
+        "pixabay_116447",
+        "pixabay_2528",
+        "nasa_NHQ202202070002",
+        "pixabay_161333"
+      ],
+      "sources": [
+        "https://www.space.com/astronomy/dwarf-planets/claude-ai-discovered-a-possible-dwarf-planet-hiding-in-public-data-in-just-5-hours"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18024206078736402",
+      "permalink": "https://www.instagram.com/reel/DgxKblhPnAk/",
+      "yt_video_id": "6MjNn2kAwKo",
+      "yt_url": "https://www.youtube.com/shorts/6MjNn2kAwKo"
     }
   ]
 }
