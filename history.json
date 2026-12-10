@@ -32,7 +32,8 @@
     "JWST Discovers First Moons Outside Our Solar System",
     "Quantum Theory Sounded Impossible Until Experiment Proved It",
     "Rogue Moons: The Secret Habitability Frontier of Deep Space",
-    "Claude AI Discovers Hidden Dwarf Planet in 5 Hours"
+    "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
+    "A Teaspoon of a Neutron Star Weighs a Billion Tons"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -66,7 +67,8 @@
     "jwst-first-exomoon-discovery",
     "quantum-superposition-impossible-theory-proved",
     "rogue-moons-habitability-deep-space",
-    "claude-ai-dwarf-planet-discovery"
+    "claude-ai-dwarf-planet-discovery",
+    "neutron-star-extreme-density"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -314,7 +316,15 @@
     "pixabay_116447",
     "pixabay_2528",
     "nasa_NHQ202202070002",
-    "pixabay_161333"
+    "pixabay_161333",
+    "nasa_GSFC_20190319_Fermi_m13156_Pulsar",
+    "nasa_GSFC_20181010_FERMI_m13058_Pulsar4K",
+    "nasa_GSFC_20171208_Archive_e000039",
+    "pixabay_131327",
+    "pixabay_118251",
+    "nasa_JPL-20250409-NUSTARf-0001-Hunting_Hidden_Black_Holes_2160cc",
+    "nasa_GSFC_20171208_Archive_e000042",
+    "pixabay_379155"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -348,7 +358,8 @@
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
   ],
   "posts": [
     {
@@ -638,6 +649,15 @@
       "anchor": "H7: Claude AI discovered a possible dwarf planet hiding in public data in just 5 hours",
       "score": 9.4,
       "ig_media_id": "18024206078736402"
+    },
+    {
+      "time": "2026-12-10T14:50:57+00:00",
+      "topic": "A Teaspoon of a Neutron Star Weighs a Billion Tons",
+      "slug": "neutron-star-extreme-density",
+      "hook": "ONE TEASPOON WEIGHS A BILLION TONS",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "ig_media_id": "18665662399019696"
     }
   ],
   "entries": [
@@ -1743,6 +1763,40 @@
       "permalink": "https://www.instagram.com/reel/DgxKblhPnAk/",
       "yt_video_id": "6MjNn2kAwKo",
       "yt_url": "https://www.youtube.com/shorts/6MjNn2kAwKo"
+    },
+    {
+      "id": "2026-12-10T14:50:57+00:00-neutron-star-extreme-density",
+      "title": "A Teaspoon of a Neutron Star Weighs a Billion Tons",
+      "slug": "neutron-star-extreme-density",
+      "canonical_subject": "neutron star",
+      "phenomenon": "Extreme degenerate matter density inside collapsed stellar cores",
+      "key_entities": [
+        "Neutron Star"
+      ],
+      "angle": "A counterintuitive fact from planetary & deep-space science",
+      "date": "2026-12-10T14:50:57+00:00",
+      "hook": "ONE TEASPOON WEIGHS A BILLION TONS",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "asset_ids": [
+        "nasa_GSFC_20190319_Fermi_m13156_Pulsar",
+        "nasa_GSFC_20181010_FERMI_m13058_Pulsar4K",
+        "nasa_GSFC_20171208_Archive_e000039",
+        "pixabay_131327",
+        "pixabay_118251",
+        "nasa_JPL-20250409-NUSTARf-0001-Hunting_Hidden_Black_Holes_2160cc",
+        "nasa_GSFC_20171208_Archive_e000042",
+        "pixabay_379155"
+      ],
+      "sources": [
+        "https://science.nasa.gov/universe/stars/neutron-stars/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18665662399019696",
+      "permalink": "https://www.instagram.com/reel/DgxaHJeil2_/",
+      "yt_video_id": "TGr0WmpiW8s",
+      "yt_url": "https://www.youtube.com/shorts/TGr0WmpiW8s"
     }
   ]
 }
