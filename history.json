@@ -30,7 +30,8 @@
     "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
     "Quantum Time Dilation Proved",
     "JWST Discovers First Moons Outside Our Solar System",
-    "Quantum Theory Sounded Impossible Until Experiment Proved It"
+    "Quantum Theory Sounded Impossible Until Experiment Proved It",
+    "Rogue Moons: The Secret Habitability Frontier of Deep Space"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -62,7 +63,8 @@
     "temporary-mini-moon-qq8-drifting-away",
     "quantum-time-dilation-proven",
     "jwst-first-exomoon-discovery",
-    "quantum-superposition-impossible-theory-proved"
+    "quantum-superposition-impossible-theory-proved",
+    "rogue-moons-habitability-deep-space"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -294,7 +296,15 @@
     "pixabay_121223",
     "pixabay_262464",
     "pixabay_img_911785",
-    "pixabay_121591"
+    "pixabay_121591",
+    "pixabay_129644",
+    "pixabay_132361",
+    "nasa_GSFC_20171208_Archive_e000578",
+    "pixabay_4057",
+    "pixabay_152174",
+    "pixabay_13823",
+    "nasa_GSFC_20171208_Archive_e001326",
+    "pixabay_2619"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -326,7 +336,8 @@
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
   ],
   "posts": [
     {
@@ -598,6 +609,15 @@
       "anchor": "YT2: This Quantum Theory Sounded Impossible. We Just Proved It.",
       "score": 9.4,
       "ig_media_id": "18083122463479992"
+    },
+    {
+      "time": "2026-12-10T09:26:42+00:00",
+      "topic": "Rogue Moons: The Secret Habitability Frontier of Deep Space",
+      "slug": "rogue-moons-habitability-deep-space",
+      "hook": "LIFE ON STARLESS MOONS",
+      "anchor": "H18: Rogue Moons: The Next Frontier of Habitability?",
+      "score": 9.3,
+      "ig_media_id": "18174560470484024"
     }
   ],
   "entries": [
@@ -1629,6 +1649,43 @@
       "permalink": "https://www.instagram.com/reel/DgwQMVEgU7i/",
       "yt_video_id": "Ze3SDU-s8g0",
       "yt_url": "https://www.youtube.com/shorts/Ze3SDU-s8g0"
+    },
+    {
+      "id": "2026-12-10T09:26:42+00:00-rogue-moons-habitability-deep-space",
+      "title": "Rogue Moons: The Secret Habitability Frontier of Deep Space",
+      "slug": "rogue-moons-habitability-deep-space",
+      "canonical_subject": "rogue interstellar moons",
+      "phenomenon": "geothermal heating maintaining liquid subsurface oceans on starless drifting moons",
+      "key_entities": [
+        "rogue moons",
+        "subsurface oceans",
+        "hydrothermal vents",
+        "interstellar space"
+      ],
+      "angle": "Rogue moons floating in starless darkness could actually harbor subsurface alien life powered by internal geothermal heat.",
+      "date": "2026-12-10T09:26:42+00:00",
+      "hook": "LIFE ON STARLESS MOONS",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+      "anchor": "H18: Rogue Moons: The Next Frontier of Habitability?",
+      "score": 9.3,
+      "asset_ids": [
+        "pixabay_129644",
+        "pixabay_132361",
+        "nasa_GSFC_20171208_Archive_e000578",
+        "pixabay_4057",
+        "pixabay_152174",
+        "pixabay_13823",
+        "nasa_GSFC_20171208_Archive_e001326",
+        "pixabay_2619"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/rogue-moons-the-next-frontier-of-habitability"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18174560470484024",
+      "permalink": "https://www.instagram.com/reel/Dgw1AGou72o/",
+      "yt_video_id": "Ml4kI9TK5L0",
+      "yt_url": "https://www.youtube.com/shorts/Ml4kI9TK5L0"
     }
   ]
 }
