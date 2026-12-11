@@ -36,7 +36,8 @@
     "A Teaspoon of a Neutron Star Weighs a Billion Tons",
     "Empty Space Behaves Like a Crystal",
     "Rogue Planets Wandering Alone Without Any Sun",
-    "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System"
+    "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
+    "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -74,7 +75,8 @@
     "neutron-star-extreme-density",
     "quantum-vacuum-birefringence-crystal-space",
     "rogue-planets-without-star",
-    "ton-618-ultramassive-black-hole"
+    "ton-618-ultramassive-black-hole",
+    "saturn-hexagon-polar-storm"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -354,7 +356,15 @@
     "pixabay_132253",
     "pixabay_271803",
     "nasa_PIA20865",
-    "pixabay_139584"
+    "pixabay_139584",
+    "nasa_JPL-20260930-WHATSUf-0001-Whats_Up_October_2026",
+    "nasa_GSFC_20121025_Saturn_m11038_Storm",
+    "nasa_PIA21475",
+    "pixabay_123155",
+    "nasa_GSFC_20121025_Saturn_m11038_Hesman",
+    "pixabay_74916",
+    "pixabay_img_1056419",
+    "pixabay_181530"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -392,7 +402,8 @@
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
   ],
   "posts": [
     {
@@ -718,6 +729,15 @@
       "anchor": "evergreen",
       "score": 8.2,
       "ig_media_id": "17946555306382541"
+    },
+    {
+      "time": "2026-12-11T12:37:30+00:00",
+      "topic": "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
+      "slug": "saturn-hexagon-polar-storm",
+      "hook": "A GIANT SIX-SIDED STORM ON SATURN",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "ig_media_id": "18436037362146629"
     }
   ],
   "entries": [
@@ -1962,6 +1982,40 @@
       "permalink": "https://www.instagram.com/reel/DgzaA9ghfpg/",
       "yt_video_id": "FHzi7ne8NCY",
       "yt_url": "https://www.youtube.com/shorts/FHzi7ne8NCY"
+    },
+    {
+      "id": "2026-12-11T12:37:30+00:00-saturn-hexagon-polar-storm",
+      "title": "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
+      "slug": "saturn-hexagon-polar-storm",
+      "canonical_subject": "hexagon storm",
+      "phenomenon": "Persistent hexagonal jet stream around Saturn's north pole",
+      "key_entities": [
+        "Hexagon Storm"
+      ],
+      "angle": "A counterintuitive fact from planetary & deep-space science",
+      "date": "2026-12-11T12:37:30+00:00",
+      "hook": "A GIANT SIX-SIDED STORM ON SATURN",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "asset_ids": [
+        "nasa_JPL-20260930-WHATSUf-0001-Whats_Up_October_2026",
+        "nasa_GSFC_20121025_Saturn_m11038_Storm",
+        "nasa_PIA21475",
+        "pixabay_123155",
+        "nasa_GSFC_20121025_Saturn_m11038_Hesman",
+        "pixabay_74916",
+        "pixabay_img_1056419",
+        "pixabay_181530"
+      ],
+      "sources": [
+        "https://science.nasa.gov/saturn/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18436037362146629",
+      "permalink": "https://www.instagram.com/reel/DgzvoWOTDVC/",
+      "yt_video_id": "90fdQ54qOoI",
+      "yt_url": "https://www.youtube.com/shorts/90fdQ54qOoI"
     }
   ]
 }
