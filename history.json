@@ -37,7 +37,8 @@
     "Rogue Planets Wandering Alone Without Any Sun",
     "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
     "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
-    "Hidden Black Hole Discovered in Our Cosmic Backyard"
+    "Hidden Black Hole Discovered in Our Cosmic Backyard",
+    "Exotic Muonic Atom Challenge to the Standard Model of Physics"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -77,7 +78,8 @@
     "rogue-planets-without-star",
     "ton-618-ultramassive-black-hole",
     "saturn-hexagon-polar-storm",
-    "cosmic-backyard-hidden-black-hole"
+    "cosmic-backyard-hidden-black-hole",
+    "muonic-hydrogen-proton-radius-puzzle"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -373,7 +375,15 @@
     "pixabay_140733",
     "nasa_ARC-20200103-AAV3244-SOFIA-GalacticCenter-RptrPkg-NASAWeb",
     "nasa_PIA20920",
-    "pixabay_212499"
+    "pixabay_212499",
+    "pixabay_129397",
+    "pixabay_173484",
+    "pixabay_img_8965021",
+    "pixabay_9299",
+    "pixabay_203896",
+    "pixabay_159053",
+    "pixabay_img_9225959",
+    "pixabay_106076"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -413,7 +423,8 @@
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
   ],
   "posts": [
     {
@@ -757,6 +768,15 @@
       "anchor": "YT0: How Did We Miss This Black Hole in Our Cosmic Backyard?",
       "score": 9.3,
       "ig_media_id": "18082741388734900"
+    },
+    {
+      "time": "2026-12-11T19:52:01+00:00",
+      "topic": "Exotic Muonic Atom Challenge to the Standard Model of Physics",
+      "slug": "muonic-hydrogen-proton-radius-puzzle",
+      "hook": "THIS ATOM CRASHED PHYSICS",
+      "anchor": "YT3: This Atom Is About To Change Our Understanding of Physics",
+      "score": 9.3,
+      "ig_media_id": "18129515146699002"
     }
   ],
   "entries": [
@@ -2072,6 +2092,43 @@
       "permalink": "https://www.instagram.com/reel/Dg0gsZlNFsp/",
       "yt_video_id": "NykkXEcMADg",
       "yt_url": "https://www.youtube.com/shorts/NykkXEcMADg"
+    },
+    {
+      "id": "2026-12-11T19:52:01+00:00-muonic-hydrogen-proton-radius-puzzle",
+      "title": "Exotic Muonic Atom Challenge to the Standard Model of Physics",
+      "slug": "muonic-hydrogen-proton-radius-puzzle",
+      "canonical_subject": "muonic hydrogen atom",
+      "phenomenon": "Replacing an electron with a heavy muon forces the particle into a ultra-tight orbit, revealing a unexpectedly smaller proton radius that challenges current fundamental physics equations.",
+      "key_entities": [
+        "Muonic Hydrogen Atom",
+        "Muon",
+        "Proton Charge Radius",
+        "Standard Model of Particle Physics"
+      ],
+      "angle": "A mind-bending subatomic experiment just broke our textbook understanding of how atoms and matter function at the quantum scale.",
+      "date": "2026-12-11T19:52:01+00:00",
+      "hook": "THIS ATOM CRASHED PHYSICS",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+      "anchor": "YT3: This Atom Is About To Change Our Understanding of Physics",
+      "score": 9.3,
+      "asset_ids": [
+        "pixabay_129397",
+        "pixabay_173484",
+        "pixabay_img_8965021",
+        "pixabay_9299",
+        "pixabay_203896",
+        "pixabay_159053",
+        "pixabay_img_9225959",
+        "pixabay_106076"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=mkxTZFecvJU"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18129515146699002",
+      "permalink": "https://www.instagram.com/reel/Dg0hXSfvZRc/",
+      "yt_video_id": "rGsOJnvTjtE",
+      "yt_url": "https://www.youtube.com/shorts/rGsOJnvTjtE"
     }
   ]
 }
