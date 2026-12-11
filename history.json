@@ -3,7 +3,6 @@
   "topics": [
     "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
     "The Zombie Star That Exploded in 1181 and Refused to Die",
-    
     "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
     "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
     "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
@@ -37,7 +36,8 @@
     "Empty Space Behaves Like a Crystal",
     "Rogue Planets Wandering Alone Without Any Sun",
     "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
-    "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm"
+    "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
+    "Hidden Black Hole Discovered in Our Cosmic Backyard"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -76,7 +76,8 @@
     "quantum-vacuum-birefringence-crystal-space",
     "rogue-planets-without-star",
     "ton-618-ultramassive-black-hole",
-    "saturn-hexagon-polar-storm"
+    "saturn-hexagon-polar-storm",
+    "cosmic-backyard-hidden-black-hole"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -364,7 +365,15 @@
     "nasa_GSFC_20121025_Saturn_m11038_Hesman",
     "pixabay_74916",
     "pixabay_img_1056419",
-    "pixabay_181530"
+    "pixabay_181530",
+    "pixabay_100520",
+    "pixabay_135989",
+    "nasa_0006699",
+    "pixabay_139586",
+    "pixabay_140733",
+    "nasa_ARC-20200103-AAV3244-SOFIA-GalacticCenter-RptrPkg-NASAWeb",
+    "nasa_PIA20920",
+    "pixabay_212499"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -403,7 +412,8 @@
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
   ],
   "posts": [
     {
@@ -738,6 +748,15 @@
       "anchor": "evergreen",
       "score": 8.2,
       "ig_media_id": "18436037362146629"
+    },
+    {
+      "time": "2026-12-11T19:46:13+00:00",
+      "topic": "Hidden Black Hole Discovered in Our Cosmic Backyard",
+      "slug": "cosmic-backyard-hidden-black-hole",
+      "hook": "BLACK HOLE IN OUR BACKYARD",
+      "anchor": "YT0: How Did We Miss This Black Hole in Our Cosmic Backyard?",
+      "score": 9.3,
+      "ig_media_id": "18082741388734900"
     }
   ],
   "entries": [
@@ -2016,6 +2035,43 @@
       "permalink": "https://www.instagram.com/reel/DgzvoWOTDVC/",
       "yt_video_id": "90fdQ54qOoI",
       "yt_url": "https://www.youtube.com/shorts/90fdQ54qOoI"
+    },
+    {
+      "id": "2026-12-11T19:46:13+00:00-cosmic-backyard-hidden-black-hole",
+      "title": "Hidden Black Hole Discovered in Our Cosmic Backyard",
+      "slug": "cosmic-backyard-hidden-black-hole",
+      "canonical_subject": "gaia bh1 dormant stellar-mass black hole",
+      "phenomenon": "dormant stellar mass black hole hiding undetected near Earth in binary orbit",
+      "key_entities": [
+        "Gaia BH1",
+        "Milky Way",
+        "Earth",
+        "Sun"
+      ],
+      "angle": "Astronomers found a dormant black hole hiding right in our solar neighborhood that emitted zero X-rays, making it completely invisible until now.",
+      "date": "2026-12-11T19:46:13+00:00",
+      "hook": "BLACK HOLE IN OUR BACKYARD",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+      "anchor": "YT0: How Did We Miss This Black Hole in Our Cosmic Backyard?",
+      "score": 9.3,
+      "asset_ids": [
+        "pixabay_100520",
+        "pixabay_135989",
+        "nasa_0006699",
+        "pixabay_139586",
+        "pixabay_140733",
+        "nasa_ARC-20200103-AAV3244-SOFIA-GalacticCenter-RptrPkg-NASAWeb",
+        "nasa_PIA20920",
+        "pixabay_212499"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=b-IwyeomUrc"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18082741388734900",
+      "permalink": "https://www.instagram.com/reel/Dg0gsZlNFsp/",
+      "yt_video_id": "NykkXEcMADg",
+      "yt_url": "https://www.youtube.com/shorts/NykkXEcMADg"
     }
   ]
 }
