@@ -34,7 +34,8 @@
     "Rogue Moons: The Secret Habitability Frontier of Deep Space",
     "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
     "A Teaspoon of a Neutron Star Weighs a Billion Tons",
-    "Empty Space Behaves Like a Crystal"
+    "Empty Space Behaves Like a Crystal",
+    "Rogue Planets Wandering Alone Without Any Sun"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -70,7 +71,8 @@
     "rogue-moons-habitability-deep-space",
     "claude-ai-dwarf-planet-discovery",
     "neutron-star-extreme-density",
-    "quantum-vacuum-birefringence-crystal-space"
+    "quantum-vacuum-birefringence-crystal-space",
+    "rogue-planets-without-star"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -334,7 +336,15 @@
     "pixabay_2654",
     "pixabay_118545",
     "pixabay_img_10402183",
-    "pixabay_918"
+    "pixabay_918",
+    "pixabay_143638",
+    "pixabay_158166",
+    "nasa_KSC-2012-3522",
+    "pixabay_1099",
+    "pixabay_123311",
+    "pixabay_2381",
+    "nasa_KSC-2012-3523",
+    "pixabay_130249"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -370,7 +380,8 @@
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
   ],
   "posts": [
     {
@@ -678,6 +689,15 @@
       "anchor": "YT2: We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
       "score": 9.4,
       "ig_media_id": "18096430874212664"
+    },
+    {
+      "time": "2026-12-11T04:04:49+00:00",
+      "topic": "Rogue Planets Wandering Alone Without Any Sun",
+      "slug": "rogue-planets-without-star",
+      "hook": "BILLIONS OF PLANETS HAVE NO SUN",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "ig_media_id": "18155734534564025"
     }
   ],
   "entries": [
@@ -1854,6 +1874,40 @@
       "permalink": "https://www.instagram.com/reel/Dgxv2r3ulJY/",
       "yt_video_id": "D1hmuoAzinQ",
       "yt_url": "https://www.youtube.com/shorts/D1hmuoAzinQ"
+    },
+    {
+      "id": "2026-12-11T04:04:49+00:00-rogue-planets-without-star",
+      "title": "Rogue Planets Wandering Alone Without Any Sun",
+      "slug": "rogue-planets-without-star",
+      "canonical_subject": "rogue planet",
+      "phenomenon": "Free-floating planetary-mass objects ejected from star systems",
+      "key_entities": [
+        "Rogue Planet"
+      ],
+      "angle": "A counterintuitive fact from planetary & deep-space science",
+      "date": "2026-12-11T04:04:49+00:00",
+      "hook": "BILLIONS OF PLANETS HAVE NO SUN",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+      "anchor": "evergreen",
+      "score": 8.2,
+      "asset_ids": [
+        "pixabay_143638",
+        "pixabay_158166",
+        "nasa_KSC-2012-3522",
+        "pixabay_1099",
+        "pixabay_123311",
+        "pixabay_2381",
+        "nasa_KSC-2012-3523",
+        "pixabay_130249"
+      ],
+      "sources": [
+        "https://science.nasa.gov/exoplanets/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18155734534564025",
+      "permalink": "https://www.instagram.com/reel/Dgy0-pWtBjJ/",
+      "yt_video_id": "LpUeHsWG4eA",
+      "yt_url": "https://www.youtube.com/shorts/LpUeHsWG4eA"
     }
   ]
 }
