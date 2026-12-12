@@ -38,7 +38,8 @@
     "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
     "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
     "Hidden Black Hole Discovered in Our Cosmic Backyard",
-    "Exotic Muonic Atom Challenge to the Standard Model of Physics"
+    "Exotic Muonic Atom Challenge to the Standard Model of Physics",
+    "Voyager 1 Responds After 4 Weeks of Radio Silence"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -79,7 +80,8 @@
     "ton-618-ultramassive-black-hole",
     "saturn-hexagon-polar-storm",
     "cosmic-backyard-hidden-black-hole",
-    "muonic-hydrogen-proton-radius-puzzle"
+    "muonic-hydrogen-proton-radius-puzzle",
+    "voyager-1-interstellar-signal-recovery"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -383,7 +385,15 @@
     "pixabay_203896",
     "pixabay_159053",
     "pixabay_img_9225959",
-    "pixabay_106076"
+    "pixabay_106076",
+    "pixabay_20580",
+    "pixabay_203",
+    "nasa_PIA23796",
+    "pixabay_203336",
+    "pixabay_199069",
+    "pixabay_14815",
+    "pixabay_img_3575529",
+    "pixabay_140727"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -424,7 +434,8 @@
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
   ],
   "posts": [
     {
@@ -777,6 +788,15 @@
       "anchor": "YT3: This Atom Is About To Change Our Understanding of Physics",
       "score": 9.3,
       "ig_media_id": "18129515146699002"
+    },
+    {
+      "time": "2026-12-12T09:26:43+00:00",
+      "topic": "Voyager 1 Responds After 4 Weeks of Radio Silence",
+      "slug": "voyager-1-interstellar-signal-recovery",
+      "hook": "VOYAGER 1 WOKE UP",
+      "anchor": "H12: NASA's Voyager 1 probe phones home from interstellar space after 4 weeks of silence",
+      "score": 9.6,
+      "ig_media_id": "18426443857158209"
     }
   ],
   "entries": [
@@ -2129,6 +2149,43 @@
       "permalink": "https://www.instagram.com/reel/Dg0hXSfvZRc/",
       "yt_video_id": "rGsOJnvTjtE",
       "yt_url": "https://www.youtube.com/shorts/rGsOJnvTjtE"
+    },
+    {
+      "id": "2026-12-12T09:26:43+00:00-voyager-1-interstellar-signal-recovery",
+      "title": "Voyager 1 Responds After 4 Weeks of Radio Silence",
+      "slug": "voyager-1-interstellar-signal-recovery",
+      "canonical_subject": "voyager 1 spacecraft interstellar telemetry recovery",
+      "phenomenon": "Distant radio telemetry recovery via high-gain backup transmitters across 24 billion kilometers of interstellar space",
+      "key_entities": [
+        "Voyager 1",
+        "NASA",
+        "Deep Space Network",
+        "Interstellar Medium"
+      ],
+      "angle": "Humanity's farthest spacecraft went completely silent in deep space for a month until NASA executed a high-stakes emergency fix across 24 billion kilometers.",
+      "date": "2026-12-12T09:26:43+00:00",
+      "hook": "VOYAGER 1 WOKE UP",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+      "anchor": "H12: NASA's Voyager 1 probe phones home from interstellar space after 4 weeks of silence",
+      "score": 9.6,
+      "asset_ids": [
+        "pixabay_20580",
+        "pixabay_203",
+        "nasa_PIA23796",
+        "pixabay_203336",
+        "pixabay_199069",
+        "pixabay_14815",
+        "pixabay_img_3575529",
+        "pixabay_140727"
+      ],
+      "sources": [
+        "https://www.space.com/space-exploration/voyager/nasas-voyager-1-probe-phones-home-from-interstellar-space-after-4-weeks-of-silence"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18426443857158209",
+      "permalink": "https://www.instagram.com/reel/Dg1-mZDysSx/",
+      "yt_video_id": "HqBwcBed5q4",
+      "yt_url": "https://www.youtube.com/shorts/HqBwcBed5q4"
     }
   ]
 }
