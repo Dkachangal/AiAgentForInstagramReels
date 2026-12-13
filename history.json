@@ -42,7 +42,8 @@
     "Voyager 1 Responds After 4 Weeks of Radio Silence",
     "150 Meteors Per Hour: The Geminid Meteor Shower Peaks Dec 13",
     "Vera Rubin Observatory Begins Live Movie of the Universe",
-    "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys"
+    "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
+    "Could a Spacecraft Surf Its Own Gravitational Waves?"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -87,7 +88,8 @@
     "voyager-1-interstellar-signal-recovery",
     "geminid-meteor-shower-phaethon",
     "vera-rubin-observatory-universe-in-motion",
-    "ai-spots-ancient-quasars"
+    "ai-spots-ancient-quasars",
+    "gravitational-wave-surfing-warp-physics"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -423,7 +425,15 @@
     "pixabay_236850",
     "pixabay_212024",
     "nasa_STS082-S-001",
-    "pixabay_155923"
+    "pixabay_155923",
+    "pixabay_264597",
+    "pixabay_286784",
+    "pixabay_img_3783836",
+    "pixabay_6797",
+    "pixabay_10672",
+    "pixabay_116318",
+    "pixabay_img_5056646",
+    "pixabay_204925"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -468,7 +478,8 @@
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
   ],
   "posts": [
     {
@@ -857,6 +868,15 @@
       "anchor": "H15: AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
       "score": 9.4,
       "ig_media_id": "18355565788253965"
+    },
+    {
+      "time": "2026-12-13T18:26:01+00:00",
+      "topic": "Could a Spacecraft Surf Its Own Gravitational Waves?",
+      "slug": "gravitational-wave-surfing-warp-physics",
+      "hook": "SURFING GRAVITATIONAL WAVES",
+      "anchor": "H14: Could a Spacecraft Surf Its Own Gravitational Waves?",
+      "score": 9.2,
+      "ig_media_id": "18224360107345528"
     }
   ],
   "entries": [
@@ -2352,6 +2372,43 @@
       "publish_status": "published",
       "ig_media_id": "18355565788253965",
       "permalink": "https://www.instagram.com/reel/Dg5TmNaBGQY/"
+    },
+    {
+      "id": "2026-12-13T18:26:01+00:00-gravitational-wave-surfing-warp-physics",
+      "title": "Could a Spacecraft Surf Its Own Gravitational Waves?",
+      "slug": "gravitational-wave-surfing-warp-physics",
+      "canonical_subject": "gravitational wave propulsion and spacetime surfing",
+      "phenomenon": "Theoretical manipulation of gravitational waves to contract and expand spacetime around a vehicle for propulsion",
+      "key_entities": [
+        "Gravitational Waves",
+        "Spacetime Grid",
+        "General Relativity",
+        "Albert Einstein"
+      ],
+      "angle": "Explores whether futuristic starships could warp spacetime to travel across the cosmos without traditional rocket fuel",
+      "date": "2026-12-13T18:26:01+00:00",
+      "hook": "SURFING GRAVITATIONAL WAVES",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+      "anchor": "H14: Could a Spacecraft Surf Its Own Gravitational Waves?",
+      "score": 9.2,
+      "asset_ids": [
+        "pixabay_264597",
+        "pixabay_286784",
+        "pixabay_img_3783836",
+        "pixabay_6797",
+        "pixabay_10672",
+        "pixabay_116318",
+        "pixabay_img_5056646",
+        "pixabay_204925"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/could-a-spacecraft-surf-its-own-gravitational-waves"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18224360107345528",
+      "permalink": "https://www.instagram.com/reel/Dg5hGuZPhhj/",
+      "yt_video_id": "1GYyb0t9-0s",
+      "yt_url": "https://www.youtube.com/shorts/1GYyb0t9-0s"
     }
   ]
 }
