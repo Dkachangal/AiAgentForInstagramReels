@@ -41,7 +41,8 @@
     "Exotic Muonic Atom Challenge to the Standard Model of Physics",
     "Voyager 1 Responds After 4 Weeks of Radio Silence",
     "150 Meteors Per Hour: The Geminid Meteor Shower Peaks Dec 13",
-    "Vera Rubin Observatory Begins Live Movie of the Universe"
+    "Vera Rubin Observatory Begins Live Movie of the Universe",
+    "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -85,7 +86,8 @@
     "muonic-hydrogen-proton-radius-puzzle",
     "voyager-1-interstellar-signal-recovery",
     "geminid-meteor-shower-phaethon",
-    "vera-rubin-observatory-universe-in-motion"
+    "vera-rubin-observatory-universe-in-motion",
+    "ai-spots-ancient-quasars"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -413,7 +415,15 @@
     "pixabay_6044",
     "nasa_GSFC_20080520_HST_m10224_ACS_Repair1",
     "pixabay_img_6215636",
-    "pixabay_143642"
+    "pixabay_143642",
+    "pixabay_27768",
+    "pixabay_175323",
+    "nasa_9601396",
+    "pixabay_119843",
+    "pixabay_236850",
+    "pixabay_212024",
+    "nasa_STS082-S-001",
+    "pixabay_155923"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -457,7 +467,8 @@
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
     "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)"
+    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
+    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)"
   ],
   "posts": [
     {
@@ -837,6 +848,15 @@
       "anchor": "H9: Watch an exclusive clip from NOVA's new Vera C. Rubin Telescope special, 'Universe in Motion' (video)",
       "score": 9.3,
       "ig_media_id": "17916571806482331"
+    },
+    {
+      "time": "2026-12-13T16:27:59+00:00",
+      "topic": "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
+      "slug": "ai-spots-ancient-quasars",
+      "hook": "AI FOUND ANCIENT QUASARS",
+      "anchor": "H15: AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
+      "score": 9.4,
+      "ig_media_id": "18355565788253965"
     }
   ],
   "entries": [
@@ -2298,6 +2318,40 @@
       "publish_status": "published",
       "ig_media_id": "17916571806482331",
       "permalink": "https://www.instagram.com/reel/Dg2wUPIx5LS/"
+    },
+    {
+      "id": "2026-12-13T16:27:59+00:00-ai-spots-ancient-quasars",
+      "title": "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
+      "slug": "ai-spots-ancient-quasars",
+      "canonical_subject": "ancient quasars",
+      "phenomenon": "artificial intelligence discovering distant supermassive black holes in deep sky surveys",
+      "key_entities": [
+        "quasars",
+        "artificial intelligence",
+        "deep sky surveys"
+      ],
+      "angle": "how algorithms are unlocking hidden secrets of the early universe",
+      "date": "2026-12-13T16:27:59+00:00",
+      "hook": "AI FOUND ANCIENT QUASARS",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
+      "anchor": "H15: AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
+      "score": 9.4,
+      "asset_ids": [
+        "pixabay_27768",
+        "pixabay_175323",
+        "nasa_9601396",
+        "pixabay_119843",
+        "pixabay_236850",
+        "pixabay_212024",
+        "nasa_STS082-S-001",
+        "pixabay_155923"
+      ],
+      "sources": [
+        "https://www.universetoday.com/articles/ai-spots-ancient-quasars-hidden-in-deep-sky-surveys"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18355565788253965",
+      "permalink": "https://www.instagram.com/reel/Dg5TmNaBGQY/"
     }
   ]
 }
