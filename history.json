@@ -43,7 +43,8 @@
     "150 Meteors Per Hour: The Geminid Meteor Shower Peaks Dec 13",
     "Vera Rubin Observatory Begins Live Movie of the Universe",
     "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
-    "Could a Spacecraft Surf Its Own Gravitational Waves?"
+    "Could a Spacecraft Surf Its Own Gravitational Waves?",
+    "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -89,7 +90,8 @@
     "geminid-meteor-shower-phaethon",
     "vera-rubin-observatory-universe-in-motion",
     "ai-spots-ancient-quasars",
-    "gravitational-wave-surfing-warp-physics"
+    "gravitational-wave-surfing-warp-physics",
+    "roman-telescope-blinking-stars-magellanic-cloud"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -433,7 +435,15 @@
     "pixabay_10672",
     "pixabay_116318",
     "pixabay_img_5056646",
-    "pixabay_204925"
+    "pixabay_204925",
+    "pixabay_118675",
+    "pixabay_img_5636962",
+    "nasa_GSFC_20171208_Archive_e000833",
+    "pixabay_201294",
+    "pixabay_141477",
+    "nasa_MIRI_Feature_Edit",
+    "nasa_2009-2151",
+    "pixabay_101914"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -479,7 +489,8 @@
     "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)"
+    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
   ],
   "posts": [
     {
@@ -877,6 +888,15 @@
       "anchor": "H14: Could a Spacecraft Surf Its Own Gravitational Waves?",
       "score": 9.2,
       "ig_media_id": "18224360107345528"
+    },
+    {
+      "time": "2026-12-14T12:36:22+00:00",
+      "topic": "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
+      "slug": "roman-telescope-blinking-stars-magellanic-cloud",
+      "hook": "STARS ARE BLINKING",
+      "anchor": "YT11: First Mind-Blowing Images from Roman Space Telescope",
+      "score": 9.5,
+      "ig_media_id": "18119620346031566"
     }
   ],
   "entries": [
@@ -2409,6 +2429,42 @@
       "permalink": "https://www.instagram.com/reel/Dg5hGuZPhhj/",
       "yt_video_id": "1GYyb0t9-0s",
       "yt_url": "https://www.youtube.com/shorts/1GYyb0t9-0s"
+    },
+    {
+      "id": "2026-12-14T12:36:22+00:00-roman-telescope-blinking-stars-magellanic-cloud",
+      "title": "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
+      "slug": "roman-telescope-blinking-stars-magellanic-cloud",
+      "canonical_subject": "large magellanic cloud",
+      "phenomenon": "Gravitational microlensing and variable star brightness captured by wide-field infrared imaging",
+      "key_entities": [
+        "Nancy Grace Roman Space Telescope",
+        "Large Magellanic Cloud",
+        "NASA"
+      ],
+      "angle": "NASA's newest telescope just caught bizarre stars blinking out of nowhere in deep space.",
+      "date": "2026-12-14T12:36:22+00:00",
+      "hook": "STARS ARE BLINKING",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+      "anchor": "YT11: First Mind-Blowing Images from Roman Space Telescope",
+      "score": 9.5,
+      "asset_ids": [
+        "pixabay_118675",
+        "pixabay_img_5636962",
+        "nasa_GSFC_20171208_Archive_e000833",
+        "pixabay_201294",
+        "pixabay_141477",
+        "nasa_MIRI_Feature_Edit",
+        "nasa_2009-2151",
+        "pixabay_101914"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=8kQpRqnscqQ"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18119620346031566",
+      "permalink": "https://www.instagram.com/reel/Dg7d5dpz-PK/",
+      "yt_video_id": "rovvKB7DxUI",
+      "yt_url": "https://www.youtube.com/shorts/rovvKB7DxUI"
     }
   ]
 }
