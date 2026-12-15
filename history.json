@@ -44,7 +44,8 @@
     "Vera Rubin Observatory Begins Live Movie of the Universe",
     "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
     "Could a Spacecraft Surf Its Own Gravitational Waves?",
-    "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud"
+    "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
+    "The Galaxy Packed With Gas That Refuses to Form Stars"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -91,7 +92,8 @@
     "vera-rubin-observatory-universe-in-motion",
     "ai-spots-ancient-quasars",
     "gravitational-wave-surfing-warp-physics",
-    "roman-telescope-blinking-stars-magellanic-cloud"
+    "roman-telescope-blinking-stars-magellanic-cloud",
+    "sterile-gas-rich-galaxy-mystery"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -443,7 +445,15 @@
     "pixabay_141477",
     "nasa_MIRI_Feature_Edit",
     "nasa_2009-2151",
-    "pixabay_101914"
+    "pixabay_101914",
+    "nasa_Onward and Upward! New Crew Launches to the Space Station on This Week @NASA – October 7, 2022",
+    "pixabay_25047",
+    "nasa_GSFC_20171208_Archive_e002039",
+    "pixabay_129936",
+    "pixabay_213406",
+    "pixabay_171225",
+    "nasa_GSFC_20171208_Archive_e001682",
+    "pixabay_192937"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -490,7 +500,8 @@
     "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)"
+    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
   ],
   "posts": [
     {
@@ -897,6 +908,15 @@
       "anchor": "YT11: First Mind-Blowing Images from Roman Space Telescope",
       "score": 9.5,
       "ig_media_id": "18119620346031566"
+    },
+    {
+      "time": "2026-12-15T09:27:59+00:00",
+      "topic": "The Galaxy Packed With Gas That Refuses to Form Stars",
+      "slug": "sterile-gas-rich-galaxy-mystery",
+      "hook": "A GALAXY WITH NO STARS",
+      "anchor": "H21: This galaxy has lots of gas but refuses to form stars",
+      "score": 9.4,
+      "ig_media_id": "18112189937255737"
     }
   ],
   "entries": [
@@ -2465,6 +2485,42 @@
       "permalink": "https://www.instagram.com/reel/Dg7d5dpz-PK/",
       "yt_video_id": "rovvKB7DxUI",
       "yt_url": "https://www.youtube.com/shorts/rovvKB7DxUI"
+    },
+    {
+      "id": "2026-12-15T09:27:59+00:00-sterile-gas-rich-galaxy-mystery",
+      "title": "The Galaxy Packed With Gas That Refuses to Form Stars",
+      "slug": "sterile-gas-rich-galaxy-mystery",
+      "canonical_subject": "gas-rich sterile galaxy",
+      "phenomenon": "Interstellar gas heating and shockwave turbulence preventing gravitational collapse and star ignition",
+      "key_entities": [
+        "Gas-Rich Galaxy",
+        "Interstellar Medium",
+        "Hydrogen Gas Clouds"
+      ],
+      "angle": "A cosmic paradox showing a massive galaxy drowning in raw star fuel yet remaining totally dark and sterile.",
+      "date": "2026-12-15T09:27:59+00:00",
+      "hook": "A GALAXY WITH NO STARS",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+      "anchor": "H21: This galaxy has lots of gas but refuses to form stars",
+      "score": 9.4,
+      "asset_ids": [
+        "nasa_Onward and Upward! New Crew Launches to the Space Station on This Week @NASA – October 7, 2022",
+        "pixabay_25047",
+        "nasa_GSFC_20171208_Archive_e002039",
+        "pixabay_129936",
+        "pixabay_213406",
+        "pixabay_171225",
+        "nasa_GSFC_20171208_Archive_e001682",
+        "pixabay_192937"
+      ],
+      "sources": [
+        "https://phys.org/news/2026-12-galaxy-lots-gas-stars.html"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18112189937255737",
+      "permalink": "https://www.instagram.com/reel/Dg9tIG2B5Lg/",
+      "yt_video_id": "0K9bzYdP1l8",
+      "yt_url": "https://www.youtube.com/shorts/0K9bzYdP1l8"
     }
   ]
 }
