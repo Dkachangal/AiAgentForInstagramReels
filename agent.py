@@ -1,24 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Space Reels Agent v6 (free-tier stack: Gemini free tier, edge-tts, NASA / Pixabay / Pexels, FFmpeg)
+Space Reels Agent v7 (free-tier stack: Gemini free tier, edge-tts, NASA / Pixabay / Pexels, FFmpeg)
 
-Pipeline (one Reel per run)
-  1. Live signals      : Instagram Reels top_media + YouTube trending/viral space videos & creator feeds
-                         (with public space RSS & Hacker News strictly as backup signals). Zero Gemini
-                         quota spent on signal gathering.
-  2. Topic + storyboard: ONE Gemini request picks the hottest trending Insta/YT space topic and writes a
-                         Gen-Z viral Hinglish storyboard. Smart failover rotates across configured keys
-                         & free-tier models (capped at 6 attempts total). Offline 12-topic NASA fallback
-                         if all keys hit 429.
-  3. Normalization     : auto-repairs captions, keywords, and scene counts without rejecting on Hindi ratios.
-  4. Voice             : per-scene Edge TTS using en-AU-WilliamMultilingualNeural by default with resilient
-                         websocket retry logic; sample-exact concatenation.
-  5. Natural timing    : gentle pause/tempo adjustment keeps total video in 20-40s without voice distortion.
-  6. Real visuals      : 4-tier matching (strict subject -> scene topic -> reel topic -> curated space footage)
-                         across NASA, Pixabay, and Pexels so every scene shows real space visuals.
-  7. Render / QA       : 720x1280 H.264/AAC, continuous voice check, frame/timeline/sync checks, 20-40s guard.
-  8. Publish           : Instagram Graph API + automatic YouTube Shorts upload; atomic history.json update.
+Pipeline (one 720p 60fps Reel/Short per run)
+  1. Live signals      : Instagram Reels top_media + YouTube trending/viral space videos & pure-astronomy
+                         creator RSS + NASA/ESA/Space.com/UniverseToday/Phys.org/Sky&Telescope RSS + HN.
+                         Pre-filtered against history.json before calling Gemini (zero wasted quota).
+  2. Topic + storyboard: Gemini picks a fresh, high-curiosity astronomy topic and writes a Gen-Z Hinglish
+                         storyboard with anti-cliche hooks & strict visual-to-speech alignment. Confirms
+                         uniqueness & astronomy validity immediately (up to 4 retries with explicit
+                         exclusion feedback; zero hardcoded offline fallback pack).
+  3. Voice & Lip-Sync  : Per-scene Edge TTS (en-AU-WilliamMultilingualNeural) with resilient retries +
+                         sample-exact concat + RMS amplitude envelope (~83ms @ 60fps) driving the host
+                         avatar mouth strictly closed & still on every pause.
+  4. Real visuals      : Parallel NASA / Pixabay / Pexels (video + photo) matching with scene-unique
+                         keyword scoring so each clip closely matches what is spoken in that second.
+  5. Studio 60fps Edit : 720x1280 @ 60fps H.264 High@L4.2, smooth xfade transitions, color grade, top
+                         retention progress bar, audio-driven top-right PiP host (faceOpenNobg/faceClosedNobg),
+                         brief fullscreen observatory host finale (faceOpen/faceClosed), kinetic gold-highlight
+                         captions, loudnorm + ducked music + subtle synthesized transition SFX.
+  6. Publish & Memory  : Instagram Graph API + YouTube Shorts upload; compact schema-v4 history.json update.
 
 Self-test (offline, never publishes): python agent.py --self-test
 """
@@ -135,19 +137,34 @@ GEMINI_MODELS = env_list("GEMINI_MODELS") or [
     "gemini-3.1-flash-lite",
     "gemini-3-flash-preview",
 ]
-MAX_GEMINI_ATTEMPTS = 6  # hard ceiling on total Gemini API attempts per run (never loops)
+MAX_GEMINI_ATTEMPTS = 10  # hard ceiling on total Gemini HTTP calls per run (supports uniqueness retries)
+MAX_TOPIC_RETRIES = 4     # explicit duplicate/quality retries before failing fast
 
-# ---- Video format ----
-W, H, FPS = 720, 1280, 30
-FIT_FG_W = 972
+# ---- Video format (9:16 Shorts/Reels, 720p 60fps) ----
+W, H, FPS = 720, 1280, 60
+FIT_FG_W = 1360
+TRANSITION_FRAMES = 9  # 0.15s @ 60fps smooth xfade transitions
 try:
     NUM_SCENES = max(6, min(12, int(env_clean("REEL_SCENES", "8") or "8")))
 except ValueError:
     NUM_SCENES = 8
-_img_raw = env_clean("IMAGE_SCENES", "2,6") or "2,6"
+_img_raw = env_clean("IMAGE_SCENES", "2,5") or "2,5"
 IMAGE_SCENES = {int(x) for x in _img_raw.split(",") if x.strip().isdigit()}
 _dropped = sorted(i for i in IMAGE_SCENES if i >= NUM_SCENES)
 IMAGE_SCENES = {i for i in IMAGE_SCENES if i < NUM_SCENES}
+
+# ---- Host Avatar Overlay (audio-RMS driven lip-sync) ----
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+HOST_CLOSED_NOBG = env_clean("HOST_CLOSED_NOBG", "faceClosedNobg.png") or "faceClosedNobg.png"
+HOST_OPEN_NOBG = env_clean("HOST_OPEN_NOBG", "faceOpenNobg.png") or "faceOpenNobg.png"
+HOST_CLOSED_BG = env_clean("HOST_CLOSED_BG", "faceClosed.png") or "faceClosed.png"
+HOST_OPEN_BG = env_clean("HOST_OPEN_BG", "faceOpen.png") or "faceOpen.png"
+ENABLE_HOST_AVATAR = env_bool("ENABLE_HOST_AVATAR", True)
+ENABLE_HOST_FINALE = env_bool("ENABLE_HOST_FINALE", True)
+HOST_PIP_SIZE = 212
+HOST_PIP_X = W - HOST_PIP_SIZE - 24
+HOST_PIP_Y = 118
+CHANNEL_HANDLE = env_clean("CHANNEL_HANDLE", "@aether.origin") or "@aether.origin"
 
 # ---- Audio / timing ----
 SR = 48000
@@ -178,6 +195,8 @@ FAILED_COMBOS = set()
 DEAD_MODELS = set()
 _MODELS_DISCOVERED = False
 GEMINI_EXHAUSTED = False
+_YT_OAUTH_BLOCKED = False
+_YT_KEY_BLOCKED = False
 
 SECRET_VALUES = [s for s in (GEMINI_KEYS + PIXABAY_KEYS + PEXELS_KEYS + [IG_ACCESS_TOKEN]) if s and len(s) > 6]
 WARNINGS = []
@@ -258,21 +277,17 @@ def safe_json(obj):
 
 
 # ==========================================================================================
-# 2. MEMORY (history.json) & SEMANTIC DE-DUPLICATION
+# 2. MEMORY (history.json, lean schema v4) & SEMANTIC DE-DUPLICATION
 # ==========================================================================================
-HISTORY_SCHEMA_VERSION = 3
+HISTORY_SCHEMA_VERSION = 4
 _LEGACY_LIST_KEYS = ("topics", "core_subjects", "media_ids", "archetypes", "posts")
 
 
 def _empty_history():
     return {
         "schema_version": HISTORY_SCHEMA_VERSION,
-        "topics": [],
-        "core_subjects": [],
-        "media_ids": [],
-        "archetypes": [],
-        "posts": [],
         "entries": [],
+        "media_ids": [],
     }
 
 
@@ -298,84 +313,114 @@ def load_history(path=None):
                 for k, v in data.items():
                     base[k] = v
                 for k in _LEGACY_LIST_KEYS + ("entries",):
-                    if not isinstance(base.get(k), list):
+                    if k in base and not isinstance(base.get(k), list):
                         base[k] = []
     migrate_history(base)
     return base
 
 
+def _compact_entry(raw):
+    title = str(raw.get("title") or raw.get("topic_title") or raw.get("topic") or "").strip()
+    slug = str(raw.get("slug") or raw.get("core_subject_slug") or "").strip()
+    subj = str(raw.get("subject") or raw.get("canonical_subject") or "").strip()
+    if not subj:
+        subj = primary_entity(f"{slug} {title}") or norm_subject(slug or title)
+    phen = str(raw.get("phenomenon") or raw.get("angle") or "").strip()[:160]
+    arch = str(raw.get("archetype") or "").strip()[:80]
+    out = {"title": title, "slug": slug, "subject": subj, "phenomenon": phen}
+    if arch:
+        out["archetype"] = arch
+    ig_id = raw.get("ig_id") or raw.get("ig_media_id")
+    yt_id = raw.get("yt_id") or raw.get("yt_video_id")
+    if ig_id:
+        out["ig_id"] = str(ig_id)
+    if yt_id:
+        out["yt_id"] = str(yt_id)
+    return out
+
+
 def migrate_history(h):
-    entries = h.setdefault("entries", [])
-    have_titles = {str(e.get("title", "")).strip().lower() for e in entries}
-    have_slugs = {str(e.get("slug", "")).strip().lower() for e in entries}
+    """Migrates legacy v1-v3 history into lean schema v4 (preserving every topic and media id)."""
+    raw_entries = h.get("entries") or []
+    media_ids = list(h.get("media_ids") or [])
+    clean_entries = []
+    have_titles = set()
+    have_slugs = set()
+
+    for e in raw_entries:
+        if not isinstance(e, dict):
+            continue
+        for aid in (e.get("asset_ids") or []):
+            if aid:
+                media_ids.append(str(aid))
+        ce = _compact_entry(e)
+        tk, sk = ce["title"].lower(), ce["slug"].lower()
+        if not tk and not sk:
+            continue
+        if (tk and tk in have_titles) or (not tk and sk in have_slugs):
+            continue
+        clean_entries.append(ce)
+        if tk:
+            have_titles.add(tk)
+        if sk:
+            have_slugs.add(sk)
+
     added = 0
-    for i, p in enumerate(h.get("posts", [])):
+    for p in h.get("posts", []) or []:
         if not isinstance(p, dict):
             continue
         title = str(p.get("topic", "")).strip()
         if not title or title.lower() in have_titles:
             continue
-        slug = str(p.get("slug", "")).strip()
-        entries.append({
-            "id": f"legacy-post-{i}",
-            "title": title,
-            "slug": slug,
-            "canonical_subject": primary_entity(f"{slug} {title}") or norm_subject(slug or title),
-            "phenomenon": "",
-            "key_entities": sorted(find_entities(f"{slug} {title}")),
-            "angle": "",
-            "date": p.get("time", ""),
-            "hook": p.get("hook", ""),
-            "asset_ids": [],
-            "publish_status": "published" if p.get("ig_media_id") else "unknown",
-            "ig_media_id": p.get("ig_media_id"),
-            "legacy": True,
-        })
+        ce = _compact_entry(p)
+        clean_entries.append(ce)
         have_titles.add(title.lower())
-        have_slugs.add(slug.lower())
+        if ce["slug"]:
+            have_slugs.add(ce["slug"].lower())
         added += 1
-    for i, t in enumerate(h.get("topics", [])):
+
+    for t in h.get("topics", []) or []:
         t = str(t).strip()
         if t and t.lower() not in have_titles:
-            entries.append({
-                "id": f"legacy-topic-{i}",
-                "title": t,
-                "slug": "",
-                "canonical_subject": primary_entity(t) or norm_subject(t),
-                "phenomenon": "",
-                "key_entities": sorted(find_entities(t)),
-                "publish_status": "unknown",
-                "legacy": True,
-            })
+            clean_entries.append(_compact_entry({"title": t}))
             have_titles.add(t.lower())
             added += 1
-    for i, s in enumerate(h.get("core_subjects", [])):
+
+    for s in h.get("core_subjects", []) or []:
         s = str(s).strip()
         if s and s.lower() not in have_slugs:
-            entries.append({
-                "id": f"legacy-subject-{i}",
-                "title": "",
-                "slug": s,
-                "canonical_subject": primary_entity(s) or norm_subject(s),
-                "phenomenon": "",
-                "key_entities": sorted(find_entities(s)),
-                "publish_status": "unknown",
-                "legacy": True,
-            })
+            clean_entries.append(_compact_entry({"slug": s}))
             have_slugs.add(s.lower())
             added += 1
+
+    # Deduplicate media_ids while preserving recency order
+    seen_m, dedup_m = set(), []
+    for mid in media_ids:
+        if mid and mid not in seen_m:
+            seen_m.add(mid)
+            dedup_m.append(mid)
+
+    # Preserve legacy archetype list if present on entries
+    legacy_archs = [str(a) for a in (h.get("archetypes") or []) if a]
+    if legacy_archs and clean_entries and not any(e.get("archetype") for e in clean_entries):
+        for e, a in zip(clean_entries[-len(legacy_archs):], legacy_archs):
+            e["archetype"] = a[:80]
+
+    h.clear()
     h["schema_version"] = HISTORY_SCHEMA_VERSION
+    h["entries"] = clean_entries[-1500:]
+    h["media_ids"] = dedup_m[-2500:]
     return added
 
 
 def save_history(history, path=None):
     path = path or HISTORY_FILE
-    history["topics"] = history["topics"][-2000:]
-    history["core_subjects"] = history["core_subjects"][-2000:]
-    history["media_ids"] = history["media_ids"][-5000:]
-    history["archetypes"] = history["archetypes"][-60:]
-    history["posts"] = history["posts"][-2000:]
-    atomic_write_json(path, history)
+    out = {
+        "schema_version": HISTORY_SCHEMA_VERSION,
+        "entries": [ _compact_entry(e) for e in (history.get("entries") or [])[-1500:] ],
+        "media_ids": list(dict.fromkeys(history.get("media_ids") or []))[-2500:],
+    }
+    atomic_write_json(path, out)
 
 
 _STOP = set(
@@ -405,7 +450,7 @@ ENTITY_ALIASES = {
     "europa": ["europa", "यूरोपा"],
     "enceladus": ["enceladus"],
     "titan": ["titan"],
-    "io": ["io volcano", "jupiter's io", "moon io"],
+    "io": ["io", "io volcano", "jupiter's io", "moon io"],
     "ganymede": ["ganymede"],
     "callisto": ["callisto"],
     "triton": ["triton"],
@@ -419,6 +464,10 @@ ENTITY_ALIASES = {
     "great red spot": ["great red spot"],
     "saturn rings": ["saturn's rings", "saturn rings", "rings of saturn"],
     "hexagon storm": ["saturn hexagon", "hexagon"],
+    "orion nebula": ["orion nebula"],
+    "pillars of creation": ["pillars of creation", "eagle nebula"],
+    "crab nebula": ["crab nebula"],
+    "planet 9": ["planet 9", "planet nine", "planet x", "planet x2"],
     "betelgeuse": ["betelgeuse"],
     "proxima centauri": ["proxima centauri", "proxima b", "alpha centauri"],
     "trappist-1": ["trappist-1", "trappist"],
@@ -430,6 +479,8 @@ ENTITY_ALIASES = {
     "voyager": ["voyager"],
     "jwst": ["jwst", "james webb", "webb telescope"],
     "hubble": ["hubble"],
+    "gaia": ["gaia"],
+    "bepicolombo": ["bepicolombo"],
     "iss": ["international space station", "iss"],
     "parker solar probe": ["parker solar probe", "parker probe"],
     "black hole": ["black hole", "blackhole", "ब्लैक होल", "कृष्ण विवर"],
@@ -439,6 +490,7 @@ ENTITY_ALIASES = {
     "white dwarf": ["white dwarf"],
     "supernova": ["supernova"],
     "quasar": ["quasar"],
+    "nebula": ["nebula"],
     "dark matter": ["dark matter"],
     "dark energy": ["dark energy"],
     "big bang": ["big bang"],
@@ -453,12 +505,14 @@ ENTITY_ALIASES = {
     "solar flare": ["solar flare"],
     "aurora": ["aurora", "northern lights", "southern lights"],
     "comet": ["comet"],
+    "asteroid": ["asteroid"],
     "exoplanet": ["exoplanet"],
     "rogue planet": ["rogue planet"],
     "wormhole": ["wormhole"],
     "time dilation": ["time dilation"],
     "gravitational waves": ["gravitational wave"],
     "starlink": ["starlink"],
+    "starship": ["starship"],
     "artemis": ["artemis"],
     "chandrayaan": ["chandrayaan"],
     "aditya-l1": ["aditya-l1", "aditya l1"],
@@ -485,6 +539,11 @@ ENTITY_PARENT = {
     "hexagon storm": "saturn",
     "triton": "neptune",
     "charon": "pluto",
+    "orion nebula": "nebula",
+    "pillars of creation": "nebula",
+    "crab nebula": "nebula",
+    "planet 9": "kuiper belt",
+    "bepicolombo": "mercury",
     "sagittarius a*": "black hole",
     "m87": "black hole",
     "ton 618": "black hole",
@@ -495,8 +554,11 @@ ENTITY_PARENT = {
     "parker solar probe": "sun",
 }
 BROAD_ENTITIES = {
-    "earth", "sun", "moon", "milky way", "black hole", "exoplanet",
-    "comet", "supernova", "iss", "jwst", "hubble", "neutron star",
+    "earth", "sun", "moon", "mars", "jupiter", "saturn", "uranus", "neptune",
+    "milky way", "andromeda", "black hole", "exoplanet", "comet", "asteroid",
+    "supernova", "nebula", "iss", "jwst", "hubble", "gaia", "voyager",
+    "neutron star", "kuiper belt", "oort cloud", "dark matter", "dark energy",
+    "solar flare", "aurora", "starship", "artemis",
 }
 SOLAR_BODIES = {
     "mercury", "venus", "earth", "moon", "mars", "jupiter", "saturn",
@@ -566,10 +628,10 @@ def _distinct(s):
 
 
 def _entry_view(e):
-    title = str(e.get("title", ""))
-    slug = str(e.get("slug", e.get("core_subject_slug", "")))
-    subj = str(e.get("canonical_subject", ""))
-    phen = str(e.get("phenomenon", ""))
+    title = str(e.get("title") or e.get("topic_title") or "")
+    slug = str(e.get("slug") or e.get("core_subject_slug") or "")
+    subj = str(e.get("subject") or e.get("canonical_subject") or "")
+    phen = str(e.get("phenomenon") or "")
     ents_raw = e.get("key_entities") or []
     blob = " ".join([title, slug, subj, phen, " ".join(map(str, ents_raw))])
     prim = primary_entity(subj) or primary_entity(f"{slug} {title}") or ""
@@ -585,6 +647,14 @@ def _entry_view(e):
     }
 
 
+def _entity_self_tokens(ent):
+    toks = _tokens(ent)
+    for alias in ENTITY_ALIASES.get(ent, []):
+        if not _DEVANAGARI.search(alias):
+            toks |= _tokens(alias)
+    return toks
+
+
 def find_duplicate(candidate, history):
     c = _entry_view(candidate)
     for past in history.get("entries", []):
@@ -593,19 +663,35 @@ def find_duplicate(candidate, history):
         if c["primary"] and c["primary"] == p["primary"]:
             if c["primary"] not in BROAD_ENTITIES:
                 return f"{label} (same subject: {c['primary']})"
-            if (c["phen"] & p["phen"]) or len(c["title_t"] & p["title_t"]) >= 1 or len(c["slug_t"] & p["slug_t"]) >= 1:
+            # For broad entities (e.g., JWST, Jupiter, Saturn, Black Hole), strip the entity's own
+            # name tokens before checking whether the *angle/phenomenon* actually overlaps!
+            self_toks = _entity_self_tokens(c["primary"])
+            c_phen, p_phen = c["phen"] - self_toks, p["phen"] - self_toks
+            c_tit, p_tit = c["title_t"] - self_toks, p["title_t"] - self_toks
+            c_slg, p_slg = c["slug_t"] - self_toks, p["slug_t"] - self_toks
+            phen_ov = c_phen & p_phen
+            tit_ov = c_tit & p_tit
+            slg_ov = c_slg & p_slg
+            if (
+                len(phen_ov) >= 2
+                or (phen_ov and len(phen_ov) / max(1, min(len(c_phen), len(p_phen))) >= 0.45)
+                or len(tit_ov) >= 2
+                or len(slg_ov) >= 2
+                or (tit_ov and slg_ov)
+            ):
                 return f"{label} (same subject+angle: {c['primary']})"
         if c["subject"] and p["subject"] and c["subject"] == p["subject"]:
-            return f"{label} (same canonical subject)"
+            if c["primary"] not in BROAD_ENTITIES:
+                return f"{label} (same canonical subject)"
         if c["phen"] and p["phen"]:
             inter = c["phen"] & p["phen"]
             if len(inter) >= 2 and len(inter) / len(c["phen"] | p["phen"]) >= 0.5:
                 return f"{label} (same phenomenon: {' '.join(sorted(inter))})"
-        cs = c["slug_t"] | set(c["subject"].split())
-        ps = p["slug_t"] | set(p["subject"].split())
+        cs = c["slug_t"] | (set(c["subject"].split()) - (_entity_self_tokens(c["primary"]) if c["primary"] in BROAD_ENTITIES else set()))
+        ps = p["slug_t"] | (set(p["subject"].split()) - (_entity_self_tokens(p["primary"]) if p["primary"] in BROAD_ENTITIES else set()))
         if cs and ps:
             inter = cs & ps
-            if inter and (len(inter) >= 2 or len(inter) / max(1, min(len(cs), len(ps))) >= 0.6):
+            if len(inter) >= 2 and len(inter) / max(1, min(len(cs), len(ps))) >= 0.6:
                 return f"{label} (slug overlap: {' '.join(sorted(inter))})"
         if c["title_t"] and p["title_t"]:
             inter = c["title_t"] & p["title_t"]
@@ -614,19 +700,23 @@ def find_duplicate(candidate, history):
     return None
 
 
-def history_digest(history, cap_chars=6500):
+def history_digest(history, cap_chars=3800):
+    """Token-efficient plain list of covered topics only (no timestamps, URLs, or media IDs)."""
     items = []
     for e in reversed(history.get("entries", [])):
-        subj = e.get("canonical_subject") or e.get("slug") or ""
-        t = e.get("title") or e.get("slug") or ""
-        items.append(f"{t} [{subj}]" if subj and subj.lower() not in t.lower() else t)
+        subj = str(e.get("subject") or e.get("canonical_subject") or "").strip()
+        t = str(e.get("title") or e.get("slug") or "").strip()
+        if not t:
+            continue
+        line = f"- {t}" + (f" ({subj})" if subj and subj.lower() not in t.lower() else "")
+        items.append(line)
     out, n = [], 0
     for it in items:
-        if n + len(it) + 2 > cap_chars:
+        if n + len(it) + 1 > cap_chars:
             break
         out.append(it)
-        n += len(it) + 2
-    return "; ".join(out) or "None yet"
+        n += len(it) + 1
+    return "\n".join(out) or "None yet"
 
 
 # ==========================================================================================
@@ -639,15 +729,20 @@ RSS_FEEDS = [
     ("Phys.org", host("phys", "org") + "/rss-feed/space-news/"),
     ("ScienceDaily", host("www", "sciencedaily", "com") + "/rss/space_time.xml"),
     ("EarthSky", host("earthsky", "org") + "/feed/"),
+    ("ESA", host("www", "esa", "int") + "/rssfeed/Our_Activities/Space_Science"),
+    ("Sky & Telescope", host("skyandtelescope", "org") + "/astronomy-news/feed/"),
 ]
 
 YT_SPACE_CHANNELS = [
     ("NASA", "UCLA_DiR1FfKNvjuUpBHmylQ"),
-    ("Kurzgesagt", "UCsXVk37bltHxD1rDPwtNM8Q"),
     ("Astrum", "UC-9b7aDP6ZN0coj9-xFnrtw"),
     ("Anton Petrov", "UCciQ8wFcVoIIMi-lfu8-cjQ"),
     ("PBS Space Time", "UC7_gcs09iThXybpVgjHZ_7g"),
+    ("Dr. Becky", "UCYNbYGl89UUowy8oXkipC-Q"),
+    ("Cool Worlds", "UCGHZpIpAWJQ-Jy_CeZqTFeg"),
+    ("Fraser Cain", "UCogrSQkBJn1cm0N9XgaawKA"),
     ("Scott Manley", "UCxzC4EngIsMrPmbm6Nx28Fw"),
+    ("Kurzgesagt", "UCsXVk37bltHxD1rDPwtNM8Q"),
 ]
 
 IG_SPACE_HASHTAGS = [
@@ -663,37 +758,52 @@ SPACE_SIGNAL_RX = re.compile(
     r"sunspot|flare|coronal|black hole|neutron star|magnetar|pulsar|supernova|nova|nebula|galaxy|"
     r"milky way|andromeda|jwst|james webb|hubble|telescope|observatory|cosmos|cosmic|universe|"
     r"dark matter|dark energy|big bang|relativity|gravity|gravitational|wormhole|quasar|star|"
-    r"constellation|gaganyaan|aditya|voyager|parker|cassini|perseverance|curiosity|apophis|bennu)\b",
+    r"constellation|gaganyaan|aditya|voyager|parker|cassini|perseverance|curiosity|apophis|bennu|"
+    r"kuiper|oort|europa|enceladus|titan|io|ganymede|betelgeuse|interstellar|astrophysics|astronomy|"
+    r"gaia|chandra|bepicolombo|white dwarf|red giant|brown dwarf|protostar|accretion|spacetime)\b",
     re.I,
 )
+PSEUDOSCIENCE_RX = re.compile(r"\b(ufo|ufos|uap|alien abduction|ancient aliens|flat earth|horoscope|astrology|zodiac)\b", re.I)
+
+
+def is_valid_space_signal(text):
+    t = str(text or "")
+    return bool(SPACE_SIGNAL_RX.search(t)) and not bool(PSEUDOSCIENCE_RX.search(t))
 
 
 def _yt_api_get(endpoint, params):
-    """Calls YouTube Data API v3 using YT OAuth token first, falling back to Google API key."""
+    """Calls YouTube Data API v3 using YT OAuth token first, falling back to Google API key (silences repeats)."""
+    global _YT_OAUTH_BLOCKED, _YT_KEY_BLOCKED
     q = dict(params)
-    if YT_TOKEN_JSON:
+    if YT_TOKEN_JSON and not _YT_OAUTH_BLOCKED:
         try:
             headers = {"Authorization": f"Bearer {yt_access_token()}"}
             r = http_get(f"{URL_GOOGLE_API}/youtube/v3/{endpoint}", headers=headers, params=q, timeout=12)
             if r.status_code == 200:
                 return r.json()
-            log(f"[Signals] YouTube OAuth {endpoint} HTTP {r.status_code}; trying API key fallback...")
+            if r.status_code in (401, 403):
+                _YT_OAUTH_BLOCKED = True
+            log(f"[Signals] YouTube OAuth {endpoint} HTTP {r.status_code}; trying fallback...")
         except Exception as e:
-            log(f"[Signals] YouTube OAuth {endpoint} skipped ({redact(e)[:90]}); trying API key fallback...")
-    if GEMINI_KEYS:
+            _YT_OAUTH_BLOCKED = True
+            log(f"[Signals] YouTube OAuth skipped ({redact(e)[:80]})")
+    if GEMINI_KEYS and not _YT_KEY_BLOCKED:
         try:
             q["key"] = GEMINI_KEYS[0]
             r = http_get(f"{URL_GOOGLE_API}/youtube/v3/{endpoint}", params=q, timeout=12)
             if r.status_code == 200:
                 return r.json()
-            log(f"[Signals] YouTube key {endpoint} HTTP {r.status_code}")
+            if r.status_code in (401, 403):
+                _YT_KEY_BLOCKED = True
+            log(f"[Signals] YouTube API key {endpoint} HTTP {r.status_code}; using space creator RSS")
         except Exception as e:
-            log(f"[Signals] YouTube key {endpoint} skipped: {redact(e)[:100]}")
+            _YT_KEY_BLOCKED = True
+            log(f"[Signals] YouTube key skipped: {redact(e)[:80]}")
     return None
 
 
 def fetch_youtube_space_trends():
-    """Fetches trending & viral space videos/Shorts from YouTube Data API v3 + top space creator feeds."""
+    """Fetches trending & viral space videos/Shorts from YouTube Data API v3 + pure-astronomy creator RSS."""
     items, seen = [], set()
 
     # 1. Official YouTube Trending (Science & Technology = category 28) across IN and US
@@ -713,7 +823,7 @@ def fetch_youtube_space_trends():
             snip = v.get("snippet") or {}
             title = (snip.get("title") or "").strip()
             desc = (snip.get("description") or "")[:200]
-            if not title or vid in seen or not SPACE_SIGNAL_RX.search(f"{title} {desc}"):
+            if not title or vid in seen or not is_valid_space_signal(f"{title} {desc}"):
                 continue
             seen.add(vid)
             views = int((v.get("statistics") or {}).get("viewCount", 0) or 0)
@@ -742,7 +852,7 @@ def fetch_youtube_space_trends():
         vid = (v.get("id") or {}).get("videoId", "")
         snip = v.get("snippet") or {}
         title = (snip.get("title") or "").strip()
-        if not title or vid in seen or not SPACE_SIGNAL_RX.search(title):
+        if not title or vid in seen or not is_valid_space_signal(title):
             continue
         seen.add(vid)
         items.append({
@@ -753,20 +863,20 @@ def fetch_youtube_space_trends():
             "tag": "YT Viral 7d",
         })
 
-    # 3. Zero-quota RSS fallback from top viral space YouTube channels
-    if len(items) < 6:
+    # 3. Zero-quota RSS from top pure-astronomy YouTube channels (strictly filtered to space!)
+    if len(items) < 10:
         ns = {"atom": "http://www.w3.org/2005/Atom"}
-        for cname, cid in rotated(YT_SPACE_CHANNELS)[:4]:
+        for cname, cid in rotated(YT_SPACE_CHANNELS)[:6]:
             try:
                 r = http_get(f"{URL_YOUTUBE}/feeds/videos.xml", params={"channel_id": cid}, timeout=10)
                 if r.status_code != 200:
                     continue
                 root = ET.fromstring(r.content)
-                for entry in root.findall("atom:entry", ns)[:3]:
+                for entry in root.findall("atom:entry", ns)[:4]:
                     title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
                     link_el = entry.find("atom:link", ns)
                     href = link_el.attrib.get("href", "") if link_el is not None else ""
-                    if title and href not in seen:
+                    if title and href not in seen and is_valid_space_signal(title):
                         seen.add(href)
                         items.append({
                             "title": title,
@@ -779,7 +889,7 @@ def fetch_youtube_space_trends():
                 continue
 
     items.sort(key=lambda x: x.get("views", 0), reverse=True)
-    return items[:15]
+    return items[:18]
 
 
 def fetch_instagram_space_trends():
@@ -822,7 +932,7 @@ def fetch_instagram_space_trends():
                 pid = post.get("id")
                 cap = re.sub(r"#\w+", "", post.get("caption") or "").strip()
                 cap = re.sub(r"\s+", " ", cap)[:180]
-                if not cap or pid in seen or not SPACE_SIGNAL_RX.search(cap):
+                if not cap or pid in seen or not is_valid_space_signal(cap):
                     continue
                 seen.add(pid)
                 likes = int(post.get("like_count", 0) or 0)
@@ -857,11 +967,11 @@ def fetch_rss_headlines():
             for item in root.findall(".//item")[:7]:
                 t = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
-                if t:
+                if t and is_valid_space_signal(t):
                     out.append({"title": t, "link": link, "source": name})
         except Exception as e:
             log(f"[Signals] {name} RSS failed: {redact(e)[:120]}")
-    return out[:40]
+    return out[:45]
 
 
 def fetch_hn_space():
@@ -885,7 +995,30 @@ def fetch_hn_space():
         except Exception:
             continue
     ranked = sorted(seen.values(), reverse=True)[:12]
-    return [{"title": f"{t} ({p} pts)", "link": u, "source": "Hacker News"} for p, t, u in ranked]
+    return [
+        {"title": f"{t} ({p} pts)", "link": u, "source": "Hacker News"}
+        for p, t, u in ranked if is_valid_space_signal(t)
+    ]
+
+
+def filter_fresh_signals(signals, history):
+    """Drops signals that already clash with history.json BEFORE sending to Gemini (saves tokens & retries)."""
+    out = {}
+    dropped = 0
+    for key, text_field in (("instagram", "hook_caption"), ("youtube", "title"), ("headlines", "title"), ("hn", "title")):
+        kept = []
+        for item in (signals.get(key) or []):
+            t = str(item.get(text_field, "")).strip()
+            if not t:
+                continue
+            if find_duplicate({"title": t}, history):
+                dropped += 1
+                continue
+            kept.append(item)
+        out[key] = kept
+    if dropped:
+        log(f"[Signals] Pre-filtered {dropped} already-covered signal(s) against history")
+    return out
 
 
 def gather_signals():
@@ -1127,8 +1260,10 @@ ARCHETYPES = [
 
 
 def choose_archetype(history):
-    used = history.get("archetypes", [])
-    last_idx = {a: max([i for i, x in enumerate(used) if x == a], default=-1) for a in ARCHETYPES}
+    used = [e.get("archetype", "") for e in (history.get("entries") or []) if e.get("archetype")]
+    if not used:
+        used = history.get("archetypes", [])
+    last_idx = {a: max([i for i, x in enumerate(used) if x == a or a.startswith(x)], default=-1) for a in ARCHETYPES}
     order = rotated(ARCHETYPES)
     return sorted(order, key=lambda a: last_idx[a])[0]
 
@@ -1274,7 +1409,7 @@ def check_script(data, n_scenes=None):
 
         cap = screen_text(s.get("caption_en"), subject)[:120].strip() or subject
 
-        # Always prefer real video or still space imagery over synthetic diagrams
+        # Scene N-1 can be fullscreen host finale; other scenes always prefer real video/image
         media = str(s.get("media", "video")).lower().strip()
         if media not in ("video", "image"):
             media = "image" if i in IMAGE_SCENES else "video"
@@ -1344,552 +1479,172 @@ def check_script(data, n_scenes=None):
     return clean, []
 
 
-def make_local_fallback_script(history, signals):
-    """
-    Offline fallback set of 12 high-retention NASA/astrophysics facts.
-    Every scene uses real 'video' or 'image' space assets (zero hardcoded circle diagrams).
-    """
-    packs = [
-        {
-            "title": "Venus Has a Day Longer Than Its Year",
-            "slug": "venus-rotation-longer-than-year",
-            "subject": "venus",
-            "phenomenon": "Venus sidereal rotation takes longer than its orbital year",
-            "url": "https://science.nasa.gov/venus/",
-            "facts": [
-                "Venus पर एक दिन उसके पूरे एक साल से भी लंबा होता है।",
-                "अपनी axis पर एक rotation पूरा करने में Venus को 243 Earth days लगते हैं।",
-                "जबकि Sun का एक पूरा orbit यह सिर्फ 225 Earth days में लगा लेता है।",
-                "ऊपर से Venus बाकी planets की उल्टी direction में spin करता है।",
-                "इसी वजह से अगर तुम Venus पर खड़े होते, तो Sun west से निकलता।",
-                "और वहां का atmosphere इतना dense है कि surface पर extreme heat trap रहती है।",
-                "NASA के Magellan mission ने radar से इस strange world को map किया था।",
-                "सोचो एक ऐसा planet जहां birthday पहले आता है और एक दिन बाद में खत्म होता है।",
-            ],
-            "caps": [
-                "A day longer than a year",
-                "243 days for one full spin",
-                "225 days to orbit the Sun",
-                "Venus spins completely backwards",
-                "The Sun rises in the west",
-                "Crushing heat and thick clouds",
-                "Mapped by NASA's Magellan probe",
-                "Birthday comes before sunset",
-            ],
-            "queries": ["venus planet", "venus surface", "solar system sun", "planet orbit"],
-        },
-        {
-            "title": "The Boötes Void: 330 Million Light-Years of Emptiness",
-            "slug": "bootes-void-cosmic-nothingness",
-            "subject": "bootes void",
-            "phenomenon": "A colossal 330 million light-year cosmic void with almost no galaxies",
-            "url": "https://science.nasa.gov/universe/",
-            "facts": [
-                "Universe में एक जगह ऐसी है जो 330 million light-years तक लगभग खाली है।",
-                "इसे Boötes Void कहते हैं, और यह space का सबसे eerie region है।",
-                "Normally इतने बड़े space में करीब 2,000 galaxies होनी चाहिए थीं।",
-                "लेकिन astronomers को यहां सिर्फ 60 galaxies ही मिली हैं।",
-                "अगर हमारी Milky Way इस void के center में होती तो क्या होता?",
-                "तो 1960s तक हमें पता ही नहीं चलता कि universe में और galaxies भी हैं।",
-                "Scientists का मानना है कि छोटे voids merge होकर यह giant emptiness बनी।",
-                "क्या हम एक normal galaxy में रहते हैं या किसी cosmic bubble के किनारे पर?",
-            ],
-            "caps": [
-                "330 million light-years of nothing",
-                "Welcome to the Boötes Void",
-                "2,000 galaxies should be here",
-                "Only 60 galaxies exist inside",
-                "Imagine Milky Way in the center",
-                "We would think we are alone",
-                "Formed by merging cosmic voids",
-                "How empty is deep space?",
-            ],
-            "queries": ["deep space galaxies", "cosmic web universe", "milky way galaxy", "nebula stars"],
-        },
-        {
-            "title": "A Teaspoon of a Neutron Star Weighs a Billion Tons",
-            "slug": "neutron-star-extreme-density",
-            "subject": "neutron star",
-            "phenomenon": "Extreme degenerate matter density inside collapsed stellar cores",
-            "url": "https://science.nasa.gov/universe/stars/neutron-stars/",
-            "facts": [
-                "एक neutron star का सिर्फ एक चम्मच matter Mount Everest से भारी होता है।",
-                "जब एक massive star supernova में explode होता है तो उसका core collapse कर जाता है।",
-                "Gravity इतनी extreme होती है कि electrons और protons crush होकर neutrons बन जाते हैं।",
-                "पूरा Sun जितना mass सिर्फ 20 kilometers के एक शहर जितने sphere में सिमट जाता है।",
-                "इसका एक teaspoon material करीब 1 billion tons का होता है।",
-                "और यह star एक second में सैकड़ों बार अपनी axis पर spin कर सकता है।",
-                "अगर तुम इसके पास गए तो gravity तुम्हारे शरीर को atoms में खींच देगी।",
-                "Universe की सबसे extreme density किसी black hole से ठीक पहले यहीं मिलती है।",
-            ],
-            "caps": [
-                "One teaspoon weighs a billion tons",
-                "Born from a massive supernova",
-                "Atoms crushed into pure neutrons",
-                "Sun's mass packed into 20 km",
-                "Heavier than Mount Everest",
-                "Spinning hundreds of times per second",
-                "Gravity tears matter apart instantly",
-                "The densest objects before black holes",
-            ],
-            "queries": ["neutron star", "supernova explosion", "pulsar star", "deep space cosmos"],
-        },
-        {
-            "title": "Rogue Planets Wandering Alone Without Any Sun",
-            "slug": "rogue-planets-without-star",
-            "subject": "rogue planet",
-            "phenomenon": "Free-floating planetary-mass objects ejected from star systems",
-            "url": "https://science.nasa.gov/exoplanets/",
-            "facts": [
-                "Milky Way में billions ऐसे planets हैं जिनका कोई Sun ही नहीं है।",
-                "इन्हें rogue planets कहते हैं, जो eternal darkness में अकेले drift करते हैं।",
-                "Early solar systems में gravitational chaos इन्हें बाहर फेंक देता है।",
-                "बिना किसी star की heat के इनकी surface पूरी तरह freeze हो जाती है।",
-                "लेकिन कुछ rogue planets पर thick hydrogen atmosphere heat trap कर सकता है।",
-                "मतलब ice crust के नीचे liquid ocean और alien life भी possible है।",
-                "NASA का Roman Space Telescope जल्द ही ऐसे सैकड़ों orphan worlds ढूंढेगा।",
-                "सोचो एक ऐसा आसमान जहां रात कभी खत्म नहीं होती और कोई सूरज नहीं उगता।",
-            ],
-            "caps": [
-                "Billions of planets have no Sun",
-                "Drifting in eternal cosmic darkness",
-                "Ejected by gravitational chaos",
-                "Frozen worlds without starlight",
-                "Thick atmospheres can trap heat",
-                "Hidden oceans beneath the ice",
-                "NASA's Roman Telescope will hunt them",
-                "A sky with zero sunrise",
-            ],
-            "queries": ["exoplanet space", "dark planet cosmos", "deep space stars", "milky way night"],
-        },
-        {
-            "title": "Magnetars: Magnetic Fields Strong Enough to Erase Credit Cards From the Moon",
-            "slug": "magnetar-extreme-magnetic-field",
-            "subject": "magnetar",
-            "phenomenon": "Ultramagnetic neutron stars with 10^15 Gauss magnetic fields",
-            "url": "https://science.nasa.gov/universe/",
-            "facts": [
-                "Universe का सबसे powerful magnet एक star है जिसे magnetar कहते हैं।",
-                "इसकी magnetic field Earth से एक quadrillion गुना ज़्यादा strong होती है।",
-                "अगर कोई magnetar Moon जितनी दूरी पर आ जाए तो सारे credit cards erase हो जाएंगे।",
-                "और अगर तुम इसके 1,000 kilometers के पास गए तो तुम्हारे atoms distort हो जाएंगे।",
-                "Magnetar की crust पर जब starquake आता है तो massive gamma rays निकलती हैं।",
-                "2004 में 50,000 light-years दूर से आए एक flare ने Earth के ionosphere को हिला दिया था।",
-                "यह energy Sun के 100,000 साल की total energy से भी ज़्यादा थी।",
-                "Space में सबसे खतरनाक explosions हमेशा दिखाई नहीं देते, कभी-कभी सिर्फ magnet होते हैं।",
-            ],
-            "caps": [
-                "The strongest magnets in the universe",
-                "A quadrillion times stronger than Earth",
-                "Could wipe cards from lunar distance",
-                "Distorts human atoms up close",
-                "Starquakes unleash deadly gamma rays",
-                "A 2004 flare shook Earth's atmosphere",
-                "More energy than Sun in 100,000 years",
-                "Invisible magnetic cosmic monsters",
-            ],
-            "queries": ["magnetar neutron star", "gamma ray burst", "supernova nebula", "space radiation"],
-        },
-        {
-            "title": "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
-            "slug": "ton-618-ultramassive-black-hole",
-            "subject": "ton 618",
-            "phenomenon": "Ultramassive quasar black hole with 66 billion solar masses",
-            "url": "https://science.nasa.gov/universe/black-holes/",
-            "facts": [
-                "TON 618 इतना विशाल black hole है कि हमारा पूरा solar system इसके अंदर समा जाए।",
-                "इसका mass हमारे Sun से 66 billion गुना ज़्यादा है।",
-                "यह एक hyper-luminous quasar के center में छुपा हुआ cosmic monster है।",
-                "इसके चारों ओर घूमती gas disk 140 trillion Suns जितनी bright चमकती है।",
-                "अगर तुम light की speed से भी चलो तो इसका edge पार करने में weeks लग जाएंगे।",
-                "यह light हम तक 10 billion साल पहले के early universe से आ रही है।",
-                "मतलब हम इसे आज वैसा देख रहे हैं जैसा यह universe की शुरुआत में था।",
-                "Gravity जब अपनी limit तोड़ती है तो TON 618 जैसे giants जन्म लेते हैं।",
-            ],
-            "caps": [
-                "Larger than our entire solar system",
-                "66 billion times the Sun's mass",
-                "Powering a blinding distant quasar",
-                "Outshining 140 trillion Suns",
-                "Weeks for light to cross its shadow",
-                "Light from 10 billion years ago",
-                "A window into the early universe",
-                "Gravity pushed to its absolute limit",
-            ],
-            "queries": ["black hole accretion", "quasar galaxy", "supermassive black hole", "deep space cosmos"],
-        },
-        {
-            "title": "Europa's Hidden Ocean Holds More Water Than All of Earth",
-            "slug": "europa-subsurface-ocean-water",
-            "subject": "europa",
-            "phenomenon": "Subsurface liquid ocean beneath Jupiter moon Europa's ice shell",
-            "url": "https://europa.nasa.gov/",
-            "facts": [
-                "Jupiter के moon Europa पर Earth के सभी oceans से दोगुना पानी मौजूद है।",
-                "लेकिन यह सारा पानी 15 से 25 kilometers मोटी ice shell के नीचे छिपा है।",
-                "Jupiter की strong tidal gravity Europa के core को लगातार गर्म रखती है।",
-                "इसी heat की वजह से बर्फ के नीचे एक विशाल liquid ocean freeze नहीं होता।",
-                "Hubble ने Europa की surface से निकलते हुए water vapor plumes भी देखे हैं।",
-                "जहां liquid water, energy और organic chemicals हों, वहां life की उम्मीद होती है।",
-                "NASA का Europa Clipper spacecraft इसी hidden ocean को scan करने जा रहा है।",
-                "हो सकता है solar system में alien life Earth से बाहर इसी बर्फीले चांद पर मिले।",
-            ],
-            "caps": [
-                "Twice as much water as Earth",
-                "Hidden under miles of solid ice",
-                "Jupiter's gravity heats its core",
-                "A vast liquid ocean beneath",
-                "Water plumes erupting into space",
-                "Key ingredients for alien life",
-                "NASA's Europa Clipper will investigate",
-                "Could life hide beneath Europa's ice?",
-            ],
-            "queries": ["europa jupiter moon", "jupiter planet", "icy moon space", "spacecraft nasa"],
-        },
-        {
-            "title": "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
-            "slug": "saturn-hexagon-polar-storm",
-            "subject": "hexagon storm",
-            "phenomenon": "Persistent hexagonal jet stream around Saturn's north pole",
-            "url": "https://science.nasa.gov/saturn/",
-            "facts": [
-                "Saturn के north pole पर एक giant storm है जिसका shape exact hexagon जैसा है।",
-                "इस six-sided hurricane की हर एक side करीब 14,500 kilometers लंबी है।",
-                "मतलब यह अकेला storm हमारी पूरी Earth से भी ज़्यादा चौड़ा है।",
-                "Voyager mission ने इसे 1980s में देखा था और Cassini ने करीब से record किया।",
-                "Decades बीत जाने के बाद भी यह geometric pattern गायब नहीं हुआ है।",
-                "Scientists ने lab में rotating fluids से prove किया कि jet streams ऐसा shape बनाती हैं।",
-                "Nature में straight lines rare होती हैं, लेकिन Saturn पर physics ने geometry बना दी।",
-                "Gas giants के clouds के अंदर अभी भी ऐसे कई mysteries छिपे हुए हैं।",
-            ],
-            "caps": [
-                "A giant six-sided storm on Saturn",
-                "Each side is 14,500 km long",
-                "Wider than the entire planet Earth",
-                "Captured up close by NASA's Cassini",
-                "Raging steadily for over 40 years",
-                "Driven by supersonic jet streams",
-                "Pure geometry inside a gas giant",
-                "Saturn hides bizarre weather secrets",
-            ],
-            "queries": ["saturn planet rings", "saturn cassini", "gas giant storm", "solar system planets"],
-        },
-        {
-            "title": "Io: Jupiter's Volcanic Moon Where Lakes Are Made of Molten Lava",
-            "slug": "io-jupiter-volcanic-lava-moon",
-            "subject": "io",
-            "phenomenon": "Tidal heating driving over 400 active volcanoes on Jupiter's moon Io",
-            "url": "https://science.nasa.gov/jupiter/moons/io/",
-            "facts": [
-                "Jupiter का moon Io हमारे solar system की सबसे volcanic जगह है।",
-                "यहां पानी की lakes नहीं, बल्कि उबलते हुए molten lava के oceans हैं।",
-                "Io पर 400 से ज़्यादा active volcanoes लगातार sulfur और lava उगलते रहते हैं।",
-                "Jupiter और बाकी moons की gravity इसे हर तरफ से खींचती और दबाती है।",
-                "इस tidal friction से Io का अंदरूनी हिस्सा इतना गर्म रहता है कि rock पिघल जाती है।",
-                "इसके कुछ volcanic plumes space में 300 kilometers ऊपर तक जाते हैं।",
-                "NASA के Juno spacecraft ने हाल ही में Loki Patera lava lake की close photos लीं।",
-                "एक तरफ Europa पर बर्फ है, और ठीक बगल में Io पर आग की दुनिया।",
-            ],
-            "caps": [
-                "The most volcanic world known",
-                "Lakes filled with molten lava",
-                "Over 400 active volcanoes erupting",
-                "Squeezed by Jupiter's massive gravity",
-                "Tidal friction melts solid rock",
-                "Plumes shoot 300 km into space",
-                "Captured recently by NASA's Juno",
-                "Fire and ice orbiting the same planet",
-            ],
-            "queries": ["jupiter moon", "volcano lava", "jupiter planet", "nasa spacecraft"],
-        },
-        {
-            "title": "Why Time Moves Slower Near a Black Hole",
-            "slug": "time-dilation-near-black-hole",
-            "subject": "time dilation",
-            "phenomenon": "Gravitational time dilation predicted by Einstein's General Relativity",
-            "url": "https://science.nasa.gov/universe/black-holes/",
-            "facts": [
-                "Black hole के पास समय सच में धीमा हो जाता है, और यह कोई movie trick नहीं है।",
-                "Einstein की General Relativity बताती है कि mass spacetime को bend करता है।",
-                "जहां gravity जितनी ज़्यादा strong होती है, वहां clock उतनी ही slow चलती है।",
-                "अगर तुम एक supermassive black hole के पास सिर्फ एक घंटा बिताओ।",
-                "तो Earth पर बैठे तुम्हारे दोस्तों के लिए कई साल बीत चुके होंगे।",
-                "यह effect इतना real है कि हमारी Earth के GPS satellites को भी इसे adjust करना पड़ता है।",
-                "बिना time dilation correction के तुम्हारे phone का GPS रोज़ kilometers गलत location दिखाता।",
-                "Time सबके लिए एक जैसा नहीं चलता, gravity तय करती है कि घड़ी कितनी तेज़ चलेगी।",
-            ],
-            "caps": [
-                "Time slows down near black holes",
-                "Massive objects bend spacetime itself",
-                "Stronger gravity means slower clocks",
-                "One hour there equals years on Earth",
-                "A real consequence of relativity",
-                "Even GPS satellites experience this",
-                "Without corrections maps would fail",
-                "Gravity controls the flow of time",
-            ],
-            "queries": ["black hole space", "spacetime gravity", "galaxy stars", "earth orbit satellite"],
-        },
-        {
-            "title": "Voyager 1 Is Still Talking to Earth From Interstellar Space",
-            "slug": "voyager-1-interstellar-space-signal",
-            "subject": "voyager",
-            "phenomenon": "Humanity's farthest spacecraft communicating across 24 billion kilometers",
-            "url": "https://voyager.jpl.nasa.gov/",
-            "facts": [
-                "1977 में launch हुआ Voyager 1 आज भी 24 billion kilometers दूर से Earth को signal भेज रहा है।",
-                "यह human history का पहला object है जो Sun के heliosphere को पार कर चुका है।",
-                "Light की speed से चलने के बाद भी इसका signal Earth तक पहुंचने में 22 घंटे लेता है।",
-                "इसके computer की memory आज के एक smartphone से लाखों गुना कम है।",
-                "फिर भी NASA engineers ने हाल ही में दूर से ही इसकी faulty chip का code fix किया।",
-                "Voyager 1 पर एक Golden Record भी है जिसमें Earth की sounds और greetings हैं।",
-                "2030s तक इसका plutonium power source खत्म हो जाएगा और यह silent हो जाएगा।",
-                "लेकिन millions सालों तक यह अकेला Milky Way में humanity की निशानी बनकर घूमता रहेगा।",
-            ],
-            "caps": [
-                "24 billion km away and still talking",
-                "First spacecraft in interstellar space",
-                "Signals take 22 hours to reach Earth",
-                "Less memory than a modern key fob",
-                "NASA remotely repaired its code",
-                "Carrying the famous Golden Record",
-                "Power will fade in the 2030s",
-                "Humanity's silent cosmic time capsule",
-            ],
-            "queries": ["voyager spacecraft", "deep space probe", "milky way stars", "nasa satellite"],
-        },
-        {
-            "title": "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
-            "slug": "stephenson-2-18-largest-star",
-            "subject": "stephenson 2-18",
-            "phenomenon": "Extreme red supergiant star with radius over 2,150 times the Sun",
-            "url": "https://science.nasa.gov/universe/stars/",
-            "facts": [
-                "हमारा Sun Earth से 1.3 million गुना बड़ा है, फिर भी एक star के सामने धूल जैसा है।",
-                "इसका नाम Stephenson 2-18 है, जो known universe के सबसे बड़े stars में से एक है।",
-                "इसका radius हमारे Sun से करीब 2,150 गुना ज़्यादा है।",
-                "अगर इसे हमारे solar system के center में रख दिया जाए तो क्या होगा?",
-                "यह Mercury, Venus, Earth, Mars, Jupiter और Saturn की orbit को भी निगल जाएगा।",
-                "Light को इस अकेले star का एक चक्कर लगाने में करीब 9 घंटे लग जाएंगे।",
-                "जबकि हमारे Sun के चारों ओर light सिर्फ 14.5 seconds में घूम लेती है।",
-                "Universe का scale इतना बड़ा है कि हमारा दिमाग उसे सिर्फ numbers में ही समझ सकता है।",
-            ],
-            "caps": [
-                "Our Sun looks like dust beside it",
-                "Meet Stephenson 2-18, a red supergiant",
-                "2,150 times wider than our Sun",
-                "Imagine placing it in our solar system",
-                "It would swallow Saturn's entire orbit",
-                "Light takes 9 hours to circle it",
-                "Around our Sun it takes 14 seconds",
-                "Cosmic scale beyond human imagination",
-            ],
-            "queries": ["red giant star", "sun solar flare", "massive star nebula", "cosmos galaxy"],
-        },
-    ]
+_CLICHE_HOOK_RX = re.compile(
+    r"^(did you know|kya aap jaa?nte|aaj hum baat|welcome back|have you ever wondered|in today'?s video|let'?s talk about)",
+    re.I,
+)
 
-    chosen = None
-    for pack in rotated(packs):
-        probe = {
-            "title": pack["title"],
-            "core_subject_slug": pack["slug"],
-            "canonical_subject": pack["subject"],
-            "phenomenon": pack["phenomenon"],
-        }
-        if not find_duplicate(probe, history):
-            chosen = pack
-            break
 
-    if chosen is None:
-        raise RuntimeError(
-            "Gemini is unavailable and all built-in fallback topics are already in history; refusing to repeat."
-        )
-
-    topic, subject = chosen["title"], chosen["subject"]
-    concept = {
-        "title": topic,
-        "core_subject_slug": chosen["slug"],
-        "canonical_subject": subject,
-        "phenomenon": chosen["phenomenon"],
-        "key_entities": [subject.title()],
-        "angle": "A counterintuitive fact from planetary & deep-space science",
-        "viral_angle": "Mind-bending scale and verified NASA science",
-        "anchor": "evergreen",
-        "key_facts": chosen["facts"],
-        "source_hints": ["NASA"],
-        "source_urls": [chosen["url"]],
-        "score": 8.2,
-    }
-
-    scenes = []
-    purposes = ["hook", "stakes", "reveal", "reveal", "rehook", "implication", "proof", "loop"]
-    q_list = chosen["queries"]
-    for i, narration in enumerate(chosen["facts"]):
-        q_main = q_list[i % len(q_list)]
-        q_alt = q_list[(i + 1) % len(q_list)]
-        scenes.append({
-            "narration": narration,
-            "caption_en": chosen["caps"][i],
-            "purpose": purposes[i],
-            "fact_ref": "NASA science",
-            "subject": subject.title(),
-            "visual_concept": f"Real space visual of {q_main}",
-            "visual_keywords": [subject.lower(), "space", "astronomy", "cosmos"],
-            "search_queries": [q_main, q_alt, f"{subject.lower()} space"],
-            "media": "image" if i in IMAGE_SCENES else "video",
-            "diagram": {"kind": "body", "labels": [subject.upper(), "SPACE FACT"], "ratio": 0.6},
-        })
-
-    raw = {
-        "topic_title": topic,
-        "core_subject_slug": chosen["slug"],
-        "canonical_subject": subject,
-        "phenomenon": chosen["phenomenon"],
-        "key_entities": [subject.title()],
-        "angle": concept["angle"],
-        "on_screen_hook": chosen["caps"][0].upper(),
-        "instagram_caption": (
-            f"{topic} - space ka sabse crazy fact!\n\n"
-            f"{chosen['facts'][1]}\n\n"
-            "Kya tumhe ye fact pehle pata tha? Comment mein batao!\n\n"
-            "#space #astronomy #science #spacefacts #universe"
-        ),
-        "sources": [chosen["url"]],
-        "scenes": scenes,
-    }
-    clean, errors = check_script(raw)
-    if errors:
-        raise RuntimeError("Fallback normalization failed: " + "; ".join(errors))
-    log(f"[Scout] Offline fallback topic selected: {topic}")
-    return clean, concept
+def _format_compact_signals(ig_trends, yt_trends, headlines, hn):
+    """Formats live signals as dense 1-line entries (cuts prompt tokens ~60% vs raw JSON)."""
+    ig_txt = "\n".join(
+        f"IG{i}: {x.get('hook_caption', '')[:120]} ({x.get('hashtag', '')}, eng={x.get('engagement', 0)})"
+        for i, x in enumerate(ig_trends)
+    ) or "None"
+    yt_txt = "\n".join(
+        f"YT{i}: {x.get('title', '')[:110]} [{x.get('channel', '')}"
+        + (f", {x['views']:,} views]" if x.get("views") else "]")
+        for i, x in enumerate(yt_trends)
+    ) or "None"
+    hd_txt = "\n".join(
+        f"H{i}: {h.get('title', '')[:120]} ({h.get('source', '')})"
+        for i, h in enumerate(headlines)
+    ) or "None"
+    hn_txt = "\n".join(f"HN{i}: {x.get('title', '')[:110]}" for i, x in enumerate(hn)) or "None"
+    return ig_txt, yt_txt, hd_txt, hn_txt
 
 
 def build_script(history, signals):
     archetype = choose_archetype(history)
     log(f"   Archetype: {archetype[:70]}")
 
-    ig_trends = (signals.get("instagram") or [])[:12]
-    yt_trends = (signals.get("youtube") or [])[:12]
-    headlines = (signals.get("headlines") or [])[:25]
-    hn = (signals.get("hn") or [])[:8]
+    fresh = filter_fresh_signals(signals, history)
+    ig_trends = (fresh.get("instagram") or [])[:10]
+    yt_trends = (fresh.get("youtube") or [])[:14]
+    headlines = (fresh.get("headlines") or [])[:24]
+    hn = (fresh.get("hn") or [])[:6]
+    if not (ig_trends or yt_trends or headlines or hn):
+        # If pre-filter dropped everything, fall back to full live feed so Gemini can still pick a fresh angle
+        ig_trends = (signals.get("instagram") or [])[:10]
+        yt_trends = (signals.get("youtube") or [])[:14]
+        headlines = (signals.get("headlines") or [])[:24]
+        hn = (signals.get("hn") or [])[:6]
 
-    ig_live = [
-        {
-            "id": f"IG{idx}",
-            "caption": x.get("hook_caption", ""),
-            "hashtag": x.get("hashtag", ""),
-            "media_type": x.get("media_type", ""),
-            "engagement": x.get("engagement", 0),
-        }
-        for idx, x in enumerate(ig_trends)
-    ]
-    yt_live = [
-        {
-            "id": f"YT{idx}",
-            "title": x.get("title", ""),
-            "channel": x.get("channel", ""),
-            "views": x.get("views", 0),
-            "url": x.get("url", ""),
-        }
-        for idx, x in enumerate(yt_trends)
-    ]
-    live = [
-        {"id": f"H{idx}", "title": h.get("title", ""), "source": h.get("source", ""), "url": h.get("link", "")}
-        for idx, h in enumerate(headlines)
-    ]
+    ig_txt, yt_txt, hd_txt, hn_txt = _format_compact_signals(ig_trends, yt_trends, headlines, hn)
     recent = history_digest(history)
+    finale_note = (
+        f"Scene {NUM_SCENES} (purpose='host_outro') is spoken FULLSCREEN directly by the host to camera: "
+        "make it a haunting/mind-expanding takeaway or debate-sparking question that loops seamlessly into Scene 1."
+    )
 
-    def make_prompt(extra_avoid=""):
-        return f"""
-You are the creative director and viral scriptwriter for a high-retention faceless Space & Astrophysics
-Instagram Reels / YouTube Shorts channel built for Indian Gen-Z & millennial viewers ({NUM_SCENES} scenes, 25-35s total).
+    def make_prompt(rejected_list):
+        reject_block = ""
+        if rejected_list:
+            reject_block = (
+                "\n\nCRITICAL REJECTION NOTICE - PREVIOUS ATTEMPT(S) FAILED UNIQUENESS/QUALITY:\n"
+                + "\n".join(f"- DO NOT USE: {r}" for r in rejected_list)
+                + "\nPick a COMPLETELY DIFFERENT unused astronomy topic from the live feeds above! "
+                "NO TOPICS FROM THIS LIST OR THE COVERED LIST BELOW!"
+            )
+        return f"""You are the viral showrunner & astrophysics scriptwriter for an Indian Gen-Z Astronomy Shorts/Reels channel ({NUM_SCENES} scenes, 28-36s total, 9:16 60fps).
 DATE: {datetime.now(timezone.utc):%A, %d %B %Y}
 
-PRIMARY GOAL - RIDE WHAT IS TRENDING ON INSTAGRAM & YOUTUBE RIGHT NOW:
-1. Pick ONE high-curiosity, factually accurate space topic from the live social trend feeds below in this strict priority order:
-   - FIRST priority: [TRENDING INSTAGRAM SPACE REELS] ("IG0", "IG1"...) or [TRENDING YOUTUBE SPACE VIDEOS] ("YT0", "YT1"...) — show viewers the exact space discovery, cosmic event, or mind-bending phenomenon blowing up on Insta/YT right now.
-   - BACKUP ONLY (if IG & YT blocks are empty or every item in them is already in [RECENTLY COVERED]): pick the single highest-curiosity story from [LIVE SPACE HEADLINES] ("H0"...) or [HACKER NEWS SPACE].
-   - You have NO external internet access beyond these blocks; NEVER invent fake trends or unverified numbers.
-   - Put the exact ID ("IG0", "YT0", or "H0") in "anchor".
-2. GEN-Z SCROLL-STOPPING 2.5-SECOND HOOK & MIXED-SCRIPT VOICE RULES (CRITICAL):
-   - Goal: maximum retention, shares, and saves among Indian Gen-Z viewers with sharp, punchy, zero-cringe energy—never stiff textbook Hindi.
-   - "on_screen_hook" (2-5 ALL-CAPS English words) + Scene 1 narration MUST hit like an immediate pattern-interrupt in the first 2.5 seconds (insane scale comparison, counterintuitive physics twist, or existential "what if").
-   - BANNED openings: never start with "Aaj hum baat karenge", "Kya aap jaante hain", "Did you know", or slow textbook intros.
-   - STRICT SCRIPT SPLIT (MANDATORY FOR en-AU-WilliamMultilingualNeural):
-     * Every single Hindi word MUST be written in pure Devanagari script (e.g., है, क्या, में, और, नहीं, होता, करते)—NEVER write Romanized/Hinglish Hindi words in Latin letters (no "hai", "kya", "mein", "aur", "nahi", "karne").
-     * Every English word, number, and science/tech term MUST be written in normal English/Latin script (e.g., exoplanet, glass, black hole, gravity, neutron stars, light-years, NASA, ISRO, 243 Earth days).
-     * Result: every narration sentence is a natural mix of pure Devanagari Hindi words and plain English words—zero Romanized Hindi.
-   - Pacing & punctuation for clean TTS delivery:
-     * Keep each scene crisp (6-11 words per scene, ~60-80 words total across all {NUM_SCENES} scenes) so total runtime lands naturally in 24-34s with zero speed distortion.
-     * Keep sentences direct and punchy; avoid ellipses (...), em-dashes (—), parentheses, or awkward symbols. Spell out units in English words (e.g., "kilometers", "percent", "degrees Celsius").
-     * End every scene's narration with a single clean period (। or .) or question mark (?).
-   - High-energy Gen-Z examples (match the punchy hook energy, do NOT copy topics these are examples just to tell u the format English in english, and Hindi in Devnagri !):
-     * Hook: "THIS PLANET RAINS GLASS" -> Scene 1: "एक ऐसा exoplanet है जहां बारिश पिघले glass की होती है।"
-     * Hook: "NASA FOUND A MISSING STAR" -> Scene 1: "Scientists ने एक giant star को track किया और अगले साल वो गायब हो गया।"
+1. TOPIC SELECTION (STRICT ASTRONOMY / ASTROPHYSICS / SPACE SCIENCE ONLY):
+- Pick ONE mind-blowing, curiosity-triggering, 100% factually real astronomy/space topic from the live feeds below.
+- Priority: [IG SPACE] ("IG#") or [YT SPACE] ("YT#") FIRST; if none fit or all are covered, pick the single most astonishing story from [SPACE HEADLINES] ("H#") or [HN SPACE] ("HN#").
+- Put exact ID ("IG0", "YT2", "H4", etc.) in "anchor". NEVER invent fake discoveries, UFO clickbait, or non-space topics.
 
-[TRENDING INSTAGRAM SPACE REELS]:
-{json.dumps(ig_live, ensure_ascii=False)[:3000]}
+2. VIRAL CURIOSITY HOOK & STORY ARC (ZERO GENERIC INTROS):
+- Your #1 goal: stop the thumb in 1.8 seconds, teach something genuinely astonishing, and trigger saves, shares, and comments.
+- BANNED OPENINGS (NEVER USE): "Did you know", "Kya aap jaante hain", "Aaj hum baat karenge", "Space mein ek...", "Universe mein ek...", "Scientists ne discover kiya...".
+- USE HIGH-CURIOSITY HOOK PATTERNS for on_screen_hook (2-5 ALL-CAPS English words) + Scene 1:
+  * Impossible Paradox ("यह planet बर्फ से बना है, फिर भी 400 degrees पर जल रहा है।")
+  * Direct Viewer Shock ("अभी जिस तारे की रोशनी तुम देख रहे हो, वो शायद मर चुका है।")
+  * Ticking Clock / Specific Number ("अगले 100 million साल में Saturn अपनी rings हमेशा के लिए खो देगा।")
+  * Second-by-Second Survival ("अगर तुम इस moon पर उतरो, तो 2 seconds में तुम्हारा खून उबलने लगेगा।")
+- PACING ACROSS {NUM_SCENES} SCENES:
+  Scene 1=hook, Scene 2=escalation/number, Scene 3=real physics mechanism (WHY it happens), Scene 4=mid-video twist/rehook, Scene 5=real mission/telescope proof, Scene 6=mind-bending scale comparison, Scene 7=what it means for Earth/cosmos, Scene {NUM_SCENES}=host_outro.
+  {finale_note}
 
-[TRENDING YOUTUBE SPACE VIDEOS]:
-{json.dumps(yt_live, ensure_ascii=False)[:3500]}
+3. STRICT SCRIPT SPLIT (MANDATORY FOR en-AU-WilliamMultilingualNeural):
+- Every Hindi word MUST be in pure Devanagari (है, क्या, में, और, नहीं, होता, तुम्हारा)—ZERO Romanized Hindi ("hai", "kya", "mein", "aur", "nahi").
+- Every English word, number, and science term MUST be in Latin English (exoplanet, JWST, black hole, gravity, light-years, NASA, ISRO, 243 Earth days).
+- 7-11 crisp words per scene (~62-84 words total -> natural 26-35s). Spell out units ("kilometers", "percent", "degrees Celsius"). End each scene with ।, ., or ?. No ellipses (...) or em-dashes (—).
 
-[BACKUP - LIVE SPACE HEADLINES]:
-{json.dumps(live, ensure_ascii=False)[:5500]}
+4. STRICT TIME-FIXED SCREEN & VISUAL MATCHING:
+- "caption_en" MUST directly mirror what is spoken in THAT exact scene (4-8 punchy English words—never generic filler).
+- Every scene MUST have a DISTINCT, CONCRETE physical "subject" and "search_queries" showing the exact thing spoken in that line (do NOT repeat identical queries on all scenes; NEVER use abstract hype words like "viral", "mystery", "shocking").
+- Every scene uses real footage/photos ("media": "video" or "image", never "diagram").
 
-[BACKUP - HACKER NEWS SPACE]:
-{json.dumps([x.get("title", "") for x in hn], ensure_ascii=False)[:1000]}   
+[IG SPACE]:
+{ig_txt[:1800]}
 
-[RECENTLY COVERED - NEVER REPEAT ANY OF THESE SUBJECTS OR PHENOMENA]:
-{recent[:5000]}
-{extra_avoid}
+[YT SPACE]:
+{yt_txt[:2200]}
 
-[SECONDARY ARCHETYPE INSPIRATION]: {archetype}
+[SPACE HEADLINES]:
+{hd_txt[:3200]}
 
+[HN SPACE]:
+{hn_txt[:700]}
 
-VISUALS RULE (CRITICAL FOR REAL FOOTAGE MATCHING):
-- Every scene MUST use real space footage or astronomy photography ("media": "video" or "image", never "diagram").
-- Keep "subject" and "search_queries" concrete and physical (e.g., "sagittarius a black hole", "solar flare sun", "andromeda galaxy", "jwst nebula")—NEVER put abstract hype words like "viral", "aesthetic", "genz", "mystery", or "fear" in "subject" or "search_queries".
+[NO TOPICS FROM THIS LIST - ALREADY COVERED, NEVER REPEAT ANY OF THESE]:
+{recent}
+{reject_block}
+
+[ARCHETYPE ANGLE]: {archetype}
 
 Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
 {{
   "topic_title": "specific English title",
   "core_subject_slug": "lowercase-hyphenated-topic-id",
-  "canonical_subject": "specific named object / phenomenon in English",
+  "canonical_subject": "specific named object or phenomenon in English",
   "phenomenon": "one-line physical mechanism",
   "key_entities": ["named objects"],
-  "angle": "why this hooks Gen-Z viewers on Insta & YT today",
+  "angle": "what makes viewers deeply curious right now",
   "anchor": "IG0 or YT0 or H0",
-  "score": 9.0,
-  "key_facts": ["verified facts from the trend/science"],
-  "sources": ["source URL if used"],
+  "score": 9.2,
+  "key_facts": ["3-5 verified facts"],
+  "sources": ["source URL if available"],
   "on_screen_hook": "2-5 POWERFUL ENGLISH WORDS",
-  "instagram_caption": "Roman-script Gen-Z Hinglish hook + save-worthy fact + comment bait question + 5 hashtags",
+  "instagram_caption": "Roman-script Gen-Z Hinglish hook + 1 mind-blowing fact + curiosity question + 5 space hashtags",
   "scenes": [{{
-    "narration": "natural Gen-Z Hinglish (Devanagari Hindi + Latin English science terms, 6-12 words)",
-    "caption_en": "short punchy English caption matching this line (3-7 words)",
-    "purpose": "hook / stakes / reveal / rehook / payoff / loop",
-    "fact_ref": "source or fact ref",
-    "subject": "one concrete named visual subject in English",
-    "visual_concept": "real space footage/image shown for this line",
-    "visual_keywords": ["2-5 English space keywords"],
-    "search_queries": ["2-3 concrete English queries for NASA/Pixabay/Pexels"],
+    "narration": "Devanagari Hindi + Latin English science terms (7-11 words)",
+    "caption_en": "punchy English translation matching this exact spoken line (4-8 words)",
+    "purpose": "hook / escalation / mechanism / rehook / proof / scale / implication / host_outro",
+    "subject": "concrete physical visual subject for THIS scene in English",
+    "visual_concept": "what real space clip/photo illustrates THIS line",
+    "visual_keywords": ["3-5 concrete English space keywords"],
+    "search_queries": ["2-3 specific English queries for NASA/Pixabay/Pexels"],
     "media": "video"
   }}]
-}}
-"""
-    avoid_note = ""
-    for attempt in range(2):
+}}"""
+
+    rejected = []
+    last_err = ""
+    for attempt in range(MAX_TOPIC_RETRIES):
         try:
-            raw = call_gemini_json(make_prompt(avoid_note))
+            raw = call_gemini_json(make_prompt(rejected))
             clean, errors = check_script(raw)
             if errors:
-                raise ValueError("storyboard normalization error: " + "; ".join(errors[:4]))
+                raise ValueError("storyboard error: " + "; ".join(errors[:4]))
+
+            # 1. Confirm strictly astronomy/space topic
+            topic_blob = " ".join([
+                clean["topic_title"], clean["canonical_subject"], clean["phenomenon"],
+                " ".join(clean.get("key_entities") or []),
+            ])
+            if not is_valid_space_signal(topic_blob):
+                msg = f"'{clean['topic_title']}' (not pure astronomy/space science)"
+                log(f"[Scout] Rejected non-astronomy candidate {msg}; retrying ({attempt + 1}/{MAX_TOPIC_RETRIES})...")
+                rejected.append(msg)
+                continue
+
+            # 2. Confirm anti-cliche hook on Scene 1
+            s1_narr = clean["scenes"][0]["narration"].strip()
+            s1_cap = clean["scenes"][0]["caption_en"].strip()
+            if _CLICHE_HOOK_RX.search(s1_narr) or _CLICHE_HOOK_RX.search(s1_cap):
+                msg = f"'{clean['topic_title']}' (generic cliche opening '{s1_cap[:40]}')"
+                log(f"[Scout] Rejected cliche hook {msg}; retrying ({attempt + 1}/{MAX_TOPIC_RETRIES})...")
+                rejected.append(msg)
+                continue
 
             headline_anchor = str(raw.get("anchor") or "")
             src = list(clean.get("sources") or [])
             m_ig = re.search(r"IG(\d+)", headline_anchor)
             m_yt = re.search(r"YT(\d+)", headline_anchor)
             m_h = re.search(r"H(\d+)", headline_anchor)
+            m_hn = re.search(r"HN(\d+)", headline_anchor)
             if m_ig and 0 <= int(m_ig.group(1)) < len(ig_trends):
                 idx = int(m_ig.group(1))
                 if ig_trends[idx].get("permalink"):
@@ -1905,7 +1660,12 @@ Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
                 if headlines[idx].get("link"):
                     src.append(headlines[idx]["link"])
                 headline_anchor = f"H{idx}: {headlines[idx]['title']}"
-            clean["sources"] = list(dict.fromkeys(src))[:12]
+            elif m_hn and 0 <= int(m_hn.group(1)) < len(hn):
+                idx = int(m_hn.group(1))
+                if hn[idx].get("link"):
+                    src.append(hn[idx]["link"])
+                headline_anchor = f"HN{idx}: {hn[idx]['title']}"
+            clean["sources"] = list(dict.fromkeys(src))[:8]
 
             concept = {
                 "title": clean["topic_title"],
@@ -1914,33 +1674,32 @@ Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
                 "phenomenon": clean["phenomenon"],
                 "key_entities": clean.get("key_entities", []),
                 "angle": clean.get("angle", ""),
-                "viral_angle": clean.get("angle", ""),
                 "anchor": headline_anchor or "trending",
                 "key_facts": raw.get("key_facts", []),
-                "source_hints": [],
                 "source_urls": clean.get("sources", []),
-                "score": float(raw.get("score", 8.5) or 8.5),
+                "score": float(raw.get("score", 8.8) or 8.8),
             }
-            dup = find_duplicate(concept, history)
+
+            # 3. Confirm uniqueness BEFORE any TTS, media download, or rendering!
+            dup = find_duplicate(clean, history) or find_duplicate(concept, history)
             if dup:
-                log(f"[Scout] Candidate '{clean['topic_title']}' clashed with history ({dup}); retrying once...")
-                avoid_note = (
-                    f"\nIMPORTANT: Your previous choice '{clean['topic_title']}' was rejected because it overlaps "
-                    f"with '{dup}'. Choose a COMPLETELY DIFFERENT trending item from the lists above!"
-                )
+                msg = f"'{clean['topic_title']}' (clashes with: {dup})"
+                log(f"[Scout] Rejected duplicate {msg}; retrying ({attempt + 1}/{MAX_TOPIC_RETRIES})...")
+                rejected.append(msg)
                 continue
 
-            log(f"[Scout] Winner: {clean['topic_title']} | anchor={concept['anchor'][:65]} | score={concept['score']:.2f}")
+            log(f"[Scout] Confirmed unique topic: {clean['topic_title']} | anchor={concept['anchor'][:60]}")
             return clean, concept, archetype
         except Exception as e:
-            log(f"[Script] Gemini attempt {attempt + 1} failed ({redact(e)[:180]})")
+            last_err = redact(e)[:180]
+            log(f"[Script] Gemini attempt {attempt + 1}/{MAX_TOPIC_RETRIES} failed ({last_err})")
             if GEMINI_EXHAUSTED:
                 break
 
-    log("[Script] Falling back to offline verified NASA topic pack")
-    script, concept = make_local_fallback_script(history, signals)
-    script["sources"] = list(dict.fromkeys(script.get("sources", []) + concept.get("source_urls", [])))
-    return script, concept, archetype
+    raise RuntimeError(
+        f"Could not secure a unique, valid live astronomy topic after {MAX_TOPIC_RETRIES} attempt(s) "
+        f"(rejected={len(rejected)}, last_err={last_err or 'duplicates'}). Refusing to use stale hardcoded fallback."
+    )
 
 
 # ==========================================================================================
@@ -2334,7 +2093,112 @@ def fit_wav_length(path, n_samples):
     return have
 
 
-def mix_audio(voice_wav, total, out_wav, music=None):
+def compute_lipsync_states(voice_wav, timeline, fps=FPS):
+    """
+    Drives host mouth state (0=closed/still, 1=open/speaking) directly from the fitted voice_wav
+    RMS amplitude envelope sampled every ~83ms (5 frames @ 60fps).
+    Strictly locked CLOSED (0) during every silence, pause, inter-scene gap, and end tail.
+    """
+    total_frames = int(timeline["total_frames"])
+    data, sr = wav_read_mono16(voice_wav)
+    step = max(1, int(round(fps * 0.083333)))  # 5 frames @ 60fps (~83.3ms), 3 frames @ 30fps (100ms)
+    n_win = max(1, math.ceil(total_frames / step))
+    speech_spans = timeline.get("speech") or []
+
+    win_dbs = []
+    win_in_speech = []
+    for k in range(n_win):
+        t0 = (k * step) / fps
+        t1 = min(total_frames, (k + 1) * step) / fps
+        mid = 0.5 * (t0 + t1)
+        in_sp = any((a - 0.02) <= mid <= (b + 0.02) for a, b in speech_spans) if speech_spans else True
+        s0 = max(0, min(len(data), int(round(t0 * sr))))
+        s1 = max(s0, min(len(data), int(round(t1 * sr))))
+        db = rms_db(data[s0:s1]) if s1 > s0 else -120.0
+        win_dbs.append(db)
+        win_in_speech.append(in_sp)
+
+    active = [db for db, sp in zip(win_dbs, win_in_speech) if sp and db > -44.0]
+    if not active:
+        return [0] * total_frames
+
+    active_sorted = sorted(active)
+    speech_med = active_sorted[len(active_sorted) // 2]
+    # Anything below this threshold is strictly treated as silence/pause -> mouth closed & still
+    silence_thresh = max(-40.0, speech_med - 18.0)
+
+    win_states = []
+    open_streak = 0
+    for k, (db, sp) in enumerate(zip(win_dbs, win_in_speech)):
+        if (not sp) or (db < silence_thresh):
+            win_states.append(0)
+            open_streak = 0
+            continue
+        # Local 5-window (~415ms) speech energy reference for natural syllable open/close rhythm
+        lo, hi = max(0, k - 2), min(n_win, k + 3)
+        local_vals = [win_dbs[j] for j in range(lo, hi) if win_in_speech[j] and win_dbs[j] >= silence_thresh]
+        local_avg = sum(local_vals) / len(local_vals) if local_vals else speech_med
+
+        if open_streak >= 3:
+            # Cap continuous open at ~250ms so multi-syllable speech looks naturally articulated
+            st = 0
+        elif db >= local_avg - 2.2:
+            st = 1
+        elif db < local_avg - 5.0:
+            st = 0
+        else:
+            st = 1 if open_streak == 0 else 0
+
+        win_states.append(st)
+        open_streak = (open_streak + 1) if st == 1 else 0
+
+    # Expand window states to exact frame-level array of length total_frames
+    frame_states = []
+    for k, st in enumerate(win_states):
+        count = min(step, total_frames - len(frame_states))
+        if count <= 0:
+            break
+        frame_states.extend([st] * count)
+    while len(frame_states) < total_frames:
+        frame_states.append(0)
+    return frame_states[:total_frames]
+
+
+def states_to_runs(frame_states, start_frame=0, end_frame=None):
+    """Run-length encodes frame_states[start_frame:end_frame] into [(state, frame_count), ...]."""
+    sl = frame_states[start_frame:end_frame]
+    if not sl:
+        return [(0, 1)]
+    runs = []
+    cur, cnt = sl[0], 1
+    for st in sl[1:]:
+        if st == cur:
+            cnt += 1
+        else:
+            runs.append((cur, cnt))
+            cur, cnt = st, 1
+    runs.append((cur, cnt))
+    return runs
+
+
+def make_whoosh_sfx(out_wav):
+    """Synthesizes a clean subtle cinematic air-whoosh SFX (zero external assets required)."""
+    fc = (
+        "anoisesrc=d=0.26:c=pink:r=48000:a=0.18,"
+        "bandpass=f=480:width_type=h:w=650,"
+        "afade=t=in:st=0:d=0.09,afade=t=out:st=0.11:d=0.15,"
+        "volume=0.22,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
+    )
+    run_cmd(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", fc,
+         "-c:a", "pcm_s16le", "-ar", "48000", out_wav],
+        timeout=60,
+        what="whoosh sfx",
+    )
+    return out_wav
+
+
+def mix_audio(voice_wav, total, out_wav, music=None, sfx_times=None):
     m = measure_loudness(voice_wav)
     n_total = int(round(total * SR))
     vchain = (
@@ -2343,6 +2207,11 @@ def mix_audio(voice_wav, total, out_wav, music=None):
         f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
         "linear=true,aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo"
     )
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", voice_wav]
+    fc_parts = []
+    mix_inputs = []
+    next_in = 1
+
     if music and MUSIC_VOLUME > 0:
         try:
             mdur = get_audio_duration(music)
@@ -2350,25 +2219,54 @@ def mix_audio(voice_wav, total, out_wav, music=None):
             mdur = 0.0
         span = int(max(0.0, mdur - 2.0))
         seed = (int(hashlib.md5(os.path.basename(music).encode()).hexdigest(), 16) % span) if span > 1 else 0
-        fc = (
-            f"[0:a]{vchain},asplit=2[vk][vm];"
-            f"[1:a]aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,"
-            f"volume={MUSIC_VOLUME:.3f},afade=t=in:d=0.6[m0];"
-            f"[m0][vk]sidechaincompress=threshold=0.05:ratio=4:attack=25:release=400:makeup=1[md];"
-            f"[vm][md]amix=inputs=2:duration=first:normalize=0:dropout_transition=0,"
+        cmd.extend(["-ss", str(seed), "-stream_loop", "-1", "-i", music])
+        fc_parts.append(f"[0:a]{vchain},asplit=2[vk][vm]")
+        fc_parts.append(
+            f"[{next_in}:a]aresample=48000,aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,"
+            f"volume={MUSIC_VOLUME:.3f},afade=t=in:d=0.6[m0]"
+        )
+        fc_parts.append("[m0][vk]sidechaincompress=threshold=0.05:ratio=4:attack=25:release=400:makeup=1[md]")
+        mix_inputs.extend(["[vm]", "[md]"])
+        next_in += 1
+    else:
+        fc_parts.append(f"[0:a]{vchain}[vm]")
+        mix_inputs.append("[vm]")
+
+    # Optional subtle transition whoosh accents (at hook, mid-rehook, and finale transition)
+    valid_sfx = [round(t, 3) for t in (sfx_times or []) if 0.0 <= t < total - 0.35][:4]
+    if valid_sfx:
+        whoosh_wav = os.path.join(os.path.dirname(out_wav) or TEMP_DIR, "whoosh_sfx.wav")
+        try:
+            make_whoosh_sfx(whoosh_wav)
+            cmd.extend(["-i", whoosh_wav])
+            sfx_idx = next_in
+            if len(valid_sfx) == 1:
+                ms = int(round(valid_sfx[0] * 1000))
+                fc_parts.append(f"[{sfx_idx}:a]adelay={ms}|{ms}[sfx_all]")
+            else:
+                split_labels = "".join(f"[sx{k}]" for k in range(len(valid_sfx)))
+                fc_parts.append(f"[{sfx_idx}:a]asplit={len(valid_sfx)}{split_labels}")
+                delayed = []
+                for k, t_sfx in enumerate(valid_sfx):
+                    ms = int(round(t_sfx * 1000))
+                    fc_parts.append(f"[sx{k}]adelay={ms}|{ms}[sxd{k}]")
+                    delayed.append(f"[sxd{k}]")
+                fc_parts.append(f"{''.join(delayed)}amix=inputs={len(valid_sfx)}:duration=longest:normalize=0[sfx_all]")
+            mix_inputs.append("[sfx_all]")
+        except Exception as e:
+            log(f"[AudioMix] SFX skipped: {redact(e)[:80]}")
+
+    if len(mix_inputs) > 1:
+        fc_parts.append(
+            f"{''.join(mix_inputs)}amix=inputs={len(mix_inputs)}:duration=first:normalize=0:dropout_transition=0,"
             f"alimiter=limit=0.95:level=false,apad=whole_len={n_total},atrim=end_sample={n_total}[a]"
         )
-        cmd = [
-            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", voice_wav,
-            "-ss", str(seed), "-stream_loop", "-1", "-i", music, "-filter_complex", fc, "-map", "[a]",
-            "-c:a", "pcm_s16le", "-ar", "48000", out_wav,
-        ]
     else:
-        fc = f"[0:a]{vchain},alimiter=limit=0.95:level=false,apad=whole_len={n_total},atrim=end_sample={n_total}[a]"
-        cmd = [
-            "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", voice_wav, "-filter_complex", fc,
-            "-map", "[a]", "-c:a", "pcm_s16le", "-ar", "48000", out_wav,
-        ]
+        fc_parts.append(
+            f"{mix_inputs[0]}alimiter=limit=0.95:level=false,apad=whole_len={n_total},atrim=end_sample={n_total}[a]"
+        )
+
+    cmd.extend(["-filter_complex", ";".join(fc_parts), "-map", "[a]", "-c:a", "pcm_s16le", "-ar", "48000", out_wav])
     run_cmd(cmd, timeout=300, what="audio mix")
     fit_wav_length(out_wav, n_total)
     d = get_audio_duration(out_wav)
@@ -2417,7 +2315,7 @@ def _wrap(text, width, max_lines=2):
     return "\\N".join(lines[:max_lines])
 
 
-def caption_chunks(caption, max_words=5, max_chars=30):
+def caption_chunks(caption, max_words=4, max_chars=24):
     words = caption.split()
     chunks, cur = [], []
     for w in words:
@@ -2427,13 +2325,27 @@ def caption_chunks(caption, max_words=5, max_chars=30):
         cur.append(w)
     if cur:
         chunks.append(" ".join(cur))
-    if len(chunks) >= 2 and len(chunks[-1].split()) == 1 and len(chunks[-2]) + len(chunks[-1]) < 40:
+    if len(chunks) >= 2 and len(chunks[-1].split()) == 1 and len(chunks[-2]) + len(chunks[-1]) < 28:
         last = chunks.pop()
         chunks[-1] = chunks[-1] + " " + last
     return chunks
 
 
-def build_ass(scenes, timeline, hook_text, path="captions.ass"):
+def _highlight_phrase(words, active_idx):
+    """Formats a 2-4 word caption phrase with the active word popped in cosmic gold."""
+    parts = []
+    for j, w in enumerate(words):
+        ew = _ass_escape(w)
+        if j == active_idx:
+            parts.append(f"{{\\c&H0038D9FF&}}{ew}{{\\c&H00FFFFFF&}}")
+        else:
+            parts.append(ew)
+    return " ".join(parts)
+
+
+def build_ass(scenes, timeline, hook_text, path="captions.ass", has_host_pip=False):
+    # Hook sits cleanly below the top-right host PiP (y=118..330) when host PiP is active
+    hook_margin_v = 345 if has_host_pip else 185
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -2443,18 +2355,23 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,DejaVu Sans,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,4,1.5,2,48,48,330,1
-Style: Hook,DejaVu Sans,60,&H0000D7FF,&H0000D7FF,&H00000000,&H78000000,-1,0,0,0,100,100,0,0,1,5,2,8,44,44,190,1
+Style: Cap,DejaVu Sans,50,&H00FFFFFF,&H0038D9FF,&H00000000,&H90000000,-1,0,0,0,100,100,0.5,0,1,4.5,2,2,42,42,295,1
+Style: Hook,DejaVu Sans,58,&H0038D9FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5.5,2.5,8,42,42,{hook_margin_v},1
+Style: Brand,DejaVu Sans,24,&H55FFFFFF,&H55FFFFFF,&H70000000,&H00000000,-1,0,0,0,100,100,0.5,0,1,2,0,7,30,30,130,1
 Style: Label,DejaVu Sans,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,3,1,5,40,40,0,1
-Style: Sub,DejaVu Sans,32,&H00E6E6E6,&H00E6E6E6,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2.5,1,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     hook = screen_text(hook_text, "SPACE DISCOVERY")
+    brand = screen_text(CHANNEL_HANDLE.replace("@", ""), "AETHER ORIGIN")
     lines = [
-        f"Dialogue: 2,{_ass_time(0)},{_ass_time(min(2.4, timeline['total']))},Hook,,0,0,0,,"
-        f"{{\\fad(80,250)}}{_wrap(_ass_escape(hook), 16)}"
+        # Subtle channel watermark in top-left safe zone (symmetrical with top-right Host PiP)
+        f"Dialogue: 1,{_ass_time(0)},{_ass_time(timeline['total'])},Brand,,0,0,0,,"
+        f"{{\\fad(200,300)}}@{_ass_escape(brand.lower())}",
+        # Scroll-stopping cosmic gold Hook Banner (0 - 2.4s) with punchy scale pop-in
+        f"Dialogue: 3,{_ass_time(0)},{_ass_time(min(2.4, timeline['total']))},Hook,,0,0,0,,"
+        f"{{\\fscx88\\fscy88\\t(0,110,\\fscx103\\fscy103)\\t(110,180,\\fscx100\\fscy100)\\fad(60,240)}}{_wrap(_ass_escape(hook), 16)}",
     ]
     speech = timeline["speech"]
     cuts = timeline["cuts"]
@@ -2462,20 +2379,34 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         i = s["index"]
         cap = screen_text(s["caption_en"], s.get("subject", "SPACE FACT"))
         a, b = speech[i]
-        b = max(b, a + 0.6)
+        b = max(b, a + 0.5)
         end_limit = cuts[i + 1]
         chunks = caption_chunks(cap)
-        weights = [len(c.split()) for c in chunks]
-        tot_w = sum(weights)
+        # Weight chunks by character + word count so timing closely tracks spoken cadence
+        c_weights = [sum(max(2, len(w)) for w in c.split()) for c in chunks]
+        tot_cw = max(1, sum(c_weights))
         t = a
-        for c, wgt in zip(chunks, weights):
-            span = (b - a) * wgt / tot_w
-            st, en = t, min(end_limit, t + span + (0.12 if c == chunks[-1] else 0))
-            t += span
-            lines.append(
-                f"Dialogue: 0,{_ass_time(st)},{_ass_time(max(en, st + 0.3))},Cap,,0,0,0,,"
-                f"{{\\fad(60,60)}}{_wrap(_ass_escape(c), 22)}"
-            )
+        for ci, (c, cw) in enumerate(zip(chunks, c_weights)):
+            c_span = (b - a) * cw / tot_cw
+            c_end = min(end_limit, t + c_span + (0.08 if ci == len(chunks) - 1 else 0.0))
+            words = c.split()
+            w_weights = [max(2, len(w)) for w in words]
+            tot_ww = max(1, sum(w_weights))
+            wt = t
+            for wi, ww in enumerate(w_weights):
+                w_span = (c_end - t) * ww / tot_ww
+                wst = wt
+                wen = c_end if wi == len(words) - 1 else min(c_end, wt + w_span)
+                wt += w_span
+                if wen <= wst + 0.03:
+                    continue
+                pop = "\\fscx94\\fscy94\\t(0,65,\\fscx100\\fscy100)" if wi == 0 else ""
+                body = _highlight_phrase(words, wi)
+                lines.append(
+                    f"Dialogue: 2,{_ass_time(wst)},{_ass_time(wen)},Cap,,0,0,0,,"
+                    f"{{{pop}}}{body}"
+                )
+            t += c_span
         if s.get("render_kind") == "diagram":
             labels = [screen_text(x, s.get("subject", "SPACE FACT")) for x in s["diagram"]["labels"]]
             labels = [x for x in labels if x]
@@ -2511,7 +2442,8 @@ OFFTOPIC = re.compile(
     r"building|skyscraper|downtown|urban|people|person|man|woman|girl|boy|crowd|portrait|selfie|laptop|keyboard|"
     r"desk|employee|worker|team|logo|poster|patch|banner|typography|cartoon|game|toy|fireworks|concert|party|"
     r"wedding|food|fashion|advertis\w*|money|finance|stock|shopping|smartphone|phone|classroom|student|lecture|"
-    r"podcast|award|handshake|signing|exhibit|museum|visitor|tour)\b",
+    r"podcast|award|handshake|signing|exhibit|museum|visitor|tour|subscribe|intro|outro|watermark|hud|countdown|"
+    r"hourglass|stopwatch|neon text|infographic|template|slideshow)\b",
     re.I,
 )
 LAUNCH_RX = re.compile(r"\b(launch|liftoff|lift-off|rocket|countdown|launchpad|booster)\b", re.I)
@@ -2756,13 +2688,20 @@ def score_candidate(meta, terms):
         score += 1.0 * word_hits
         reasons.append(f"{word_hits} subject words")
     sup = len(terms["support"] & _tokens(body))
-    score += min(5, sup) * 0.8
+    score += min(5, sup) * 0.85
+    spec_hits = len(terms["spec_words"] & _loose(_tokens(body)))
+    score += min(4, spec_hits) * 0.75
     if other:
-        score -= 1.5
+        score -= 1.8
     if VIDEO_GOOD.search(body):
-        score += 0.5
-    if meta.get("source") == "nasa":
         score += 0.6
+    if meta.get("source") == "nasa":
+        score += 1.4
+    raw_h = meta.get("raw") or {}
+    if isinstance(raw_h, dict):
+        rw, rh = int(raw_h.get("width") or 0), int(raw_h.get("height") or 0)
+        if rh > rw and rw >= 720:
+            score += 0.7
     return round(score, 2), reasons
 
 
@@ -2900,34 +2839,59 @@ def pixabay_resolve(c):
 
 
 def pexels_candidates(query, kind):
-    if not PEXELS_KEYS or kind != "video":
+    if not PEXELS_KEYS:
         return []
     out = []
     for key in rotated(PEXELS_KEYS)[:2]:
         try:
-            r = http_get(
-                f"{URL_PEXELS}/videos/search",
-                headers={"Authorization": key},
-                params={"query": query, "per_page": 20},
-                timeout=15,
-            )
-            if r.status_code != 200:
-                log(f"[Pexels] HTTP {r.status_code}")
-                continue
-            for v in r.json().get("videos", []):
-                out.append({
-                    "source": "pexels",
-                    "id": f"pexels_{v['id']}",
-                    "kind": "video",
-                    "title": "",
-                    "description": "",
-                    "tags": "",
-                    "slug": _slug_words(v.get("url")),
-                    "raw": v,
-                    "page": v.get("url", ""),
-                    "duration": v.get("duration", 0),
-                    "license": "Pexels License",
-                })
+            if kind == "video":
+                r = http_get(
+                    f"{URL_PEXELS}/videos/search",
+                    headers={"Authorization": key},
+                    params={"query": query, "per_page": 20},
+                    timeout=15,
+                )
+                if r.status_code != 200:
+                    log(f"[Pexels] HTTP {r.status_code}")
+                    continue
+                for v in r.json().get("videos", []):
+                    out.append({
+                        "source": "pexels",
+                        "id": f"pexels_{v['id']}",
+                        "kind": "video",
+                        "title": "",
+                        "description": "",
+                        "tags": "",
+                        "slug": _slug_words(v.get("url")),
+                        "raw": v,
+                        "page": v.get("url", ""),
+                        "duration": v.get("duration", 0),
+                        "license": "Pexels License",
+                    })
+            else:
+                r = http_get(
+                    f"{URL_PEXELS}/v1/search",
+                    headers={"Authorization": key},
+                    params={"query": query, "per_page": 20},
+                    timeout=15,
+                )
+                if r.status_code != 200:
+                    log(f"[Pexels] photo HTTP {r.status_code}")
+                    continue
+                for p in r.json().get("photos", []):
+                    out.append({
+                        "source": "pexels",
+                        "id": f"pexels_img_{p['id']}",
+                        "kind": "image",
+                        "title": str(p.get("alt") or ""),
+                        "description": "",
+                        "tags": str(p.get("alt") or ""),
+                        "slug": _slug_words(p.get("url")),
+                        "raw": p,
+                        "page": p.get("url", ""),
+                        "duration": 0,
+                        "license": "Pexels License",
+                    })
             break
         except Exception as e:
             log(f"[Pexels] {redact(e)[:120]}")
@@ -2935,6 +2899,9 @@ def pexels_candidates(query, kind):
 
 
 def pexels_resolve(c):
+    if c["kind"] == "image":
+        src = (c["raw"].get("src") or {})
+        return [u for u in (src.get("large2x"), src.get("original"), src.get("large")) if u][:3]
     files = [f for f in c["raw"].get("video_files", []) if f.get("link") and f.get("width") and f.get("height")]
     return [f["link"] for f in _pick_renditions([(f["width"], f["height"], f) for f in files])]
 
@@ -2978,7 +2945,7 @@ def score_topical(meta, terms, rx, bonus_rx=None):
     if VIDEO_GOOD.search(body):
         score += 0.5
     if meta.get("source") == "nasa":
-        score += 0.6
+        score += 1.0
     return round(score, 2), reasons
 
 
@@ -3132,15 +3099,31 @@ def fetch_scene_asset(scene, kind, need, used, workdir=TEMP_DIR, tier="strict", 
     return None
 
 
-def select_scene_media(scenes, timeline, history, workdir=TEMP_DIR):
+def select_scene_media(scenes, timeline, history, workdir=TEMP_DIR, use_host_finale=False):
     os.makedirs(workdir, exist_ok=True)
     used = set(history.get("media_ids", []))
     for e in history.get("entries", []):
         used |= set(e.get("asset_ids") or [])
     chosen = []
     reel_text = " ".join(_scene_text(x) for x in scenes)
+    last_idx = len(scenes) - 1
 
     for s in scenes:
+        if use_host_finale and s["index"] == last_idx:
+            clip = {
+                "kind": "host_finale",
+                "id": "host_finale_bg",
+                "source": "host",
+                "score": 10.0,
+                "w": W,
+                "h": H,
+                "title": "Fullscreen Host Observatory Finale",
+            }
+            s["render_kind"] = "host_finale"
+            log(f"   scene {s['index'] + 1}: HOST FINALE (fullscreen observatory avatar)")
+            chosen.append(clip)
+            continue
+
         need = timeline["frames"][s["index"]] / FPS
         clip = None
         order = {
@@ -3177,9 +3160,141 @@ def select_scene_media(scenes, timeline, history, workdir=TEMP_DIR):
 
 
 # ==========================================================================================
-# 10. RENDER (720x1280 @ 30fps, frame-exact)
+# 10. HOST AVATAR + STUDIO RENDER (720x1280 @ 60fps, frame-exact)
 # ==========================================================================================
-X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(FPS)]
+
+
+def _find_asset(filename, extra_dirs=None):
+    if not filename:
+        return None
+    if os.path.isabs(filename) and os.path.isfile(filename):
+        return filename
+    for d in list(extra_dirs or []) + [os.getcwd(), SCRIPT_DIR]:
+        cand = os.path.join(d, filename)
+        if os.path.isfile(cand):
+            return os.path.abspath(cand)
+    return None
+
+
+def resolve_host_assets(search_dirs=None):
+    """Locates the background-removed PiP host PNGs and full-background observatory finale PNGs."""
+    pip_closed = _find_asset(HOST_CLOSED_NOBG, search_dirs) if ENABLE_HOST_AVATAR else None
+    pip_open = _find_asset(HOST_OPEN_NOBG, search_dirs) if ENABLE_HOST_AVATAR else None
+    bg_closed = _find_asset(HOST_CLOSED_BG, search_dirs) if (ENABLE_HOST_AVATAR and ENABLE_HOST_FINALE) else None
+    bg_open = _find_asset(HOST_OPEN_BG, search_dirs) if (ENABLE_HOST_AVATAR and ENABLE_HOST_FINALE) else None
+    return {
+        "has_pip": bool(pip_closed and pip_open),
+        "pip_closed_src": pip_closed,
+        "pip_open_src": pip_open,
+        "has_finale": bool(bg_closed and bg_open),
+        "bg_closed_src": bg_closed,
+        "bg_open_src": bg_open,
+    }
+
+
+def _render_pip_badge(src_png, out_png, speaking=False):
+    """
+    Renders a crisp circular translucent-glass PiP avatar badge (HOST_PIP_SIZE x HOST_PIP_SIZE RGBA)
+    from a background-removed portrait PNG, with an anti-aliased Aether Gold border ring.
+    """
+    s = HOST_PIP_SIZE
+    c = s / 2.0
+    r_in = c - 6.0
+    r_out = c - 2.2
+    fg_s = s - 12
+    y_off = 5 if speaking else 7  # subtle 2px upward energy lift ONLY while speaking; still on pauses
+    ring_r, ring_g, ring_b = (255, 218, 102) if speaking else (228, 182, 74)
+    bg_r, bg_g, bg_b, bg_a = (14, 22, 48, 198) if speaking else (8, 13, 30, 184)
+
+    fc = (
+        f"color=c=black@0.0:s={s}x{s}:d=1,format=rgba,"
+        f"geq=r='{bg_r}':g='{bg_g}':b='{bg_b}':a='if(lte(hypot(X-{c},Y-{c}),{r_in}),{bg_a},0)'[disc];"
+        f"[0:v]format=rgba,"
+        f"crop='min(iw,ih)*0.84':'min(iw,ih)*0.84':'(iw-ow)/2':'ih*0.055',"
+        f"scale={fg_s}:{fg_s}:flags=lanczos[fg];"
+        f"[disc][fg]overlay=x={(s - fg_s) // 2}:y={y_off}:format=auto,format=rgba,"
+        f"geq="
+        f"r='if(between(hypot(X-{c},Y-{c}),{r_in},{r_out}),{ring_r},r(X,Y))':"
+        f"g='if(between(hypot(X-{c},Y-{c}),{r_in},{r_out}),{ring_g},g(X,Y))':"
+        f"b='if(between(hypot(X-{c},Y-{c}),{r_in},{r_out}),{ring_b},b(X,Y))':"
+        f"a='if(lt(hypot(X-{c},Y-{c}),{r_in}),alpha(X,Y),"
+        f"if(lte(hypot(X-{c},Y-{c}),{r_out}),255,"
+        f"if(lt(hypot(X-{c},Y-{c}),{r_out + 1.8}),255*(1-(hypot(X-{c},Y-{c})-{r_out})/1.8),0)))'[out]"
+    )
+    run_cmd(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src_png,
+         "-filter_complex", fc, "-map", "[out]", "-frames:v", "1", out_png],
+        timeout=60,
+        what="host pip badge",
+    )
+
+
+def _render_full_host_frame(src_png, out_png):
+    """Prepares a razor-sharp 720x1280 fullscreen observatory host PNG from faceClosed/faceOpen."""
+    vf = (
+        f"scale=-2:{H}:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})/2,"
+        f"eq=contrast=1.04:saturation=1.06,vignette=PI/6,format=rgb24"
+    )
+    run_cmd(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src_png,
+         "-vf", vf, "-frames:v", "1", out_png],
+        timeout=60,
+        what="host full frame",
+    )
+
+
+def prepare_host_assets(host_src, workdir=TEMP_DIR):
+    """Pre-renders tiny RGBA PiP badges and 720x1280 fullscreen frames once per run."""
+    os.makedirs(workdir, exist_ok=True)
+    out = {"has_pip": False, "has_finale": False}
+    if host_src.get("has_pip"):
+        p_c = os.path.join(workdir, "host_pip_closed.png")
+        p_o = os.path.join(workdir, "host_pip_open.png")
+        _render_pip_badge(host_src["pip_closed_src"], p_c, speaking=False)
+        _render_pip_badge(host_src["pip_open_src"], p_o, speaking=True)
+        out.update(has_pip=True, pip_closed=p_c, pip_open=p_o)
+    if host_src.get("has_finale"):
+        f_c = os.path.join(workdir, "host_full_closed.png")
+        f_o = os.path.join(workdir, "host_full_open.png")
+        _render_full_host_frame(host_src["bg_closed_src"], f_c)
+        _render_full_host_frame(host_src["bg_open_src"], f_o)
+        out.update(has_finale=True, full_closed=f_c, full_open=f_o)
+    return out
+
+
+def write_lipsync_ffconcat(runs, closed_path, open_path, concat_path, fps=FPS):
+    """Writes a frame-exact ffconcat script driving closed/open PNG swaps from audio RMS runs."""
+    c_rel = os.path.basename(closed_path)
+    o_rel = os.path.basename(open_path)
+    lines = ["ffconcat version 1.0"]
+    last_file = c_rel
+    for st, cnt in runs:
+        if cnt <= 0:
+            continue
+        fn = o_rel if st == 1 else c_rel
+        lines.append(f"file '{fn}'")
+        lines.append(f"duration {cnt / fps:.6f}")
+        last_file = fn
+    # FFmpeg concat demuxer requires the final file listed once more without duration
+    lines.append(f"file '{last_file}'")
+    with open(concat_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return concat_path
+
+
+def render_host_finale_scene(idx, host_assets, lipsync_states, start_frame, frames, out, workdir=TEMP_DIR):
+    """Renders the closing fullscreen observatory host scene strictly lip-synced to the audio RMS envelope."""
+    runs = states_to_runs(lipsync_states, start_frame, start_frame + frames)
+    ffcat = os.path.join(workdir, f"host_finale_{idx}.ffconcat")
+    write_lipsync_ffconcat(runs, host_assets["full_closed"], host_assets["full_open"], ffcat, FPS)
+    cmd = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+        "-f", "concat", "-safe", "0", "-i", ffcat,
+        "-vf", f"fps={FPS},scale={W}:{H}:out_range=tv,setsar=1,format=yuv420p",
+        "-frames:v", str(frames), "-an", *X264, out,
+    ]
+    run_cmd(cmd, timeout=180, what=f"render host finale scene {idx + 1}")
 
 
 def detect_crop(path, seek):
@@ -3201,13 +3316,13 @@ def detect_crop(path, seek):
 
 def _layout_filter(w, h, src="[0:v]", pre=""):
     aspect = w / max(1, h)
-    if aspect <= 0.75:
+    if aspect <= 0.78:
         return f"{src}{pre}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},setsar=1[lay]"
-    fg_w = FIT_FG_W if aspect >= 1.2 else W
+    fg_w = FIT_FG_W if aspect >= 1.25 else int(W * 1.15)
     return (
         f"{src}{pre}split=2[l_a][l_b];"
         f"[l_a]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},"
-        f"boxblur=8:2,scale={W}:{H},eq=brightness=-0.10:saturation=0.75[l_bg];"
+        f"boxblur=10:2,scale={W}:{H},eq=brightness=-0.16:saturation=0.72[l_bg];"
         f"[l_b]scale={fg_w}:-2:flags=lanczos,crop='min(iw,{W})':'min(ih,{H})'[l_fg];"
         f"[l_bg][l_fg]overlay=(W-w)/2:(H-h)/2,setsar=1[lay]"
     )
@@ -3217,8 +3332,8 @@ def render_video_scene(idx, clip, frames, out):
     dur = frames / FPS
     raw_dur = clip["duration"]
     seek, pre_in, speed = 0.0, [], ""
-    if raw_dur >= dur + 0.2:
-        seek = round(min(max(0.0, (raw_dur - dur) * 0.35), 45.0), 2)
+    if raw_dur >= dur + 0.4:
+        seek = round(min(max(0.25, (raw_dur - dur) * 0.30), 40.0), 2)
     elif raw_dur * 1.6 >= dur:
         speed = f"setpts={dur / max(0.1, raw_dur) * 1.03:.4f}*PTS,"
     else:
@@ -3232,7 +3347,7 @@ def render_video_scene(idx, clip, frames, out):
             clip = dict(clip, w=cw, h=ch)
     fc = (
         _layout_filter(clip["w"], clip["h"], pre=f"{crop_f}{speed}fps={FPS},")
-        + ";[lay]eq=contrast=1.05:saturation=1.10,format=yuv420p[v]"
+        + ";[lay]eq=contrast=1.08:saturation=1.15:gamma=0.98,vignette=PI/5,scale=out_range=tv,format=yuv420p[v]"
     )
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-ss", f"{seek:.2f}", *pre_in, "-i", clip["path"],
@@ -3244,21 +3359,21 @@ def render_video_scene(idx, clip, frames, out):
 def render_still_scene(idx, image_path, frames, out, w, h):
     big_w, big_h = W * 2, H * 2
     zin = idx % 2 == 0
-    z = f"1+0.10*on/{frames}" if zin else f"1.10-0.10*on/{frames}"
+    z = f"1+0.12*on/{frames}" if zin else f"1.12-0.12*on/{frames}"
     aspect = w / max(1, h)
-    if aspect <= 0.75:
+    if aspect <= 0.78:
         base = f"[0:v]scale={big_w}:{big_h}:force_original_aspect_ratio=increase:flags=lanczos,crop={big_w}:{big_h},setsar=1[b]"
     else:
         base = (
             f"[0:v]split=2[i_a][i_b];[i_a]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,"
-            f"crop={W // 4}:{H // 4},boxblur=8:2,scale={big_w}:{big_h},eq=brightness=-0.12:saturation=0.75[i_bg];"
-            f"[i_b]scale={int(big_w * 1.1)}:-2:flags=lanczos,crop='min(iw,{big_w})':'min(ih,{big_h})'[i_fg];"
+            f"crop={W // 4}:{H // 4},boxblur=10:2,scale={big_w}:{big_h},eq=brightness=-0.16:saturation=0.72[i_bg];"
+            f"[i_b]scale={int(big_w * 1.18)}:-2:flags=lanczos,crop='min(iw,{big_w})':'min(ih,{big_h})'[i_fg];"
             f"[i_bg][i_fg]overlay=(W-w)/2:(H-h)/2,setsar=1[b]"
         )
     fc = (
         base
         + f";[b]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
-        f"eq=contrast=1.04:saturation=1.08,format=yuv420p[v]"
+        f"eq=contrast=1.08:saturation=1.15:gamma=0.98,vignette=PI/5,scale=out_range=tv,format=yuv420p[v]"
     )
     cmd = [
         "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", image_path, "-filter_complex", fc,
@@ -3281,9 +3396,11 @@ def make_last_resort_still(scene, out_png):
     return out_png
 
 
-def render_scene(idx, clip, scene, frames, workdir=TEMP_DIR):
+def render_scene(idx, clip, scene, frames, workdir=TEMP_DIR, host_assets=None, lipsync_states=None, start_frame=0):
     out = os.path.join(workdir, f"norm_{idx}.mp4")
-    if clip["kind"] == "video":
+    if clip["kind"] == "host_finale" and host_assets and host_assets.get("has_finale") and lipsync_states is not None:
+        render_host_finale_scene(idx, host_assets, lipsync_states, start_frame, frames, out, workdir)
+    elif clip["kind"] == "video":
         render_video_scene(idx, clip, frames, out)
     elif clip["kind"] == "image":
         render_still_scene(idx, clip["path"], frames, out, clip["w"], clip["h"])
@@ -3312,27 +3429,119 @@ def find_fonts_dir():
     return None
 
 
-def assemble_reel(norm_paths, audio_wav, ass_path, timeline, out_path, workdir=TEMP_DIR):
-    lst = os.path.join(workdir, "concat_list.txt")
-    with open(lst, "w", encoding="utf-8") as f:
-        for p in norm_paths:
-            f.write(f"file '{os.path.abspath(p)}'\n")
-    concat = os.path.join(workdir, "temp_concat.mp4")
-    run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
-             "-c", "copy", concat], what="concat")
+def _stitch_scenes_xfade(norm_paths, timeline, out_path, xfade_frames=TRANSITION_FRAMES):
+    """
+    Stitches rendered scenes with smooth xfade transitions while preserving exact timeline cut points.
+    Scenes 0..N-2 are rendered with `frames[i] + xfade_frames`, scene N-1 with `frames[N-1]`,
+    so chaining xfade at exact cut offsets produces exactly `timeline['total_frames']` frames.
+    """
+    n = len(norm_paths)
+    if n == 1 or xfade_frames <= 0:
+        lst = out_path + ".concat.txt"
+        with open(lst, "w", encoding="utf-8") as f:
+            for p in norm_paths:
+                f.write(f"file '{os.path.abspath(p)}'\n")
+        run_cmd(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+             "-c", "copy", out_path],
+            what="concat",
+        )
+        return out_path
+
+    transitions = ("fade", "dissolve", "smoothleft", "fade", "smoothup", "dissolve", "fade")
+    xf_dur = xfade_frames / FPS
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+    for p in norm_paths:
+        cmd.extend(["-i", p])
+
+    fc = []
+    for i in range(n):
+        fc.append(f"[{i}:v]settb=AVTB,fps={FPS},format=yuv420p[s{i}]")
+
+    cur = "s0"
+    acc_frames = 0
+    for i in range(n - 1):
+        acc_frames += timeline["frames"][i]
+        offset = acc_frames / FPS
+        # Always use clean fade into the final scene (especially for Host Finale)
+        tr = "fade" if i == n - 2 else transitions[i % len(transitions)]
+        nxt = f"x{i}"
+        fc.append(f"[{cur}][s{i + 1}]xfade=transition={tr}:duration={xf_dur:.6f}:offset={offset:.6f}[{nxt}]")
+        cur = nxt
+
+    cmd.extend([
+        "-filter_complex", ";".join(fc),
+        "-map", f"[{cur}]", "-frames:v", str(timeline["total_frames"]), "-an", *X264, out_path,
+    ])
+    run_cmd(cmd, timeout=600, what="xfade stitch")
+    return out_path
+
+
+def assemble_reel(
+    norm_paths,
+    audio_wav,
+    ass_path,
+    timeline,
+    out_path,
+    workdir=TEMP_DIR,
+    host_assets=None,
+    lipsync_states=None,
+    has_host_finale=False,
+    xfade_frames=TRANSITION_FRAMES,
+):
+    stitched = os.path.join(workdir, "temp_stitched.mp4")
+    _stitch_scenes_xfade(norm_paths, timeline, stitched, xfade_frames=xfade_frames)
+
     fonts = find_fonts_dir()
     ass_arg = ass_path.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
-    vf = f"ass='{ass_arg}'" + (f":fontsdir='{fonts}'" if fonts else "") + ",format=yuv420p"
+    ass_filter = f"ass='{ass_arg}'" + (f":fontsdir='{fonts}'" if fonts else "")
     total = timeline["total"]
-    cmd = [
-        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", concat, "-i", audio_wav,
-        "-filter_complex", f"[0:v]{vf}[v];[1:a]apad=whole_dur={total + AUDIO_TAIL_PAD:.6f}[a]",
+    total_frames = timeline["total_frames"]
+
+    cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", stitched, "-i", audio_wav]
+    fc_parts = []
+    v_cur = "[0:v]"
+    next_in = 2
+
+    # 1. Audio-RMS driven Top-Right Host PiP (uses faceClosedNobg / faceOpenNobg; hidden during fullscreen finale)
+    if host_assets and host_assets.get("has_pip") and lipsync_states is not None:
+        pip_end_frame = (total_frames - timeline["frames"][-1]) if has_host_finale else total_frames
+        pip_end_sec = pip_end_frame / FPS
+        if pip_end_frame > 10:
+            pip_runs = states_to_runs(lipsync_states, 0, pip_end_frame)
+            pip_ffcat = os.path.join(workdir, "host_pip.ffconcat")
+            write_lipsync_ffconcat(pip_runs, host_assets["pip_closed"], host_assets["pip_open"], pip_ffcat, FPS)
+            cmd.extend(["-f", "concat", "-safe", "0", "-i", pip_ffcat])
+            fade_out = f",fade=t=out:st={max(0.0, pip_end_sec - 0.16):.4f}:d=0.16:alpha=1" if has_host_finale else ""
+            fc_parts.append(
+                f"[{next_in}:v]fps={FPS},format=rgba,"
+                f"fade=t=in:st=0:d=0.18:alpha=1{fade_out}[pip]"
+            )
+            fc_parts.append(
+                f"{v_cur}[pip]overlay=x={HOST_PIP_X}:y={HOST_PIP_Y}:eof_action=pass:shortest=0[v_pip]"
+            )
+            v_cur = "[v_pip]"
+            next_in += 1
+
+    # 2. Sleek 5px top retention progress bar (Aether Gold)
+    fc_parts.append(f"color=c=0xFFD24D@0.92:s={W}x5:r={FPS}:d={total + 0.5:.3f},format=rgba[pbar]")
+    fc_parts.append(
+        f"{v_cur}[pbar]overlay=x='-W+W*min(1,t/{max(0.1, total):.4f})':y=0:shortest=1[v_bar]"
+    )
+    v_cur = "[v_bar]"
+
+    # 3. Kinetic ASS captions + hook + subtle brand tag
+    fc_parts.append(f"{v_cur}{ass_filter},scale=out_range=tv,format=yuv420p[v]")
+    fc_parts.append(f"[1:a]apad=whole_dur={total + AUDIO_TAIL_PAD:.6f}[a]")
+
+    cmd.extend([
+        "-filter_complex", ";".join(fc_parts),
         "-map", "[v]", "-map", "[a]",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-profile:v", "high", "-level:v", "4.0",
-        "-pix_fmt", "yuv420p", "-r", str(FPS), "-g", str(FPS * 2), "-maxrate", "6M", "-bufsize", "12M",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high", "-level:v", "4.2",
+        "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(FPS), "-g", str(FPS * 2), "-maxrate", "8M", "-bufsize", "16M",
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
         "-t", f"{total + AUDIO_TAIL_PAD:.3f}", "-movflags", "+faststart", out_path,
-    ]
+    ])
     run_cmd(cmd, timeout=900, what="final encode")
     return out_path
 
@@ -3802,7 +4011,7 @@ def youtube_after_instagram(script, entry, history, summary):
     try:
         video_id, url = publish_to_youtube(FINAL_VIDEO, script)
         summary.update(youtube_status="published", yt_video_id=video_id, yt_url=url)
-        entry.update(yt_video_id=video_id, yt_url=url)
+        entry["yt_id"] = video_id
         save_history(history)
     except Exception as e:
         if summary.get("youtube_status") != "published":
@@ -3816,41 +4025,18 @@ def youtube_after_instagram(script, entry, history, summary):
 # 14. MAIN PIPELINE
 # ==========================================================================================
 def record_history(history, script, concept, archetype, asset_ids, status, ig_media_id=None, permalink=None):
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    """Appends a lean schema-v4 entry (no bloated timestamps/URLs/duplication)."""
     entry = {
-        "id": f"{now}-{script['core_subject_slug']}"[:120],
         "title": script["topic_title"],
         "slug": script["core_subject_slug"],
-        "canonical_subject": script["canonical_subject"],
-        "phenomenon": script["phenomenon"],
-        "key_entities": script["key_entities"],
-        "angle": script.get("angle", ""),
-        "date": now,
-        "hook": script["on_screen_hook"],
-        "archetype": archetype,
-        "anchor": str(concept.get("anchor", ""))[:160],
-        "score": concept.get("score"),
-        "asset_ids": asset_ids,
-        "sources": script.get("sources", [])[:8],
-        "publish_status": status,
-        "ig_media_id": ig_media_id,
-        "permalink": permalink,
+        "subject": script["canonical_subject"],
+        "phenomenon": script["phenomenon"][:160],
+        "archetype": archetype[:80],
     }
-    history["entries"].append(entry)
-    history["topics"].append(script["topic_title"])
-    history["core_subjects"].append(script["core_subject_slug"])
-    history["media_ids"].extend(asset_ids)
-    history["archetypes"].append(archetype)
-    if status == "published":
-        history["posts"].append({
-            "time": now,
-            "topic": script["topic_title"],
-            "slug": script["core_subject_slug"],
-            "hook": script["on_screen_hook"],
-            "anchor": entry["anchor"],
-            "score": concept.get("score"),
-            "ig_media_id": ig_media_id,
-        })
+    if ig_media_id:
+        entry["ig_id"] = str(ig_media_id)
+    history.setdefault("entries", []).append(entry)
+    history.setdefault("media_ids", []).extend(asset_ids)
     return entry
 
 
@@ -3869,7 +4055,7 @@ def check_tools():
         if not shutil.which(tool):
             raise RuntimeError(f"{tool} not found on PATH")
     p = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True, timeout=30)
-    for f in ("ass", "zoompan", "silencedetect", "loudnorm", "sidechaincompress", "geq"):
+    for f in ("ass", "zoompan", "silencedetect", "loudnorm", "sidechaincompress", "geq", "xfade", "overlay"):
         if not re.search(rf"\s{f}\s", p.stdout):
             raise RuntimeError(f"ffmpeg is missing the '{f}' filter")
 
@@ -3889,14 +4075,14 @@ def main():
     os.makedirs(TEMP_DIR, exist_ok=True)
     try:
         check_tools()
-        log(
-            "Note: this agent uses free tiers only (Gemini free tier, edge-tts, NASA/Pixabay/Pexels free APIs). "
-            "Free quotas, rate limits and availability can change at any time; no paid fallback is ever used."
-        )
         if _dropped:
             warn(f"IMAGE_SCENES indices {_dropped} are >= REEL_SCENES ({NUM_SCENES}) and were ignored.")
         history = load_history()
-        log(f"History: {len(history['entries'])} structured entries, {len(history['media_ids'])} media ids")
+        host_src = resolve_host_assets()
+        log(
+            f"Space Reels v7 | {W}x{H}@{FPS}fps | history={len(history['entries'])} topics, "
+            f"{len(history['media_ids'])} media | host_pip={host_src['has_pip']} finale={host_src['has_finale']}"
+        )
 
         if AUTO_PUBLISH_IG:
             preflight_instagram()
@@ -3905,10 +4091,10 @@ def main():
         else:
             log("AUTO_PUBLISH_IG=false -> DRY RUN (render only; nothing is uploaded).")
 
-        log("1. Gathering live Instagram & YouTube space trends...")
+        log("1. Gathering live astronomy & space trends...")
         signals = gather_signals()
 
-        log("2. Topic + Gen-Z Hinglish storyboard...")
+        log("2. Selecting unique viral astronomy topic & storyboard...")
         discover_models()
         script, concept, archetype = build_script(history, signals)
         scenes = script["scenes"]
@@ -3917,7 +4103,7 @@ def main():
         atomic_write_json(STORYBOARD_FILE, safe_json({"script": script, "concept": concept, "archetype": archetype}))
         write_manifest("storyboard", topic=script["topic_title"], sources=script.get("sources"), scenes=scenes)
 
-        log("3. Voice-over (per-scene TTS, measured timings)...")
+        log("3. Voice-over + RMS lip-sync envelope...")
         voices = resolve_voices()
         voice_wav, spans, voice_used, seg_info = synthesize_scene_audio(scenes, voices)
         voice_wav, spans, _ = fit_narration_duration(voice_wav, spans)
@@ -3928,14 +4114,17 @@ def main():
         if quiet:
             raise RuntimeError(f"Scene(s) far quieter than the rest: {quiet}")
         timeline = build_timeline(spans)
+        lipsync_states = compute_lipsync_states(voice_wav, timeline, FPS)
+        open_pct = 100.0 * sum(lipsync_states) / max(1, len(lipsync_states))
         log(
-            "   Scene lengths: "
-            + ", ".join(f"{f / FPS:.2f}s" for f in timeline["frames"])
-            + f"  (total {timeline['total']:.2f}s, voice {voice_used})"
+            f"   Total {timeline['total']:.2f}s ({len(scenes)} scenes, voice {voice_used}, "
+            f"lip-sync open={open_pct:.0f}%)"
         )
 
         log("4. Selecting real space visuals...")
-        clips = select_scene_media(scenes, timeline, history)
+        host_assets = prepare_host_assets(host_src, TEMP_DIR) if (host_src["has_pip"] or host_src["has_finale"]) else None
+        use_finale = bool(host_assets and host_assets.get("has_finale"))
+        clips = select_scene_media(scenes, timeline, history, TEMP_DIR, use_host_finale=use_finale)
         write_manifest(
             "media",
             topic=script["topic_title"],
@@ -3946,24 +4135,45 @@ def main():
             tts_segments=seg_info,
         )
 
-        dup = find_duplicate(script, load_history())
-        if dup:
-            raise RuntimeError(f"Final duplicate check failed before render: clashes with {dup}")
+        log(f"5. Rendering {W}x{H} @ {FPS}fps (xfade + host avatar + kinetic captions)...")
+        ass_path = build_ass(
+            scenes, timeline, script["on_screen_hook"],
+            os.path.join(TEMP_DIR, "captions.ass"),
+            has_host_pip=bool(host_assets and host_assets.get("has_pip")),
+        )
+        norm = []
+        acc_frame = 0
+        for i, c in enumerate(clips):
+            pad = TRANSITION_FRAMES if i < len(clips) - 1 else 0
+            norm.append(
+                render_scene(
+                    i, c, scenes[i], timeline["frames"][i] + pad,
+                    TEMP_DIR, host_assets=host_assets, lipsync_states=lipsync_states, start_frame=acc_frame,
+                )
+            )
+            acc_frame += timeline["frames"][i]
 
-        log(f"5. Rendering {W}x{H} @ {FPS}fps...")
-        ass_path = build_ass(scenes, timeline, script["on_screen_hook"], os.path.join(TEMP_DIR, "captions.ass"))
-        norm = [render_scene(i, c, scenes[i], timeline["frames"][i]) for i, c in enumerate(clips)]
         music = pick_music()
-        mix = mix_audio(voice_wav, timeline["total"], os.path.join(TEMP_DIR, "mix.wav"), music)
+        # Subtle transition whoosh accents on hook, mid-rehook, and finale transition
+        cuts = timeline["cuts"]
+        sfx_times = [0.02]
+        if len(cuts) >= 5:
+            sfx_times.append(cuts[len(cuts) // 2])
+        if len(cuts) >= 3:
+            sfx_times.append(cuts[-2])
+        mix = mix_audio(voice_wav, timeline["total"], os.path.join(TEMP_DIR, "mix.wav"), music, sfx_times=sfx_times)
         gaps = audio_gaps_in_narration(mix, spans[0][0], spans[-1][1])
         if gaps:
             raise RuntimeError(f"Mixed audio has gaps inside narration: {gaps}")
-        assemble_reel(norm, mix, ass_path, timeline, PARTIAL_VIDEO)
+        assemble_reel(
+            norm, mix, ass_path, timeline, PARTIAL_VIDEO, TEMP_DIR,
+            host_assets=host_assets, lipsync_states=lipsync_states, has_host_finale=use_finale,
+        )
         props = validate_output(PARTIAL_VIDEO, timeline)
         os.replace(PARTIAL_VIDEO, FINAL_VIDEO)
         props["size_mb"] = round(os.path.getsize(FINAL_VIDEO) / 1048576, 2)
         log(
-            f"   Rendered {FINAL_VIDEO}: {props['width']}x{props['height']} {props['video_seconds']}s, "
+            f"   Rendered {FINAL_VIDEO}: {props['width']}x{props['height']}@{FPS}fps {props['video_seconds']}s, "
             f"{props['size_mb']} MB, music={'yes' if music else 'no'}"
         )
         summary.update(
@@ -3984,7 +4194,7 @@ def main():
             ],
         )
 
-        asset_ids = [c["id"] for c in clips if c["kind"] != "diagram"]
+        asset_ids = [c["id"] for c in clips if c["kind"] not in ("diagram", "host_finale")]
         if should_publish():
             dup = find_duplicate(script, load_history())
             if dup:
@@ -3996,7 +4206,7 @@ def main():
             history = load_history()
             entry = record_history(history, script, concept, archetype, asset_ids, "published", media_id, permalink)
             save_history(history)
-            log("Memory saved to history.json (commit it back to the repo in the workflow).")
+            log("Memory saved to history.json.")
             youtube_after_instagram(script, entry, history, summary)
         else:
             summary["publish_status"] = "dry_run"
@@ -4005,7 +4215,7 @@ def main():
                 history = load_history()
                 record_history(history, script, concept, archetype, asset_ids, "dry_run")
                 save_history(history)
-                log("   Dry-run topic recorded in history.json with publish_status=dry_run.")
+                log("   Dry-run topic recorded in history.json.")
         write_manifest("done", topic=script["topic_title"], timeline=timeline, output=props, publish=summary["publish_status"])
         summary["status"] = "ok"
         return 0
@@ -4098,30 +4308,106 @@ def run_self_tests():
             self.assertEqual(DEFAULT_VOICE, "en-AU-WilliamMultilingualNeural")
             self.assertEqual(resolve_voices()[0], "en-AU-WilliamMultilingualNeural")
 
-        def test_02_history_and_dedupe(self):
-            h = _empty_history()
-            h["topics"] = ["Mercury Is Shrinking Right Now"]
-            h["core_subjects"] = ["mercury-shrinking"]
+        def test_02_history_v4_migration_and_smart_dedupe(self):
+            h = {
+                "schema_version": 3,
+                "topics": [
+                    "Mercury Is Shrinking Right Now",
+                    "JWST Discovers First Moons Outside Our Solar System",
+                    "Second-by-Second: Free-Falling Into Jupiter's Liquid Metallic Core",
+                ],
+                "core_subjects": ["mercury-shrinking", "jwst-exomoons", "falling-into-jupiter-core"],
+                "entries": [
+                    {"title": "Mercury Is Shrinking Right Now", "slug": "mercury-shrinking", "asset_ids": ["nasa_123"]},
+                ],
+                "media_ids": ["pixabay_1"],
+            }
             migrate_history(h)
+            self.assertEqual(h["schema_version"], 4)
+            self.assertNotIn("topics", h)
+            self.assertIn("nasa_123", h["media_ids"])
+            # Hindi duplicate of Mercury MUST be caught
             self.assertTrue(
                 find_duplicate(
-                    {"title": "बुध ग्रह का रहस्य", "core_subject_slug": "budh-secret", "canonical_subject": "बुध"},
+                    {"topic_title": "बुध ग्रह का रहस्य", "core_subject_slug": "budh-secret", "canonical_subject": "बुध"},
                     h,
                 )
             )
+            # Completely different JWST discovery MUST NOT false-positive!
             self.assertIsNone(
                 find_duplicate(
-                    {"title": "Europa's hidden ocean", "core_subject_slug": "europa-ocean", "canonical_subject": "europa"},
+                    {
+                        "topic_title": "JWST Reveals Star-Forming Pillars Inside Orion Nebula",
+                        "core_subject_slug": "jwst-orion-nebula-pillars",
+                        "canonical_subject": "orion nebula",
+                        "phenomenon": "infrared observation of young protostars in Orion Nebula",
+                    },
                     h,
                 )
             )
+            # Io (Jupiter's moon) vs Jupiter core free-fall MUST NOT false-positive!
+            self.assertIsNone(
+                find_duplicate(
+                    {
+                        "topic_title": "Io: Jupiter's Volcanic Moon Covered in Molten Lava",
+                        "core_subject_slug": "io-volcanic-lava-moon",
+                        "canonical_subject": "io",
+                        "phenomenon": "tidal heating creating 400 active volcanoes on Io",
+                    },
+                    h,
+                )
+            )
+            # Digest must be compact plain text (no JSON keys / timestamps)
+            dig = history_digest(h)
+            self.assertIn("Mercury Is Shrinking", dig)
+            self.assertNotIn("schema_version", dig)
 
-        def test_03_fallback_uses_real_media_not_diagrams(self):
-            clean, concept = make_local_fallback_script(_empty_history(), {"headlines": []})
-            self.assertEqual(len(clean["scenes"]), NUM_SCENES)
-            for sc in clean["scenes"]:
-                self.assertIn(sc["media"], ("video", "image"))
-            self.assertIsNone(find_duplicate(concept, _empty_history()))
+        def test_03_no_hardcoded_fallback_and_uniqueness_retry(self):
+            global GEMINI_EXHAUSTED, GEMINI_KEYS, GEMINI_MODELS, _send_gemini, LOCKED_COMBO
+            self.assertFalse("make_local_fallback_script" in globals())
+            orig_keys, orig_models = GEMINI_KEYS, GEMINI_MODELS
+            orig_send, orig_locked, orig_exh = _send_gemini, LOCKED_COMBO, GEMINI_EXHAUSTED
+            prompts = []
+            try:
+                GEMINI_KEYS = ["key1"]
+                GEMINI_MODELS = ["m1"]
+                FAILED_COMBOS.clear()
+                DEAD_MODELS.clear()
+                LOCKED_COMBO = None
+                GEMINI_EXHAUSTED = False
+                h = _empty_history()
+                h["entries"] = [{"title": "Mercury is shrinking", "slug": "mercury-shrinking", "subject": "mercury", "phenomenon": "iron core cooling"}]
+
+                def fake_send(model, key, prompt, json_mode=True, timeout=150):
+                    prompts.append(prompt)
+                    d = _demo_script(NUM_SCENES)
+                    if len(prompts) == 1:
+                        # First attempt returns a duplicate (Mercury)
+                        return {"candidates": [{"content": {"parts": [{"text": json.dumps(d)}]}}]}
+                    # Second attempt returns a fresh astronomy topic (Europa)
+                    d["topic_title"] = "Europa's Hidden Subsurface Ocean"
+                    d["core_subject_slug"] = "europa-subsurface-ocean"
+                    d["canonical_subject"] = "europa"
+                    d["phenomenon"] = "tidal heating beneath Europa ice shell"
+                    d["on_screen_hook"] = "ALIEN OCEAN UNDER ICE"
+                    d["anchor"] = "YT0"
+                    return {"candidates": [{"content": {"parts": [{"text": json.dumps(d)}]}}]}
+
+                _send_gemini = fake_send
+                signals = {
+                    "instagram": [],
+                    "youtube": [{"title": "Europa Ocean Discovery", "channel": "Astrum", "views": 500000, "url": "https://www.youtube.com/watch?v=eu1"}],
+                    "headlines": [],
+                    "hn": [],
+                }
+                clean, concept, _ = build_script(h, signals)
+                self.assertEqual(len(prompts), 2)
+                self.assertIn("NO TOPICS FROM THIS LIST", prompts[1])
+                self.assertIn("Mercury is shrinking", prompts[1])
+                self.assertEqual(clean["canonical_subject"], "europa")
+            finally:
+                GEMINI_KEYS, GEMINI_MODELS = orig_keys, orig_models
+                _send_gemini, LOCKED_COMBO, GEMINI_EXHAUSTED = orig_send, orig_locked, orig_exh
 
         def test_04_stock_video_scoring_passes_pixabay_and_pexels(self):
             _SEARCH_CACHE.clear()
@@ -4192,10 +4478,11 @@ def run_self_tests():
             self.assertEqual(len(repaired["scenes"]), NUM_SCENES)
             self.assertNotEqual(repaired["scenes"][-1]["narration"], repaired["scenes"][-2]["narration"])
 
-        def test_07_ig_and_yt_trend_anchors_and_no_wiki_google_trends(self):
+        def test_07_ig_and_yt_trend_anchors_and_space_filter(self):
             global GEMINI_EXHAUSTED, GEMINI_KEYS, GEMINI_MODELS, _send_gemini, LOCKED_COMBO
-            self.assertFalse("fetch_google_trends" in globals())
-            self.assertFalse("fetch_wikipedia_top" in globals())
+            self.assertFalse(is_valid_space_signal("Could You Have Two Hearts?"))
+            self.assertFalse(is_valid_space_signal("We Investigated All the Underwater UFO Evidence"))
+            self.assertTrue(is_valid_space_signal("JWST Spots New Exoplanet Atmosphere"))
             orig_keys, orig_models = GEMINI_KEYS, GEMINI_MODELS
             orig_send, orig_locked, orig_exh = _send_gemini, LOCKED_COMBO, GEMINI_EXHAUSTED
             seen_prompts = []
@@ -4232,8 +4519,8 @@ def run_self_tests():
                     "hn": [],
                 }
                 script, concept, _ = build_script(_empty_history(), signals)
-                self.assertIn("TRENDING INSTAGRAM SPACE REELS", seen_prompts[0])
-                self.assertIn("TRENDING YOUTUBE SPACE VIDEOS", seen_prompts[0])
+                self.assertIn("[IG SPACE]", seen_prompts[0])
+                self.assertIn("[YT SPACE]", seen_prompts[0])
                 self.assertTrue(concept["anchor"].startswith("IG0:"))
                 self.assertIn("https://www.instagram.com/reel/demo123/", script["sources"])
             finally:
@@ -4241,36 +4528,67 @@ def run_self_tests():
                 _send_gemini, LOCKED_COMBO, GEMINI_EXHAUSTED = orig_send, orig_locked, orig_exh
 
         @unittest.skipUnless(has_ffmpeg, "ffmpeg/ffprobe not installed in this environment")
-        def test_08_audio_and_render_pipeline(self):
+        def test_08_60fps_host_lipsync_and_render_pipeline(self):
             global TTS_ENGINE
             TTS_ENGINE = _synthetic_tts
             clean, _ = check_script(_demo_script(NUM_SCENES))
             wavp, spans, voice, _ = synthesize_scene_audio(clean["scenes"], ["en-AU-WilliamMultilingualNeural"], TEMP_DIR)
             self.assertEqual(voice, "en-AU-WilliamMultilingualNeural")
             tl = build_timeline(spans)
+            lipsync = compute_lipsync_states(wavp, tl, FPS)
+            self.assertEqual(len(lipsync), tl["total_frames"])
+            # Must be strictly closed (0) during the silent end tail!
+            tail_frames = int(TAIL_SECONDS * FPS) - 4
+            self.assertTrue(all(st == 0 for st in lipsync[-tail_frames:]), "Host mouth must stay closed in end pause!")
+            # Must open during active speech!
+            self.assertGreater(sum(lipsync), FPS * 2)
+
+            host_src = resolve_host_assets([here])
+            host_assets = prepare_host_assets(host_src, TEMP_DIR) if (host_src["has_pip"] or host_src["has_finale"]) else None
+            use_finale = bool(host_assets and host_assets.get("has_finale"))
+
             scenes = clean["scenes"]
             vid_land = os.path.join(TEMP_DIR, "src_land.mp4")
             img = os.path.join(TEMP_DIR, "src.jpg")
             run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
-                     "testsrc2=s=1280x720:r=25:d=6", "-pix_fmt", "yuv420p", vid_land])
+                     "testsrc2=s=1280x720:r=30:d=6", "-pix_fmt", "yuv420p", vid_land])
             run_cmd(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i",
                      "testsrc2=s=1600x1000:d=1", "-frames:v", "1", img])
             clips = []
             for i, s in enumerate(scenes):
-                if s["media"] == "video":
+                if use_finale and i == len(scenes) - 1:
+                    clips.append({"kind": "host_finale", "id": "host_finale_bg", "w": W, "h": H})
+                elif s["media"] == "video":
                     info = probe_media(vid_land)
                     clips.append({"kind": "video", "path": vid_land, "duration": info["duration"], "w": info["width"],
                                   "h": info["height"], "id": f"t{i}"})
                 else:
                     clips.append({"kind": "image", "path": img, "w": 1600, "h": 1000, "id": f"t{i}"})
                 s["render_kind"] = clips[-1]["kind"]
-            ass = build_ass(scenes, tl, clean["on_screen_hook"], os.path.join(TEMP_DIR, "captions.ass"))
-            norm = [render_scene(i, c, scenes[i], tl["frames"][i], TEMP_DIR) for i, c in enumerate(clips)]
-            mix = mix_audio(wavp, tl["total"], os.path.join(TEMP_DIR, "mix.wav"), None)
+            ass = build_ass(
+                scenes, tl, clean["on_screen_hook"], os.path.join(TEMP_DIR, "captions.ass"),
+                has_host_pip=bool(host_assets and host_assets.get("has_pip")),
+            )
+            norm = []
+            acc_f = 0
+            for i, c in enumerate(clips):
+                pad = TRANSITION_FRAMES if i < len(clips) - 1 else 0
+                norm.append(
+                    render_scene(
+                        i, c, scenes[i], tl["frames"][i] + pad, TEMP_DIR,
+                        host_assets=host_assets, lipsync_states=lipsync, start_frame=acc_f,
+                    )
+                )
+                acc_f += tl["frames"][i]
+            mix = mix_audio(wavp, tl["total"], os.path.join(TEMP_DIR, "mix.wav"), None, sfx_times=[0.02, tl["cuts"][-2]])
             out = os.path.join(tmp, "reel_v.mp4")
-            assemble_reel(norm, mix, ass, tl, out, TEMP_DIR)
+            assemble_reel(
+                norm, mix, ass, tl, out, TEMP_DIR,
+                host_assets=host_assets, lipsync_states=lipsync, has_host_finale=use_finale,
+            )
             props = validate_output(out, tl, TEMP_DIR)
             self.assertEqual((props["width"], props["height"]), (720, 1280))
+            self.assertEqual(props["fps"], "60/1")
             self.assertEqual(props["vcodec"], "h264")
             self.assertEqual(props["acodec"], "aac")
 
