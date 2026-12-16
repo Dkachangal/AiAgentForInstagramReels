@@ -47,7 +47,8 @@
     "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
     "The Galaxy Packed With Gas That Refuses to Form Stars",
     "Completely New Structures Found at the Edge of the Solar System",
-    "The Fermi Paradox: Where Are All The Aliens?"
+    "The Fermi Paradox: Where Are All The Aliens?",
+    "What Really Caused the Giant 2026 Ozone Hole?"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -97,7 +98,8 @@
     "roman-telescope-blinking-stars-magellanic-cloud",
     "sterile-gas-rich-galaxy-mystery",
     "new-structures-solar-system-edge",
-    "fermi-paradox-alien-silence"
+    "fermi-paradox-alien-silence",
+    "2026-giant-ozone-hole-cause"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -473,7 +475,15 @@
     "pixabay_131502",
     "pixabay_185100",
     "nasa_GSFC_20171208_Archive_e000704",
-    "pixabay_213648"
+    "pixabay_213648",
+    "nasa_GSFC_20181022_ICON_m12902_Airglow",
+    "pixabay_5194",
+    "nasa_05pd1378",
+    "pixabay_228831",
+    "pixabay_200766",
+    "pixabay_11258",
+    "nasa_iss073e0776129",
+    "nasa_jscm001441_Top_20_Earth_Images_of_2020-4kMP4"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -523,7 +533,8 @@
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
     "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
   ],
   "posts": [
     {
@@ -957,6 +968,15 @@
       "anchor": "YT6: We Should Have Found Aliens By Now. Where Are They?",
       "score": 9.4,
       "ig_media_id": "18172398595485919"
+    },
+    {
+      "time": "2026-12-16T14:52:23+00:00",
+      "topic": "What Really Caused the Giant 2026 Ozone Hole?",
+      "slug": "2026-giant-ozone-hole-cause",
+      "hook": "EARTH'S SHIELD RIPPED OPEN",
+      "anchor": "YT3: What Really Caused the Giant 2026 Ozone Hole?",
+      "score": 9.1,
+      "ig_media_id": "18051640331824023"
     }
   ],
   "entries": [
@@ -2635,6 +2655,43 @@
       "permalink": "https://www.instagram.com/reel/DhAnUTaSYgF/",
       "yt_video_id": "StN9Is6EsPs",
       "yt_url": "https://www.youtube.com/shorts/StN9Is6EsPs"
+    },
+    {
+      "id": "2026-12-16T14:52:23+00:00-2026-giant-ozone-hole-cause",
+      "title": "What Really Caused the Giant 2026 Ozone Hole?",
+      "slug": "2026-giant-ozone-hole-cause",
+      "canonical_subject": "2026 antarctic ozone hole expansion",
+      "phenomenon": "Extreme atmospheric dynamics and polar stratospheric chemistry driving massive ozone layer depletion",
+      "key_entities": [
+        "Earth stratosphere",
+        "Ozone layer",
+        "Polar vortex",
+        "UV radiation"
+      ],
+      "angle": "Explaining why Earth's cosmic sunblock shield suddenly ripped open in 2026",
+      "date": "2026-12-16T14:52:23+00:00",
+      "hook": "EARTH'S SHIELD RIPPED OPEN",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
+      "anchor": "YT3: What Really Caused the Giant 2026 Ozone Hole?",
+      "score": 9.1,
+      "asset_ids": [
+        "nasa_GSFC_20181022_ICON_m12902_Airglow",
+        "pixabay_5194",
+        "nasa_05pd1378",
+        "pixabay_228831",
+        "pixabay_200766",
+        "pixabay_11258",
+        "nasa_iss073e0776129",
+        "nasa_jscm001441_Top_20_Earth_Images_of_2020-4kMP4"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=1IvwLYYoIrk"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18051640331824023",
+      "permalink": "https://www.instagram.com/reel/DhA3B75AWDd/",
+      "yt_video_id": "pjqL-VZP5kE",
+      "yt_url": "https://www.youtube.com/shorts/pjqL-VZP5kE"
     }
   ]
 }
