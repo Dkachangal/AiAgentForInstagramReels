@@ -46,7 +46,8 @@
     "Could a Spacecraft Surf Its Own Gravitational Waves?",
     "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
     "The Galaxy Packed With Gas That Refuses to Form Stars",
-    "Completely New Structures Found at the Edge of the Solar System"
+    "Completely New Structures Found at the Edge of the Solar System",
+    "The Fermi Paradox: Where Are All The Aliens?"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -95,7 +96,8 @@
     "gravitational-wave-surfing-warp-physics",
     "roman-telescope-blinking-stars-magellanic-cloud",
     "sterile-gas-rich-galaxy-mystery",
-    "new-structures-solar-system-edge"
+    "new-structures-solar-system-edge",
+    "fermi-paradox-alien-silence"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -463,7 +465,15 @@
     "pixabay_197389",
     "pixabay_127578",
     "nasa_GSFC_20171208_Archive_e001781",
-    "pixabay_230432"
+    "pixabay_230432",
+    "pixabay_109821",
+    "pixabay_179777",
+    "nasa_0700064",
+    "nasa_GSFC_20100126_Nova_m10547_SuperNova",
+    "pixabay_131502",
+    "pixabay_185100",
+    "nasa_GSFC_20171208_Archive_e000704",
+    "pixabay_213648"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -512,7 +522,8 @@
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
     "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)"
   ],
   "posts": [
     {
@@ -937,6 +948,15 @@
       "anchor": "YT4: Completely New Structures Found At The Edge of the Solar System",
       "score": 9.6,
       "ig_media_id": "18201560644400984"
+    },
+    {
+      "time": "2026-12-16T12:34:56+00:00",
+      "topic": "The Fermi Paradox: Where Are All The Aliens?",
+      "slug": "fermi-paradox-alien-silence",
+      "hook": "WHERE ARE THE ALIENS",
+      "anchor": "YT6: We Should Have Found Aliens By Now. Where Are They?",
+      "score": 9.4,
+      "ig_media_id": "18172398595485919"
     }
   ],
   "entries": [
@@ -2579,6 +2599,42 @@
       "permalink": "https://www.instagram.com/reel/DhASIY6Jy_8/",
       "yt_video_id": "E0AXAhMBKm8",
       "yt_url": "https://www.youtube.com/shorts/E0AXAhMBKm8"
+    },
+    {
+      "id": "2026-12-16T12:34:56+00:00-fermi-paradox-alien-silence",
+      "title": "The Fermi Paradox: Where Are All The Aliens?",
+      "slug": "fermi-paradox-alien-silence",
+      "canonical_subject": "fermi paradox and cosmic silence",
+      "phenomenon": "The contradiction between high estimates of extraterrestrial life probability and lack of evidence or contact",
+      "key_entities": [
+        "Milky Way Galaxy",
+        "Fermi Paradox",
+        "Great Filter hypothesis"
+      ],
+      "angle": "Explores the terrifying question of why humanity hasn't detected any alien signals in an ancient galaxy packed with Earth-like planets",
+      "date": "2026-12-16T12:34:56+00:00",
+      "hook": "WHERE ARE THE ALIENS",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
+      "anchor": "YT6: We Should Have Found Aliens By Now. Where Are They?",
+      "score": 9.4,
+      "asset_ids": [
+        "pixabay_109821",
+        "pixabay_179777",
+        "nasa_0700064",
+        "nasa_GSFC_20100126_Nova_m10547_SuperNova",
+        "pixabay_131502",
+        "pixabay_185100",
+        "nasa_GSFC_20171208_Archive_e000704",
+        "pixabay_213648"
+      ],
+      "sources": [
+        "https://www.youtube.com/shorts/knQgrKNcYYQ"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18172398595485919",
+      "permalink": "https://www.instagram.com/reel/DhAnUTaSYgF/",
+      "yt_video_id": "StN9Is6EsPs",
+      "yt_url": "https://www.youtube.com/shorts/StN9Is6EsPs"
     }
   ]
 }
