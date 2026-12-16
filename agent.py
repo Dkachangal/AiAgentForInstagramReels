@@ -140,9 +140,9 @@ GEMINI_MODELS = env_list("GEMINI_MODELS") or [
 MAX_GEMINI_ATTEMPTS = 10  # hard ceiling on total Gemini HTTP calls per run (supports uniqueness retries)
 MAX_TOPIC_RETRIES = 4     # explicit duplicate/quality retries before failing fast
 
-# ---- Video format (9:16 Shorts/Reels, 720p 60fps) ----
-W, H, FPS = 720, 1280, 60
-FIT_FG_W = 1360
+# ---- Video format (9:16 Shorts/Reels, 1080p 60fps with 720p 60fps upload fallback) ----
+W, H, FPS = 1080, 1920, 60
+FIT_FG_W = 2040
 TRANSITION_FRAMES = 9  # 0.15s @ 60fps smooth xfade transitions
 try:
     NUM_SCENES = max(6, min(12, int(env_clean("REEL_SCENES", "8") or "8")))
@@ -153,7 +153,7 @@ IMAGE_SCENES = {int(x) for x in _img_raw.split(",") if x.strip().isdigit()}
 _dropped = sorted(i for i in IMAGE_SCENES if i >= NUM_SCENES)
 IMAGE_SCENES = {i for i in IMAGE_SCENES if i < NUM_SCENES}
 
-# ---- Host Avatar Overlay (audio-RMS driven lip-sync) ----
+# ---- Host Avatar Overlay (audio-RMS driven lip-sync; mouth-only motion) ----
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 HOST_CLOSED_NOBG = env_clean("HOST_CLOSED_NOBG", "faceClosedNobg.png") or "faceClosedNobg.png"
 HOST_OPEN_NOBG = env_clean("HOST_OPEN_NOBG", "faceOpenNobg.png") or "faceOpenNobg.png"
@@ -161,9 +161,9 @@ HOST_CLOSED_BG = env_clean("HOST_CLOSED_BG", "faceClosed.png") or "faceClosed.pn
 HOST_OPEN_BG = env_clean("HOST_OPEN_BG", "faceOpen.png") or "faceOpen.png"
 ENABLE_HOST_AVATAR = env_bool("ENABLE_HOST_AVATAR", True)
 ENABLE_HOST_FINALE = env_bool("ENABLE_HOST_FINALE", True)
-HOST_PIP_SIZE = 212
-HOST_PIP_X = W - HOST_PIP_SIZE - 24
-HOST_PIP_Y = 118
+HOST_PIP_SIZE = 316
+HOST_PIP_X = W - HOST_PIP_SIZE - 36
+HOST_PIP_Y = 176
 CHANNEL_HANDLE = env_clean("CHANNEL_HANDLE", "@aether.origin") or "@aether.origin"
 
 # ---- Audio / timing ----
@@ -185,6 +185,7 @@ KEEP_TEMP = env_bool("KEEP_TEMP", False)
 
 TEMP_DIR = "temp_clips"
 FINAL_VIDEO = "final_reel.mp4"
+FINAL_VIDEO_720 = "final_reel_720p.mp4"
 PARTIAL_VIDEO = "final_reel.partial.mp4"
 MANIFEST_FILE = "run_manifest.json"
 SUMMARY_FILE = "run_summary.json"
@@ -1248,14 +1249,12 @@ def call_gemini_json(prompt):
 # 5. STORYBOARD & VIRAL INSTA / YT TREND SELECTION
 # ==========================================================================================
 ARCHETYPES = [
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+    "Myth-Breaker Hook (challenge a common belief people take for granted, break it in line 1, then unfold the wild real space truth)",
+    "Relatable What-If / Survival (put the viewer directly inside the cosmic event — what they would see, hear, or feel first-hand)",
+    "Impossible Paradox (start with two facts that sound like they cannot both be true, then connect them step by step)",
+    "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal logic and leaves viewers questioning reality)",
+    "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietly affecting Earth, our Moon, or the Sun)",
+    "Extreme Alien World (compare a bizarre real planet/moon directly to everyday life on Earth so it feels instantly relatable)",
 ]
 
 
@@ -1480,7 +1479,9 @@ def check_script(data, n_scenes=None):
 
 
 _CLICHE_HOOK_RX = re.compile(
-    r"^(did you know|kya aap jaa?nte|aaj hum baat|welcome back|have you ever wondered|in today'?s video|let'?s talk about)",
+    r"^(did you know|kya aap jaa?nte|aaj hum baat|welcome back|have you ever wondered|in today'?s video|"
+    r"let'?s talk about|scientists (just )?(found|discovered|say)|astronomers (just )?(found|discovered)|"
+    r"nasa (just )?(found|discovered)|researchers (just )?(found|discovered)|in (deep )?space\b|in the universe\b)",
     re.I,
 )
 
@@ -1523,8 +1524,8 @@ def build_script(history, signals):
     ig_txt, yt_txt, hd_txt, hn_txt = _format_compact_signals(ig_trends, yt_trends, headlines, hn)
     recent = history_digest(history)
     finale_note = (
-        f"Scene {NUM_SCENES} (purpose='host_outro') is spoken FULLSCREEN directly by the host to camera: "
-        "make it a haunting/mind-expanding takeaway or debate-sparking question that loops seamlessly into Scene 1."
+        f"Scene {NUM_SCENES} (purpose='conclusion') is spoken FULLSCREEN directly by the host to camera: "
+        "leave the viewer genuinely thinking with an unforgettable final realization/conclusion (NOT the main hook — put the biggest hook in Scene 1!)."
     )
 
     def make_prompt(rejected_list):
@@ -1536,35 +1537,38 @@ def build_script(history, signals):
                 + "\nPick a COMPLETELY DIFFERENT unused astronomy topic from the live feeds above! "
                 "NO TOPICS FROM THIS LIST OR THE COVERED LIST BELOW!"
             )
-        return f"""You are the viral showrunner & astrophysics scriptwriter for an Indian Gen-Z Astronomy Shorts/Reels channel ({NUM_SCENES} scenes, 28-36s total, 9:16 60fps).
+        return f"""You are a viral Indian Gen-Z astronomy storyteller scripting a {NUM_SCENES}-scene vertical Short/Reel (28-36s total, 9:16 60fps).
 DATE: {datetime.now(timezone.utc):%A, %d %B %Y}
 
-1. TOPIC SELECTION (STRICT ASTRONOMY / ASTROPHYSICS / SPACE SCIENCE ONLY):
-- Pick ONE mind-blowing, curiosity-triggering, 100% factually real astronomy/space topic from the live feeds below.
-- Priority: [IG SPACE] ("IG#") or [YT SPACE] ("YT#") FIRST; if none fit or all are covered, pick the single most astonishing story from [SPACE HEADLINES] ("H#") or [HN SPACE] ("HN#").
+1. TOPIC SELECTION (STRICT REAL ASTRONOMY / SPACE SCIENCE ONLY):
+- Pick ONE mind-blowing, human-relatable astronomy/space story from the live feeds below (priority: [IG SPACE] or [YT SPACE] first, else [SPACE HEADLINES] / [HN SPACE]).
 - Put exact ID ("IG0", "YT2", "H4", etc.) in "anchor". NEVER invent fake discoveries, UFO clickbait, or non-space topics.
 
-2. VIRAL CURIOSITY HOOK & STORY ARC (ZERO GENERIC INTROS):
-- Your #1 goal: stop the thumb in 1.8 seconds, teach something genuinely astonishing, and trigger saves, shares, and comments.
-- BANNED OPENINGS (NEVER USE): "Did you know", "Kya aap jaante hain", "Aaj hum baat karenge", "Space mein ek...", "Universe mein ek...", "Scientists ne discover kiya...".
-- USE HIGH-CURIOSITY HOOK PATTERNS for on_screen_hook (2-5 ALL-CAPS English words) + Scene 1:
-  * Impossible Paradox ("यह planet बर्फ से बना है, फिर भी 400 degrees पर जल रहा है।")
-  * Direct Viewer Shock ("अभी जिस तारे की रोशनी तुम देख रहे हो, वो शायद मर चुका है।")
-  * Ticking Clock / Specific Number ("अगले 100 million साल में Saturn अपनी rings हमेशा के लिए खो देगा।")
-  * Second-by-Second Survival ("अगर तुम इस moon पर उतरो, तो 2 seconds में तुम्हारा खून उबलने लगेगा।")
-- PACING ACROSS {NUM_SCENES} SCENES:
-  Scene 1=hook, Scene 2=escalation/number, Scene 3=real physics mechanism (WHY it happens), Scene 4=mid-video twist/rehook, Scene 5=real mission/telescope proof, Scene 6=mind-bending scale comparison, Scene 7=what it means for Earth/cosmos, Scene {NUM_SCENES}=host_outro.
-  {finale_note}
+2. MANDATORY CURIOSITY-CHAIN DIALOGUE FORMULA (NEVER SOUND LIKE A TEXTBOOK OR LECTURE!):
+Write like a smart friend dropping a mind-blowing secret at 2 AM — talking directly to "तुम" (you).
+NEVER dump theory first and save the interesting question for the end! Put the MOST intriguing question/doubt in SCENE 1!
+Follow this EXACT beat-by-beat curiosity chain across the {NUM_SCENES} scenes:
+- Scene 1 [hook]: Start with a simple, provocative assumption/false belief to shatter OR an everyday-relatable doubt/question people never thought of. Make them stop and think "wait, REALLY?!" in the first 2 seconds. (e.g., "तुम्हें लगता है बिजली सिर्फ ज़मीन पर गिरती है? गलत!" or "तुम अभी जिस सूरज को देख रहे हो, वो असली जगह पर है ही नहीं।")
+- Scene 2 [context]: One short, punchy context drop that flips their assumption immediately (zero heavy jargon).
+- Scene 3 [answer_q1]: Answer the first "क्यों / कैसे?" in the viewer's head — in a way that immediately sparks a NEW bigger question in their mind.
+- Scene 4 [answer_q2]: Answer THAT new question with a wilder real twist — which opens an even deeper "फिर क्या होता है?" question.
+- Scene 5 [answer_q3]: Answer that twist with real telescope/mission proof or an astonishing comparison — keeping curiosity rising.
+- Scene 6 [connect]: Connect it directly to humans, Earth, or everyday life (making them ask "क्या हमारे साथ भी ऐसा हो सकता है?").
+- Scene 7 [payoff]: Deliver the jaw-dropping real answer that ties the whole chain together.
+- Scene {NUM_SCENES} [conclusion]: {finale_note}
+
+BANNED TEXTBOOK OPENINGS (instant rejection): "Did you know", "Kya aap jaante hain", "Aaj hum baat karenge", "Scientists discovered...", "NASA found...", "Astronomers found...", "In space...", "Universe mein ek...".
 
 3. STRICT SCRIPT SPLIT (MANDATORY FOR en-AU-WilliamMultilingualNeural):
-- Every Hindi word MUST be in pure Devanagari (है, क्या, में, और, नहीं, होता, तुम्हारा)—ZERO Romanized Hindi ("hai", "kya", "mein", "aur", "nahi").
-- Every English word, number, and science term MUST be in Latin English (exoplanet, JWST, black hole, gravity, light-years, NASA, ISRO, 243 Earth days).
-- 7-11 crisp words per scene (~62-84 words total -> natural 26-35s). Spell out units ("kilometers", "percent", "degrees Celsius"). End each scene with ।, ., or ?. No ellipses (...) or em-dashes (—).
+- Every Hindi word MUST be pure Devanagari (तुम, तुम्हें, क्या, है, नहीं, लेकिन, सोचो)—ZERO Romanized Hindi ("hai", "kya", "mein", "aur", "nahi").
+- Every English word, number, and science term MUST be Latin English (planet, lightning, black hole, gravity, NASA, JWST, 8 minutes).
+- Keep every scene crisp (7-11 words per scene, ~62-84 words total -> natural 26-35s). Spell out units ("kilometers", "percent", "degrees Celsius"). End each scene with ।, ., or ?. No ellipses (...) or em-dashes (—).
 
-4. STRICT TIME-FIXED SCREEN & VISUAL MATCHING:
-- "caption_en" MUST directly mirror what is spoken in THAT exact scene (4-8 punchy English words—never generic filler).
-- Every scene MUST have a DISTINCT, CONCRETE physical "subject" and "search_queries" showing the exact thing spoken in that line (do NOT repeat identical queries on all scenes; NEVER use abstract hype words like "viral", "mystery", "shocking").
-- Every scene uses real footage/photos ("media": "video" or "image", never "diagram").
+4. STRICT SCREEN & VISUAL MATCHING:
+- "on_screen_hook" (2-5 ALL-CAPS English words) must match Scene 1's bold curiosity hook.
+- "caption_en" MUST directly mirror what is spoken in THAT exact scene (4-8 punchy English words).
+- Every scene MUST have a DISTINCT, CONCRETE physical "subject" and "search_queries" matching THAT spoken line (concrete space objects/phenomena so NASA Video Library & Pixabay find exact matches; NEVER abstract hype words like "viral", "mystery", "shocking").
+- Prefer "media": "video" (real space videos from NASA & Pixabay); use "image" only where crisp astronomy photography shines.
 
 [IG SPACE]:
 {ig_txt[:1800]}
@@ -1582,7 +1586,7 @@ DATE: {datetime.now(timezone.utc):%A, %d %B %Y}
 {recent}
 {reject_block}
 
-[ARCHETYPE ANGLE]: {archetype}
+[STORY ANGLE]: {archetype}
 
 Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
 {{
@@ -1591,21 +1595,21 @@ Return ONLY valid JSON with exactly {NUM_SCENES} scenes:
   "canonical_subject": "specific named object or phenomenon in English",
   "phenomenon": "one-line physical mechanism",
   "key_entities": ["named objects"],
-  "angle": "what makes viewers deeply curious right now",
+  "angle": "the core curiosity twist that hooks everyday viewers",
   "anchor": "IG0 or YT0 or H0",
   "score": 9.2,
   "key_facts": ["3-5 verified facts"],
   "sources": ["source URL if available"],
   "on_screen_hook": "2-5 POWERFUL ENGLISH WORDS",
-  "instagram_caption": "Roman-script Gen-Z Hinglish hook + 1 mind-blowing fact + curiosity question + 5 space hashtags",
+  "instagram_caption": "Roman-script Gen-Z Hinglish hook + curiosity twist + comment-bait question + 5 space hashtags",
   "scenes": [{{
-    "narration": "Devanagari Hindi + Latin English science terms (7-11 words)",
+    "narration": "conversational Devanagari Hindi + Latin English science terms (7-11 words)",
     "caption_en": "punchy English translation matching this exact spoken line (4-8 words)",
-    "purpose": "hook / escalation / mechanism / rehook / proof / scale / implication / host_outro",
+    "purpose": "hook / context / answer_q1 / answer_q2 / answer_q3 / connect / payoff / conclusion",
     "subject": "concrete physical visual subject for THIS scene in English",
-    "visual_concept": "what real space clip/photo illustrates THIS line",
+    "visual_concept": "real space footage/photo matching THIS spoken line",
     "visual_keywords": ["3-5 concrete English space keywords"],
-    "search_queries": ["2-3 specific English queries for NASA/Pixabay/Pexels"],
+    "search_queries": ["2-3 concrete English queries for NASA Video Library & Pixabay"],
     "media": "video"
   }}]
 }}"""
@@ -2344,19 +2348,19 @@ def _highlight_phrase(words, active_idx):
 
 
 def build_ass(scenes, timeline, hook_text, path="captions.ass", has_host_pip=False):
-    # Hook sits cleanly below the top-right host PiP (y=118..330) when host PiP is active
+    # Virtual PlayRes 720x1280 scales vector fonts identically on both 1080x1920 and 720x1280!
     hook_margin_v = 345 if has_host_pip else 185
-    header = f"""[Script Info]
+    header = """[Script Info]
 ScriptType: v4.00+
-PlayResX: {W}
-PlayResY: {H}
+PlayResX: 720
+PlayResY: 1280
 WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,DejaVu Sans,50,&H00FFFFFF,&H0038D9FF,&H00000000,&H90000000,-1,0,0,0,100,100,0.5,0,1,4.5,2,2,42,42,295,1
-Style: Hook,DejaVu Sans,58,&H0038D9FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5.5,2.5,8,42,42,{hook_margin_v},1
+Style: Hook,DejaVu Sans,58,&H0038D9FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,1,0,1,5.5,2.5,8,42,42,""" + str(hook_margin_v) + """,1
 Style: Brand,DejaVu Sans,24,&H55FFFFFF,&H55FFFFFF,&H70000000,&H00000000,-1,0,0,0,100,100,0.5,0,1,2,0,7,30,30,130,1
 Style: Label,DejaVu Sans,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,3,1,5,40,40,0,1
 
@@ -2411,11 +2415,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             labels = [screen_text(x, s.get("subject", "SPACE FACT")) for x in s["diagram"]["labels"]]
             labels = [x for x in labels if x]
             st, en = cuts[i], cuts[i + 1]
-            y0 = H * 0.535
+            y0 = 1280 * 0.535
             if labels:
                 lines.append(
                     f"Dialogue: 1,{_ass_time(st)},{_ass_time(en)},Label,,0,0,0,,"
-                    f"{{\\pos({W / 2:.0f},{y0:.0f})\\fad(150,100)}}{_wrap(_ass_escape(labels[0]), 18)}"
+                    f"{{\\pos({720 / 2:.0f},{y0:.0f})\\fad(150,100)}}{_wrap(_ass_escape(labels[0]), 18)}"
                 )
     text = header + "\n".join(lines) + "\n"
     validate_visible_text(text)
@@ -2655,6 +2659,41 @@ def _has_alias(text, aliases):
     return any(_alias_regex(_norm_text(a)).search(t) for a in aliases if a)
 
 
+def _candidate_dims(meta):
+    """Extracts (width, height) cleanly across Pixabay video/image, Pexels, and NASA metadata."""
+    w = int(meta.get("w") or 0)
+    h = int(meta.get("h") or 0)
+    if w > 0 and h > 0:
+        return w, h
+    raw = meta.get("raw") or {}
+    if not isinstance(raw, dict):
+        return 0, 0
+    if raw.get("imageWidth") and raw.get("imageHeight"):
+        return int(raw["imageWidth"]), int(raw["imageHeight"])
+    if raw.get("width") and raw.get("height"):
+        return int(raw["width"]), int(raw["height"])
+    vids = raw.get("videos")
+    if isinstance(vids, dict):
+        for q in ("large", "medium", "small", "tiny"):
+            v = vids.get(q)
+            if isinstance(v, dict) and v.get("width") and v.get("height"):
+                return int(v["width"]), int(v["height"])
+    return 0, 0
+
+
+def _orientation_bonus(meta):
+    """Strong bonus for vertical (9:16-friendly) clips/images, while still letting far superior matches win."""
+    w, h = _candidate_dims(meta)
+    if w <= 0 or h <= 0:
+        return 0.0
+    aspect = w / h
+    if aspect <= 0.85:
+        return 2.2
+    if aspect <= 1.05:
+        return 0.9
+    return 0.0
+
+
 def score_candidate(meta, terms):
     title = meta.get("title", "")
     body = " ".join([title, meta.get("description", ""), meta.get("tags", ""), meta.get("slug", "")])
@@ -2670,7 +2709,10 @@ def score_candidate(meta, terms):
         rel = related_match(meta, terms, body)
         if rel is None:
             return -5, [f"subject '{terms['subject']}' not in metadata"]
-        return rel
+        sc_r, why_r = rel
+        if sc_r > 0:
+            sc_r = round(sc_r + _orientation_bonus(meta), 2)
+        return sc_r, why_r
     other = find_entities(title) & SOLAR_BODIES
     if terms["entity"]:
         other -= {terms["entity"], ENTITY_PARENT.get(terms["entity"], "")}
@@ -2696,12 +2738,11 @@ def score_candidate(meta, terms):
     if VIDEO_GOOD.search(body):
         score += 0.6
     if meta.get("source") == "nasa":
-        score += 1.4
-    raw_h = meta.get("raw") or {}
-    if isinstance(raw_h, dict):
-        rw, rh = int(raw_h.get("width") or 0), int(raw_h.get("height") or 0)
-        if rh > rw and rw >= 720:
-            score += 0.7
+        score += 1.6 if meta.get("kind") == "video" else 1.3
+    ob = _orientation_bonus(meta)
+    if ob > 0:
+        score += ob
+        reasons.append("vertical/portrait" if ob >= 2.0 else "square")
     return round(score, 2), reasons
 
 
@@ -2709,7 +2750,7 @@ MIN_RELEVANCE = 2.8
 
 
 def _nasa_search(query, media_type):
-    r = http_get(f"{URL_NASA_API}/search", params={"q": query, "media_type": media_type, "page_size": 35}, timeout=20)
+    r = http_get(f"{URL_NASA_API}/search", params={"q": query, "media_type": media_type, "page_size": 40}, timeout=20)
     r.raise_for_status()
     return r.json().get("collection", {}).get("items", [])
 
@@ -2725,13 +2766,16 @@ def _nasa_assets(nasa_id):
 
 
 def nasa_candidates(query, kind):
-    out = []
-    try:
-        for it in _nasa_search(query, kind):
+    """Queries NASA's free Image & Video Library (no API key required); broadens video query if sparse."""
+    out, seen_ids = [], set()
+
+    def _collect(q_str):
+        for it in _nasa_search(q_str, kind):
             d = (it.get("data") or [{}])[0]
             nid = d.get("nasa_id")
-            if not nid:
+            if not nid or nid in seen_ids:
                 continue
+            seen_ids.add(nid)
             out.append({
                 "source": "nasa",
                 "id": f"nasa_{nid}",
@@ -2744,8 +2788,16 @@ def nasa_candidates(query, kind):
                 "page": f"{host('images', 'nasa', 'gov')}/details/{nid}",
                 "license": "NASA media (public domain unless noted)",
             })
+
+    try:
+        _collect(query)
+        # NASA video library often indexes under crisp 1-2 word astronomical subjects
+        if kind == "video" and len(out) < 6:
+            words = [w for w in query.split() if len(w) > 2]
+            if len(words) > 2:
+                _collect(" ".join(words[:2]))
     except Exception as e:
-        log(f"[NASA] {kind} '{query}': {redact(e)[:120]}")
+        log(f"[NASA] {kind} '{query}': {redact(e)[:100]}")
     return out
 
 
@@ -2753,10 +2805,10 @@ def nasa_resolve(c):
     hrefs = _nasa_assets(c["nasa_id"])
     if c["kind"] == "video":
         vids = [h for h in hrefs if h.lower().endswith(".mp4")]
-        order = ["~medium", "~large", "~orig", "~mobile"]
+        order = ["~large", "~medium", "~orig", "~mobile"]
     else:
         vids = [h for h in hrefs if re.search(r"\.(jpe?g|png)$", h, re.I) and "~thumb" not in h and "~small" not in h]
-        order = ["~large", "~medium", "~orig"]
+        order = ["~large", "~orig", "~medium"]
 
     def rank(h):
         hl = h.lower()
@@ -2796,15 +2848,24 @@ def pixabay_candidates(query, kind, page=1):
         return []
     extra = {"page": page} if page > 1 else {}
     if kind == "video":
-        hits = _pixabay("video", {"q": query[:100], "video_type": "all", "per_page": 30, "safesearch": "true", **extra})
+        hits = _pixabay("video", {"q": query[:100], "video_type": "all", "per_page": 35, "safesearch": "true", **extra})
     else:
+        # Prefer vertical images first for 9:16 Reels, then blend general hits if sparse
         hits = _pixabay(
             "image",
-            {"q": query[:100], "image_type": "all", "per_page": 30, "safesearch": "true", "min_width": 1000, **extra},
+            {"q": query[:100], "image_type": "all", "orientation": "vertical", "per_page": 25, "safesearch": "true", "min_height": 1000, **extra},
         )
+        if len(hits) < 10:
+            seen_h = {h.get("id") for h in hits}
+            more = _pixabay(
+                "image",
+                {"q": query[:100], "image_type": "all", "per_page": 25, "safesearch": "true", "min_width": 1000, **extra},
+            )
+            hits.extend(h for h in more if h.get("id") not in seen_h)
     out = []
     for hit in hits:
         cid = f"pixabay_{hit['id']}" if kind == "video" else f"pixabay_img_{hit['id']}"
+        w, h = _candidate_dims({"raw": hit})
         out.append({
             "source": "pixabay",
             "id": cid,
@@ -2814,6 +2875,8 @@ def pixabay_candidates(query, kind, page=1):
             "tags": str(hit.get("tags", "")),
             "slug": _slug_words(hit.get("pageURL")),
             "raw": hit,
+            "w": w,
+            "h": h,
             "page": hit.get("pageURL", ""),
             "duration": hit.get("duration", 0),
             "license": "Pixabay Content License",
@@ -2823,7 +2886,7 @@ def pixabay_candidates(query, kind, page=1):
 
 def _pick_renditions(items):
     def adequate(w, h):
-        return (w >= W and h >= H) if h > w else (w >= FIT_FG_W)
+        return (w >= W and h >= H) if h > w else (w >= min(FIT_FG_W, 1920))
 
     good = sorted([x for x in items if adequate(x[0], x[1])], key=lambda x: x[0] * x[1])
     rest = sorted([x for x in items if not adequate(x[0], x[1])], key=lambda x: -x[0] * x[1])
@@ -2848,13 +2911,24 @@ def pexels_candidates(query, kind):
                 r = http_get(
                     f"{URL_PEXELS}/videos/search",
                     headers={"Authorization": key},
-                    params={"query": query, "per_page": 20},
+                    params={"query": query, "orientation": "portrait", "per_page": 20},
                     timeout=15,
                 )
                 if r.status_code != 200:
                     log(f"[Pexels] HTTP {r.status_code}")
                     continue
-                for v in r.json().get("videos", []):
+                vids = r.json().get("videos", [])
+                if len(vids) < 6:
+                    r2 = http_get(
+                        f"{URL_PEXELS}/videos/search",
+                        headers={"Authorization": key},
+                        params={"query": query, "per_page": 15},
+                        timeout=15,
+                    )
+                    if r2.status_code == 200:
+                        seen_v = {v["id"] for v in vids}
+                        vids.extend(v for v in r2.json().get("videos", []) if v["id"] not in seen_v)
+                for v in vids:
                     out.append({
                         "source": "pexels",
                         "id": f"pexels_{v['id']}",
@@ -2864,6 +2938,8 @@ def pexels_candidates(query, kind):
                         "tags": "",
                         "slug": _slug_words(v.get("url")),
                         "raw": v,
+                        "w": int(v.get("width") or 0),
+                        "h": int(v.get("height") or 0),
                         "page": v.get("url", ""),
                         "duration": v.get("duration", 0),
                         "license": "Pexels License",
@@ -2872,7 +2948,7 @@ def pexels_candidates(query, kind):
                 r = http_get(
                     f"{URL_PEXELS}/v1/search",
                     headers={"Authorization": key},
-                    params={"query": query, "per_page": 20},
+                    params={"query": query, "orientation": "portrait", "per_page": 20},
                     timeout=15,
                 )
                 if r.status_code != 200:
@@ -2888,6 +2964,8 @@ def pexels_candidates(query, kind):
                         "tags": str(p.get("alt") or ""),
                         "slug": _slug_words(p.get("url")),
                         "raw": p,
+                        "w": int(p.get("width") or 0),
+                        "h": int(p.get("height") or 0),
                         "page": p.get("url", ""),
                         "duration": 0,
                         "license": "Pexels License",
@@ -2945,7 +3023,11 @@ def score_topical(meta, terms, rx, bonus_rx=None):
     if VIDEO_GOOD.search(body):
         score += 0.5
     if meta.get("source") == "nasa":
-        score += 1.0
+        score += 1.2 if meta.get("kind") == "video" else 1.0
+    ob = _orientation_bonus(meta)
+    if ob > 0:
+        score += ob
+        reasons.append("vertical/portrait" if ob >= 2.0 else "square")
     return round(score, 2), reasons
 
 
@@ -3196,22 +3278,25 @@ def resolve_host_assets(search_dirs=None):
 def _render_pip_badge(src_png, out_png, speaking=False):
     """
     Renders a crisp circular translucent-glass PiP avatar badge (HOST_PIP_SIZE x HOST_PIP_SIZE RGBA)
-    from a background-removed portrait PNG, with an anti-aliased Aether Gold border ring.
+    from a background-removed portrait PNG. Geometry, offset, and ring are 100% IDENTICAL between
+    closed and open states so ONLY the mouth moves (zero up/down head wobble!).
     """
     s = HOST_PIP_SIZE
     c = s / 2.0
-    r_in = c - 6.0
-    r_out = c - 2.2
-    fg_s = s - 12
-    y_off = 5 if speaking else 7  # subtle 2px upward energy lift ONLY while speaking; still on pauses
-    ring_r, ring_g, ring_b = (255, 218, 102) if speaking else (228, 182, 74)
-    bg_r, bg_g, bg_b, bg_a = (14, 22, 48, 198) if speaking else (8, 13, 30, 184)
+    ring_w = max(4.0, round(s * 0.018, 1))
+    r_out = c - 2.4
+    r_in = r_out - ring_w
+    pad = int(round(s * 0.055))
+    fg_s = s - pad * 2
+    y_off = pad  # Strictly locked identical for closed and open -> zero vertical face movement
+    ring_r, ring_g, ring_b = 236, 190, 82
+    bg_r, bg_g, bg_b, bg_a = 10, 16, 36, 192
 
     fc = (
         f"color=c=black@0.0:s={s}x{s}:d=1,format=rgba,"
         f"geq=r='{bg_r}':g='{bg_g}':b='{bg_b}':a='if(lte(hypot(X-{c},Y-{c}),{r_in}),{bg_a},0)'[disc];"
         f"[0:v]format=rgba,"
-        f"crop='min(iw,ih)*0.84':'min(iw,ih)*0.84':'(iw-ow)/2':'ih*0.055',"
+        f"crop='min(iw,ih)*0.82':'min(iw,ih)*0.82':'(iw-ow)/2':'if(gt(ih/iw,1.5),ih*0.215,ih*0.055)',"
         f"scale={fg_s}:{fg_s}:flags=lanczos[fg];"
         f"[disc][fg]overlay=x={(s - fg_s) // 2}:y={y_off}:format=auto,format=rgba,"
         f"geq="
@@ -3220,7 +3305,7 @@ def _render_pip_badge(src_png, out_png, speaking=False):
         f"b='if(between(hypot(X-{c},Y-{c}),{r_in},{r_out}),{ring_b},b(X,Y))':"
         f"a='if(lt(hypot(X-{c},Y-{c}),{r_in}),alpha(X,Y),"
         f"if(lte(hypot(X-{c},Y-{c}),{r_out}),255,"
-        f"if(lt(hypot(X-{c},Y-{c}),{r_out + 1.8}),255*(1-(hypot(X-{c},Y-{c})-{r_out})/1.8),0)))'[out]"
+        f"if(lt(hypot(X-{c},Y-{c}),{r_out + 2.0}),255*(1-(hypot(X-{c},Y-{c})-{r_out})/2.0),0)))'[out]"
     )
     run_cmd(
         ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src_png,
@@ -3231,9 +3316,10 @@ def _render_pip_badge(src_png, out_png, speaking=False):
 
 
 def _render_full_host_frame(src_png, out_png):
-    """Prepares a razor-sharp 720x1280 fullscreen observatory host PNG from faceClosed/faceOpen."""
+    """Prepares a razor-sharp WxH fullscreen observatory host PNG (exact 9:16 alignment)."""
     vf = (
-        f"scale=-2:{H}:flags=lanczos,crop={W}:{H}:(iw-{W})/2:(ih-{H})/2,"
+        f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
+        f"crop={W}:{H}:(iw-{W})/2:(ih-{H})/2,"
         f"eq=contrast=1.04:saturation=1.06,vignette=PI/6,format=rgb24"
     )
     run_cmd(
@@ -3357,7 +3443,7 @@ def render_video_scene(idx, clip, frames, out):
 
 
 def render_still_scene(idx, image_path, frames, out, w, h):
-    big_w, big_h = W * 2, H * 2
+    big_w, big_h = min(W * 2, 1620), min(H * 2, 2880)
     zin = idx % 2 == 0
     z = f"1+0.12*on/{frames}" if zin else f"1.12-0.12*on/{frames}"
     aspect = w / max(1, h)
@@ -3523,8 +3609,9 @@ def assemble_reel(
             v_cur = "[v_pip]"
             next_in += 1
 
-    # 2. Sleek 5px top retention progress bar (Aether Gold)
-    fc_parts.append(f"color=c=0xFFD24D@0.92:s={W}x5:r={FPS}:d={total + 0.5:.3f},format=rgba[pbar]")
+    # 2. Sleek top retention progress bar (Aether Gold)
+    bar_h = max(5, int(round(H * 0.0042)))
+    fc_parts.append(f"color=c=0xFFD24D@0.92:s={W}x{bar_h}:r={FPS}:d={total + 0.5:.3f},format=rgba[pbar]")
     fc_parts.append(
         f"{v_cur}[pbar]overlay=x='-W+W*min(1,t/{max(0.1, total):.4f})':y=0:shortest=1[v_bar]"
     )
@@ -3534,16 +3621,38 @@ def assemble_reel(
     fc_parts.append(f"{v_cur}{ass_filter},scale=out_range=tv,format=yuv420p[v]")
     fc_parts.append(f"[1:a]apad=whole_dur={total + AUDIO_TAIL_PAD:.6f}[a]")
 
+    maxrate = "10M" if W >= 1080 else "8M"
+    bufsize = "20M" if W >= 1080 else "16M"
     cmd.extend([
         "-filter_complex", ";".join(fc_parts),
         "-map", "[v]", "-map", "[a]",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-profile:v", "high", "-level:v", "4.2",
-        "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(FPS), "-g", str(FPS * 2), "-maxrate", "8M", "-bufsize", "16M",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-profile:v", "high", "-level:v", "4.2",
+        "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(FPS), "-g", str(FPS * 2),
+        "-maxrate", maxrate, "-bufsize", bufsize,
         "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
         "-t", f"{total + AUDIO_TAIL_PAD:.3f}", "-movflags", "+faststart", out_path,
     ])
     run_cmd(cmd, timeout=900, what="final encode")
     return out_path
+
+
+def downscale_to_720p60(src_mp4, dst_mp4):
+    """One-shot downscale from 1080p60 -> 720p60 (preserving 60fps & audio) if 1080p upload fails."""
+    cmd = [
+        "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", src_mp4,
+        "-vf", "scale=720:1280:flags=lanczos:out_range=tv,format=yuv420p",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-profile:v", "high", "-level:v", "4.2",
+        "-pix_fmt", "yuv420p", "-color_range", "tv", "-r", str(FPS), "-g", str(FPS * 2),
+        "-maxrate", "6M", "-bufsize", "12M",
+        "-c:a", "copy", "-movflags", "+faststart", dst_mp4,
+    ]
+    run_cmd(cmd, timeout=300, what="downscale 720p60")
+    return dst_mp4
+
+
+def _is_auth_error(err):
+    s = str(err).lower()
+    return any(k in s for k in ("oauth", "invalid_grant", "access token", "expired", "unauthorized", "permission", "401", "403"))
 
 
 # ==========================================================================================
@@ -4002,14 +4111,25 @@ def publish_to_youtube(video_path, script):
     return video_id, url
 
 
-def youtube_after_instagram(script, entry, history, summary):
+def youtube_after_instagram(script, entry, history, summary, video_path=None):
     if not AUTO_PUBLISH_YT or PUBLISH_BLOCKED:
         summary["youtube_status"] = "disabled"
         log("7. YouTube Shorts skipped (AUTO_PUBLISH_YT is not true).")
         return
     log("7. Publishing to YouTube Shorts...")
+    target = video_path or FINAL_VIDEO
     try:
-        video_id, url = publish_to_youtube(FINAL_VIDEO, script)
+        try:
+            video_id, url = publish_to_youtube(target, script)
+        except Exception as e1:
+            if W > 720 and target == FINAL_VIDEO and not _is_auth_error(e1):
+                log(f"[YouTube] 1080p60 upload failed ({redact(e1)[:120]}); retrying once at 720p60...")
+                if not os.path.exists(FINAL_VIDEO_720):
+                    downscale_to_720p60(FINAL_VIDEO, FINAL_VIDEO_720)
+                video_id, url = publish_to_youtube(FINAL_VIDEO_720, script)
+                summary["yt_fallback_720p"] = True
+            else:
+                raise
         summary.update(youtube_status="published", yt_video_id=video_id, yt_url=url)
         entry["yt_id"] = video_id
         save_history(history)
@@ -4068,7 +4188,7 @@ def main():
         "publish_status": "not_attempted",
         "dry_run": not AUTO_PUBLISH_IG,
     }
-    for p in (FINAL_VIDEO, PARTIAL_VIDEO):
+    for p in (FINAL_VIDEO, FINAL_VIDEO_720, PARTIAL_VIDEO):
         if os.path.exists(p):
             os.remove(p)
     shutil.rmtree(TEMP_DIR, ignore_errors=True)
@@ -4199,15 +4319,26 @@ def main():
             dup = find_duplicate(script, load_history())
             if dup:
                 raise RuntimeError(f"Final duplicate check failed before publish: clashes with {dup}")
-            log("6. Publishing to Instagram...")
+            log("6. Publishing to Instagram (1080p60; one-shot 720p60 fallback if needed)...")
             summary["publish_status"] = "attempted"
-            media_id, permalink = publish_to_instagram(FINAL_VIDEO, script["instagram_caption"])
+            upload_path = FINAL_VIDEO
+            try:
+                media_id, permalink = publish_to_instagram(upload_path, script["instagram_caption"])
+            except Exception as ig_err:
+                if W > 720 and not _is_auth_error(ig_err):
+                    log(f"[Instagram] 1080p60 upload failed ({redact(ig_err)[:140]}); downscaling once to 720p60 and retrying...")
+                    downscale_to_720p60(FINAL_VIDEO, FINAL_VIDEO_720)
+                    upload_path = FINAL_VIDEO_720
+                    summary["ig_fallback_720p"] = True
+                    media_id, permalink = publish_to_instagram(upload_path, script["instagram_caption"])
+                else:
+                    raise
             summary.update(published=True, publish_status="published", ig_media_id=media_id, permalink=permalink)
             history = load_history()
             entry = record_history(history, script, concept, archetype, asset_ids, "published", media_id, permalink)
             save_history(history)
             log("Memory saved to history.json.")
-            youtube_after_instagram(script, entry, history, summary)
+            youtube_after_instagram(script, entry, history, summary, video_path=upload_path)
         else:
             summary["publish_status"] = "dry_run"
             log("6. Dry run - nothing uploaded.")
@@ -4440,6 +4571,11 @@ def run_self_tests():
                 }
                 ranked = rank_fallback_candidates(scene, "video", set(), "scene", "bootes void galaxy")
                 self.assertTrue(len(ranked) >= 1 and ranked[0]["id"] == "pixabay_9991")
+                # Vertical clip must beat landscape clip on equal topical match
+                t_sc = scene_terms({"subject": "Jupiter", "visual_keywords": ["jupiter", "planet"], "search_queries": ["jupiter"], "visual_concept": "Jupiter planet", "caption_en": "Jupiter storm"})
+                sc_land, _ = score_candidate({"source": "pixabay", "kind": "video", "title": "Jupiter planet", "tags": "jupiter", "slug": "jupiter", "w": 1920, "h": 1080}, t_sc)
+                sc_vert, _ = score_candidate({"source": "pixabay", "kind": "video", "title": "Jupiter planet", "tags": "jupiter", "slug": "jupiter", "w": 1080, "h": 1920}, t_sc)
+                self.assertGreater(sc_vert, sc_land + 1.5)
             finally:
                 SOURCES.clear()
                 SOURCES.update(orig_sources)
@@ -4587,10 +4723,18 @@ def run_self_tests():
                 host_assets=host_assets, lipsync_states=lipsync, has_host_finale=use_finale,
             )
             props = validate_output(out, tl, TEMP_DIR)
-            self.assertEqual((props["width"], props["height"]), (720, 1280))
+            self.assertEqual((props["width"], props["height"]), (W, H))
             self.assertEqual(props["fps"], "60/1")
             self.assertEqual(props["vcodec"], "h264")
             self.assertEqual(props["acodec"], "aac")
+            # Verify one-shot 720p60 upload fallback downscaler produces valid 720x1280@60fps
+            out_720 = os.path.join(tmp, "reel_720.mp4")
+            downscale_to_720p60(out, out_720)
+            p720 = probe_streams(out_720)
+            vs720 = [s for s in p720.get("streams", []) if s.get("codec_type") == "video"][0]
+            self.assertEqual((vs720["width"], vs720["height"]), (720, 1280))
+            self.assertEqual(vs720["avg_frame_rate"], "60/1")
+            self.assertEqual(vs720["pix_fmt"], "yuv420p")
 
     os.chdir(here)
     os.chdir(tmp)
