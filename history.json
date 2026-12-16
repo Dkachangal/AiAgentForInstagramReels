@@ -1,105 +1,445 @@
 {
-  "schema_version": 3,
-  "topics": [
-    "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
-    "The Zombie Star That Exploded in 1181 and Refused to Die",
-    "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
-    "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
-    "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
-    "The Future Night Sky Where All Galaxies Disappear",
-    "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
-    "When Sunspots Collide: The Physics of Magnetic Annihilation",
-    "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
-    "Saturn Is Less Dense Than Water",
-    "NASA Just Captured the Sound of Solar Wind",
-    "What If Every Black Hole Is a New Universe?",
-    "Are There Undiscovered Elements?",
-    "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
-    "The Moon Is Shrinking and Triggering Moonquakes",
-    "First Images from NASA's Roman Space Telescope Revealed",
-    "The Deep Alien Ocean of Europa",
-    "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
-    "Proxima Centauri Terrestrial Planets Have Magnetospheres",
-    "Forget Planet 9: Simulations Point to Planet X2",
-    "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
-    "Quantum Entanglement Proved Across Cosmic Distances",
-    "How the Universe's Most Hellish Worlds Are Made",
-    "How Massive Stars Form inside Cosmic Dragon Eggs",
-    "Are There Infinite Versions of You in the Universe?",
-    "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
-    "Quantum Time Dilation Proved",
-    "JWST Discovers First Moons Outside Our Solar System",
-    "Quantum Theory Sounded Impossible Until Experiment Proved It",
-    "Rogue Moons: The Secret Habitability Frontier of Deep Space",
-    "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
-    "A Teaspoon of a Neutron Star Weighs a Billion Tons",
-    "Empty Space Behaves Like a Crystal",
-    "Rogue Planets Wandering Alone Without Any Sun",
-    "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
-    "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
-    "Hidden Black Hole Discovered in Our Cosmic Backyard",
-    "Exotic Muonic Atom Challenge to the Standard Model of Physics",
-    "Voyager 1 Responds After 4 Weeks of Radio Silence",
-    "150 Meteors Per Hour: The Geminid Meteor Shower Peaks Dec 13",
-    "Vera Rubin Observatory Begins Live Movie of the Universe",
-    "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
-    "Could a Spacecraft Surf Its Own Gravitational Waves?",
-    "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
-    "The Galaxy Packed With Gas That Refuses to Form Stars",
-    "Completely New Structures Found at the Edge of the Solar System",
-    "The Fermi Paradox: Where Are All The Aliens?",
-    "What Really Caused the Giant 2026 Ozone Hole?"
-  ],
-  "core_subjects": [
-    "bepicolombo-mercury-orbit-braking-paradox",
-    "sn-1181-zombie-star-pa30",
-    "falling-into-jupiter-atmosphere-core",
-    "dim-long-lasting-supernova",
-    "lunar-regolith-oxygen-extraction",
-    "dawn-cosmic-triangle-december-2026",
-    "cosmic-isolation-local-group",
-    "gaia-hypervelocity-stars",
-    "colliding-sunspots-solar-flares",
-    "jades-gs-z14-0-cosmic-dawn",
-    "saturn-density-lower-than-water",
-    "parker-solar-probe-sounds-of-solar-wind",
-    "black-hole-cosmology-baby-universes",
-    "undiscovered-elements-pbs-space-time",
-    "neptune-interior-mysteries",
-    "moon-shrinking-moonquakes",
-    "roman-space-telescope-first-images",
-    "europa-subsurface-ocean",
-    "stephenson-2-18-largest-star",
-    "proxima-centauri-planet-magnetospheres",
-    "planet-x2-kuiper-belt-simulation",
-    "nuclear-starship-enceladus-mission",
-    "quantum-entanglement-space",
-    "jwst-hellish-exoplanets-formation",
-    "dragon-eggs-massive-star-formation",
-    "multiverse-infinite-doppelgangers",
-    "temporary-mini-moon-qq8-drifting-away",
-    "quantum-time-dilation-proven",
-    "jwst-first-exomoon-discovery",
-    "quantum-superposition-impossible-theory-proved",
-    "rogue-moons-habitability-deep-space",
-    "claude-ai-dwarf-planet-discovery",
-    "neutron-star-extreme-density",
-    "quantum-vacuum-birefringence-crystal-space",
-    "rogue-planets-without-star",
-    "ton-618-ultramassive-black-hole",
-    "saturn-hexagon-polar-storm",
-    "cosmic-backyard-hidden-black-hole",
-    "muonic-hydrogen-proton-radius-puzzle",
-    "voyager-1-interstellar-signal-recovery",
-    "geminid-meteor-shower-phaethon",
-    "vera-rubin-observatory-universe-in-motion",
-    "ai-spots-ancient-quasars",
-    "gravitational-wave-surfing-warp-physics",
-    "roman-telescope-blinking-stars-magellanic-cloud",
-    "sterile-gas-rich-galaxy-mystery",
-    "new-structures-solar-system-edge",
-    "fermi-paradox-alien-silence",
-    "2026-giant-ozone-hole-cause"
+  "schema_version": 4,
+  "entries": [
+    {
+      "title": "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
+      "slug": "bepicolombo-mercury-orbit-braking-paradox",
+      "subject": "mercury",
+      "phenomenon": "",
+      "ig_id": "18436104331144032"
+    },
+    {
+      "title": "The Zombie Star That Exploded in 1181 and Refused to Die",
+      "slug": "sn-1181-zombie-star-pa30",
+      "subject": "1181 pa30 sn zombie",
+      "phenomenon": "",
+      "ig_id": "18136739719840220"
+    },
+    {
+      "title": "Second-by-Second: Free-Falling Into Jupiter's Liquid Metallic Core",
+      "slug": "falling-into-jupiter-atmosphere-core",
+      "subject": "jupiter atmosphere and interior",
+      "phenomenon": "extreme atmospheric pressure density gradient transforming gas to supercritical fluid and liquid metallic hydrogen",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron",
+      "ig_id": "17879981043650623"
+    },
+    {
+      "title": "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
+      "slug": "dim-long-lasting-supernova",
+      "subject": "low luminosity long duration supernova",
+      "phenomenon": "massive star explosion choked by circumstellar dust cocoon",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that de",
+      "ig_id": "18002751315020764"
+    },
+    {
+      "title": "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
+      "slug": "lunar-regolith-oxygen-extraction",
+      "subject": "lunar regolith oxygen extraction",
+      "phenomenon": "extracting elemental oxygen from molten silicate minerals using high temperature electrolysis",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a re",
+      "ig_id": "18131208856993627"
+    },
+    {
+      "title": "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
+      "slug": "dawn-cosmic-triangle-december-2026",
+      "subject": "planetary conjunction and optical alignment",
+      "phenomenon": "optical alignment of celestial bodies at vastly different light-travel distances",
+      "archetype": "Earth From Space Secrets (what satellites and astronauts see about our own plane",
+      "ig_id": "18111466829619120"
+    },
+    {
+      "title": "The Future Night Sky Where All Galaxies Disappear",
+      "slug": "cosmic-isolation-local-group",
+      "subject": "cosmic event horizon isolation",
+      "phenomenon": "accelerated expansion pushing extragalactic objects beyond observational horizons",
+      "archetype": "Dead Worlds & Deep Future (what happens to Earth, the Sun and the galaxy in the",
+      "ig_id": "17906602716673508"
+    },
+    {
+      "title": "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
+      "slug": "gaia-hypervelocity-stars",
+      "subject": "gaia star map",
+      "phenomenon": "stellar ejection by supermassive black hole",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, b",
+      "ig_id": "18058776005815430",
+      "yt_id": "ohx_yuLB9k4"
+    },
+    {
+      "title": "When Sunspots Collide: The Physics of Magnetic Annihilation",
+      "slug": "colliding-sunspots-solar-flares",
+      "subject": "sunspots",
+      "phenomenon": "magnetic reconnection triggered by colliding sunspots",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molte",
+      "ig_id": "17968674084224154",
+      "yt_id": "zu0kpaASl5E"
+    },
+    {
+      "title": "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
+      "slug": "jades-gs-z14-0-cosmic-dawn",
+      "subject": "jades-gs-z14-0",
+      "phenomenon": "rapid stellar population assembly at redshift z=14.32 defying standard cosmological timeline",
+      "archetype": "Latest Discovery Decoded (a cutting-edge finding and the implication most people",
+      "ig_id": "18199931578415117",
+      "yt_id": "TGtCSDgG8xg"
+    },
+    {
+      "title": "Saturn Is Less Dense Than Water",
+      "slug": "saturn-density-lower-than-water",
+      "subject": "saturn",
+      "phenomenon": "Saturn's average density is lower than liquid water",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-",
+      "ig_id": "18123679463050194",
+      "yt_id": "eSB_BLTcPvQ"
+    },
+    {
+      "title": "NASA Just Captured the Sound of Solar Wind",
+      "slug": "parker-solar-probe-sounds-of-solar-wind",
+      "subject": "parker solar probe solar wind plasma waves",
+      "phenomenon": "Electromagnetic field fluctuations in solar wind plasma converted into audible audio waves",
+      "archetype": "Latest Discovery Decoded (breaking space news from today and the mind-blowing im",
+      "ig_id": "17978095388979501",
+      "yt_id": "mrMBpNOzwNQ"
+    },
+    {
+      "title": "What If Every Black Hole Is a New Universe?",
+      "slug": "black-hole-cosmology-baby-universes",
+      "subject": "black hole cosmology and cosmological natural selection",
+      "phenomenon": "Gravitational collapse inside an event horizon warping spacetime to trigger a new Big Bang and baby universe expansion",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-bl",
+      "ig_id": "18086603063397473",
+      "yt_id": "bRnLWTmi5Iw"
+    },
+    {
+      "title": "Are There Undiscovered Elements?",
+      "slug": "undiscovered-elements-pbs-space-time",
+      "subject": "superheavy elements and the periodic table limit",
+      "phenomenon": "Nuclear physics limits and the hypothetical island of stability beyond known atomic numbers",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny",
+      "ig_id": "17978808048151463",
+      "yt_id": "OYUJimQ0q0Y"
+    },
+    {
+      "title": "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
+      "slug": "neptune-interior-mysteries",
+      "subject": "neptune",
+      "phenomenon": "Supersonic atmospheric winds, anomalous internal heat generation, and mantle diamond precipitation",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron",
+      "ig_id": "18022108949957827",
+      "yt_id": "7uXLWO0FDEA"
+    },
+    {
+      "title": "The Moon Is Shrinking and Triggering Moonquakes",
+      "slug": "moon-shrinking-moonquakes",
+      "subject": "moon shrinkage and lunar faults",
+      "phenomenon": "Thermal contraction of the lunar interior causing crustal faulting and shallow moonquakes",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that de",
+      "ig_id": "17932096035434151",
+      "yt_id": "WnxYz4jhnN8"
+    },
+    {
+      "title": "First Images from NASA's Roman Space Telescope Revealed",
+      "slug": "roman-space-telescope-first-images",
+      "subject": "nancy grace roman space telescope",
+      "phenomenon": "Wide-field infrared space astronomy capturing high-resolution deep space panoramas over 100 times larger than Hubble's field of view",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a re",
+      "ig_id": "18356851855255431",
+      "yt_id": "lrDxEqB2Jac"
+    },
+    {
+      "title": "The Deep Alien Ocean of Europa",
+      "slug": "europa-subsurface-ocean",
+      "subject": "europa subsurface ocean",
+      "phenomenon": "Tidal flexing from Jupiter's massive gravitational pull generates internal thermal heat, sustaining a liquid water ocean beneath a 15-mile-thick ice shell.",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, b",
+      "ig_id": "18139172548664840",
+      "yt_id": "5c5caHeRZJo"
+    },
+    {
+      "title": "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
+      "slug": "stephenson-2-18-largest-star",
+      "subject": "stephenson 2-18",
+      "phenomenon": "Extreme red supergiant star with radius over 2,150 times the Sun",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molte",
+      "ig_id": "18046669757831225",
+      "yt_id": "TvarvcHx8Io"
+    },
+    {
+      "title": "Proxima Centauri Terrestrial Planets Have Magnetospheres",
+      "slug": "proxima-centauri-planet-magnetospheres",
+      "subject": "proxima centauri b magnetosphere and space weather shielding",
+      "phenomenon": "Planetary magnetic fields shielding exoplanet atmospheres from red dwarf stellar flares",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-",
+      "ig_id": "17946777462400619",
+      "yt_id": "Aas_fVbsGhA"
+    },
+    {
+      "title": "Forget Planet 9: Simulations Point to Planet X2",
+      "slug": "planet-x2-kuiper-belt-simulation",
+      "subject": "planet x2",
+      "phenomenon": "gravitational perturbation of trans-Neptunian objects by an undiscovered Earth-sized planet",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-bl",
+      "ig_id": "18132109853488264",
+      "yt_id": "n-zmvTSdLZA"
+    },
+    {
+      "title": "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
+      "slug": "nuclear-starship-enceladus-mission",
+      "subject": "enceladus nuclear sample return mission",
+      "phenomenon": "Nuclear thermal propulsion enables high-speed round-trip sample retrieval from Saturn moon geysers",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny",
+      "ig_id": "17912152596330969",
+      "yt_id": "T6geXiR7gcM"
+    },
+    {
+      "title": "Quantum Entanglement Proved Across Cosmic Distances",
+      "slug": "quantum-entanglement-space",
+      "subject": "quantum entanglement",
+      "phenomenon": "Instantaneous correlation between quantum states of entangled particles across light-years without signal delay",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron",
+      "ig_id": "18138832042735849",
+      "yt_id": "55ONdF-9mQE"
+    },
+    {
+      "title": "How the Universe's Most Hellish Worlds Are Made",
+      "slug": "jwst-hellish-exoplanets-formation",
+      "subject": "hot jupiters and hellish exoplanet formation",
+      "phenomenon": "Gravitational scattering pushing gas giants into extreme proximity to host stars, turning heavy metals into atmospheric clouds and iron rain",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that de",
+      "ig_id": "18290394148289891",
+      "yt_id": "QADDGOfORCQ"
+    },
+    {
+      "title": "How Massive Stars Form inside Cosmic Dragon Eggs",
+      "slug": "dragon-eggs-massive-star-formation",
+      "subject": "massive star formation and magnetic fields",
+      "phenomenon": "Interstellar magnetic fields guide gas collapse into dense nurseries that channel matter into massive stars without destroying them.",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a re",
+      "ig_id": "18117470336267212",
+      "yt_id": "ELLG9_pQQ-8"
+    },
+    {
+      "title": "Are There Infinite Versions of You in the Universe?",
+      "slug": "multiverse-infinite-doppelgangers",
+      "subject": "cosmological multiverse and repeating quantum states",
+      "phenomenon": "In an infinite universe with finite particle arrangements, quantum configurations must eventually repeat, creating exact identical duplicates of observers.",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, b",
+      "ig_id": "18084437423722096",
+      "yt_id": "yh_orZ8V2Zg"
+    },
+    {
+      "title": "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
+      "slug": "temporary-mini-moon-qq8-drifting-away",
+      "subject": "asteroid qq8 (earth's temporary mini-moon)",
+      "phenomenon": "Gravitational capture and orbital escape of temporary near-Earth mini-moons",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molte",
+      "ig_id": "18121608899144867",
+      "yt_id": "BwMBamxtmlA"
+    },
+    {
+      "title": "Quantum Time Dilation Proved",
+      "slug": "quantum-time-dilation-proven",
+      "subject": "quantum time dilation and special relativity",
+      "phenomenon": "time slows down relative to an observer as speed approaches light speed or near extreme gravitational fields",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-",
+      "ig_id": "18118578755146254",
+      "yt_id": "xxObzUjKqUQ"
+    },
+    {
+      "title": "JWST Discovers First Moons Outside Our Solar System",
+      "slug": "jwst-first-exomoon-discovery",
+      "subject": "james webb space telescope candidate exomoons",
+      "phenomenon": "Infrared transit detection of potential exomoons orbiting extrasolar planets",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-bl",
+      "ig_id": "17927559522450858",
+      "yt_id": "OCfc-RAjNJo"
+    },
+    {
+      "title": "Quantum Theory Sounded Impossible Until Experiment Proved It",
+      "slug": "quantum-superposition-impossible-theory-proved",
+      "subject": "quantum superposition and wave function collapse",
+      "phenomenon": "Subatomic particles exist in multiple simultaneous states until an observation forces the wave function to collapse into a single physical reality.",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny",
+      "ig_id": "18083122463479992",
+      "yt_id": "Ze3SDU-s8g0"
+    },
+    {
+      "title": "Rogue Moons: The Secret Habitability Frontier of Deep Space",
+      "slug": "rogue-moons-habitability-deep-space",
+      "subject": "rogue interstellar moons",
+      "phenomenon": "geothermal heating maintaining liquid subsurface oceans on starless drifting moons",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron",
+      "ig_id": "18174560470484024",
+      "yt_id": "Ml4kI9TK5L0"
+    },
+    {
+      "title": "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
+      "slug": "claude-ai-dwarf-planet-discovery",
+      "subject": "ai discovering candidate dwarf planet in archival data",
+      "phenomenon": "Machine learning algorithms processing archival astronomical datasets to detect faint moving objects at the edge of the Solar System",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that de",
+      "ig_id": "18024206078736402",
+      "yt_id": "6MjNn2kAwKo"
+    },
+    {
+      "title": "A Teaspoon of a Neutron Star Weighs a Billion Tons",
+      "slug": "neutron-star-extreme-density",
+      "subject": "neutron star",
+      "phenomenon": "Extreme degenerate matter density inside collapsed stellar cores",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a re",
+      "ig_id": "18665662399019696",
+      "yt_id": "TGr0WmpiW8s"
+    },
+    {
+      "title": "Empty Space Behaves Like a Crystal",
+      "slug": "quantum-vacuum-birefringence-crystal-space",
+      "subject": "quantum vacuum birefringence",
+      "phenomenon": "Extreme magnetic fields polarize quantum vacuum fluctuations, causing empty space to refract light like a physical crystal.",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, b",
+      "ig_id": "18096430874212664",
+      "yt_id": "D1hmuoAzinQ"
+    },
+    {
+      "title": "Rogue Planets Wandering Alone Without Any Sun",
+      "slug": "rogue-planets-without-star",
+      "subject": "rogue planet",
+      "phenomenon": "Free-floating planetary-mass objects ejected from star systems",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molte",
+      "ig_id": "18155734534564025",
+      "yt_id": "LpUeHsWG4eA"
+    },
+    {
+      "title": "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
+      "slug": "ton-618-ultramassive-black-hole",
+      "subject": "ton 618",
+      "phenomenon": "Ultramassive quasar black hole with 66 billion solar masses",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-",
+      "ig_id": "17946555306382541",
+      "yt_id": "FHzi7ne8NCY"
+    },
+    {
+      "title": "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
+      "slug": "saturn-hexagon-polar-storm",
+      "subject": "hexagon storm",
+      "phenomenon": "Persistent hexagonal jet stream around Saturn's north pole",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-bl",
+      "ig_id": "18436037362146629",
+      "yt_id": "90fdQ54qOoI"
+    },
+    {
+      "title": "Hidden Black Hole Discovered in Our Cosmic Backyard",
+      "slug": "cosmic-backyard-hidden-black-hole",
+      "subject": "gaia bh1 dormant stellar-mass black hole",
+      "phenomenon": "dormant stellar mass black hole hiding undetected near Earth in binary orbit",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny",
+      "ig_id": "18082741388734900",
+      "yt_id": "NykkXEcMADg"
+    },
+    {
+      "title": "Exotic Muonic Atom Challenge to the Standard Model of Physics",
+      "slug": "muonic-hydrogen-proton-radius-puzzle",
+      "subject": "muonic hydrogen atom",
+      "phenomenon": "Replacing an electron with a heavy muon forces the particle into a ultra-tight orbit, revealing a unexpectedly smaller proton radius that challenges current fun",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron",
+      "ig_id": "18129515146699002",
+      "yt_id": "rGsOJnvTjtE"
+    },
+    {
+      "title": "Voyager 1 Responds After 4 Weeks of Radio Silence",
+      "slug": "voyager-1-interstellar-signal-recovery",
+      "subject": "voyager 1 spacecraft interstellar telemetry recovery",
+      "phenomenon": "Distant radio telemetry recovery via high-gain backup transmitters across 24 billion kilometers of interstellar space",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that de",
+      "ig_id": "18426443857158209",
+      "yt_id": "HqBwcBed5q4"
+    },
+    {
+      "title": "150 Meteors Per Hour: The Geminid Meteor Shower Peaks Dec 13",
+      "slug": "geminid-meteor-shower-phaethon",
+      "subject": "geminid meteor shower and asteroid 3200 phaethon",
+      "phenomenon": "Thermal fracturing of rocky asteroid 3200 Phaethon creating debris streams that burn up upon entering Earth's atmosphere",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a re",
+      "ig_id": "18132680569858083",
+      "yt_id": "tbI_SE-3zkU"
+    },
+    {
+      "title": "Vera Rubin Observatory Begins Live Movie of the Universe",
+      "slug": "vera-rubin-observatory-universe-in-motion",
+      "subject": "vera c. rubin observatory & legacy survey of space and time (lsst)",
+      "phenomenon": "Continuous optical imaging of the southern sky using a 3.2-gigapixel camera to construct a 10-year high-definition timelapse of cosmic motion and transient even",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, b",
+      "ig_id": "17916571806482331"
+    },
+    {
+      "title": "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
+      "slug": "ai-spots-ancient-quasars",
+      "subject": "ancient quasars",
+      "phenomenon": "artificial intelligence discovering distant supermassive black holes in deep sky surveys",
+      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molte",
+      "ig_id": "18355565788253965"
+    },
+    {
+      "title": "Could a Spacecraft Surf Its Own Gravitational Waves?",
+      "slug": "gravitational-wave-surfing-warp-physics",
+      "subject": "gravitational wave propulsion and spacetime surfing",
+      "phenomenon": "Theoretical manipulation of gravitational waves to contract and expand spacetime around a vehicle for propulsion",
+      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-",
+      "ig_id": "18224360107345528",
+      "yt_id": "1GYyb0t9-0s"
+    },
+    {
+      "title": "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
+      "slug": "roman-telescope-blinking-stars-magellanic-cloud",
+      "subject": "large magellanic cloud",
+      "phenomenon": "Gravitational microlensing and variable star brightness captured by wide-field infrared imaging",
+      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-bl",
+      "ig_id": "18119620346031566",
+      "yt_id": "rovvKB7DxUI"
+    },
+    {
+      "title": "The Galaxy Packed With Gas That Refuses to Form Stars",
+      "slug": "sterile-gas-rich-galaxy-mystery",
+      "subject": "gas-rich sterile galaxy",
+      "phenomenon": "Interstellar gas heating and shockwave turbulence preventing gravitational collapse and star ignition",
+      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny",
+      "ig_id": "18112189937255737",
+      "yt_id": "0K9bzYdP1l8"
+    },
+    {
+      "title": "Completely New Structures Found at the Edge of the Solar System",
+      "slug": "new-structures-solar-system-edge",
+      "subject": "outer solar system unknown debris ring past 50 au",
+      "phenomenon": "Unprecedented stellar occultation and space probe observations revealing dense unexpected structures of icy objects beyond the traditional Kuiper Belt boundary",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron",
+      "ig_id": "18201560644400984",
+      "yt_id": "E0AXAhMBKm8"
+    },
+    {
+      "title": "The Fermi Paradox: Where Are All The Aliens?",
+      "slug": "fermi-paradox-alien-silence",
+      "subject": "fermi paradox and cosmic silence",
+      "phenomenon": "The contradiction between high estimates of extraterrestrial life probability and lack of evidence or contact",
+      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that de",
+      "ig_id": "18172398595485919",
+      "yt_id": "StN9Is6EsPs"
+    },
+    {
+      "title": "What Really Caused the Giant 2026 Ozone Hole?",
+      "slug": "2026-giant-ozone-hole-cause",
+      "subject": "2026 antarctic ozone hole expansion",
+      "phenomenon": "Extreme atmospheric dynamics and polar stratospheric chemistry driving massive ozone layer depletion",
+      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a re",
+      "ig_id": "18051640331824023",
+      "yt_id": "pjqL-VZP5kE"
+    },
+    {
+      "title": "NASA Detects Exoplanet Oceans Using Cosmic Ocean Glint",
+      "slug": "exoplanet-ocean-glint-detection",
+      "subject": "ocean glint exoplanet detection",
+      "phenomenon": "Specular reflection of sunlight off surface liquid oceans creates distinct brightness peaks at specific planetary phases, enabling ocean detection across light-",
+      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, b",
+      "ig_id": "18025765733956095",
+      "yt_id": "96LCuETuCGs"
+    }
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -483,2215 +823,13 @@
     "pixabay_200766",
     "pixabay_11258",
     "nasa_iss073e0776129",
-    "nasa_jscm001441_Top_20_Earth_Images_of_2020-4kMP4"
-  ],
-  "archetypes": [
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Earth From Space Secrets (what satellites and astronauts see about our own planet that few people know)",
-    "Dead Worlds & Deep Future (what happens to Earth, the Sun and the galaxy in the far future, with real physics)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Latest Discovery Decoded (a cutting-edge finding and the implication most people miss)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-    "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-    "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-    "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-    "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-    "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-    "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)"
-  ],
-  "posts": [
-    {
-      "time": "2026-12-04T16:35:22+00:00",
-      "topic": "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
-      "slug": "bepicolombo-mercury-orbit-braking-paradox",
-      "hook": "THE MERCURY BRAKING PARADOX",
-      "anchor": "After More Than 8 Years and Nine Flybys, Bepi-Colombo is Orbiting Mercury",
-      "score": 8.15,
-      "ig_media_id": "18436104331144032"
-    },
-    {
-      "time": "2026-12-04T16:48:46+00:00",
-      "topic": "The Zombie Star That Exploded in 1181 and Refused to Die",
-      "slug": "sn-1181-zombie-star-pa30",
-      "hook": "THIS STAR SURVIVED EXPLODING",
-      "anchor": "A star exploded nearly 850 years ago but somehow survived",
-      "score": 8.55,
-      "ig_media_id": "18136739719840220"
-    },
-    {
-      "time": "2026-12-04T22:24:10+00:00",
-      "topic": "Second-by-Second: Free-Falling Into Jupiter's Liquid Metallic Core",
-      "slug": "falling-into-jupiter-atmosphere-core",
-      "hook": "FALLING INTO JUPITER",
-      "anchor": "evergreen",
-      "score": 8.94,
-      "ig_media_id": "17879981043650623"
-    },
-    {
-      "time": "2026-12-04T23:04:24+00:00",
-      "topic": "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
-      "slug": "dim-long-lasting-supernova",
-      "hook": "THE SMOLDERING SUPERNOVA",
-      "anchor": "A Dim, Long-Lasting Supernova That Defies Expectations",
-      "score": 7.99,
-      "ig_media_id": "18002751315020764"
-    },
-    {
-      "time": "2026-12-05T07:38:02+00:00",
-      "topic": "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
-      "slug": "lunar-regolith-oxygen-extraction",
-      "hook": "AIR FROM MOON DIRT",
-      "anchor": "Zapping Moon Dirt With Electricity Could Keep Future Astronauts Breathing",
-      "score": 8.77,
-      "ig_media_id": "18131208856993627"
-    },
-    {
-      "time": "2026-12-05T09:34:02+00:00",
-      "topic": "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
-      "slug": "dawn-cosmic-triangle-december-2026",
-      "hook": "250 LIGHT YEARS APART",
-      "anchor": "The crescent moon forms a cosmic triangle with Venus and the bright star Spica before dawn on Dec. 5",
-      "score": 8.39,
-      "ig_media_id": "18111466829619120"
-    },
-    {
-      "time": "2026-12-05T14:23:53+00:00",
-      "topic": "The Future Night Sky Where All Galaxies Disappear",
-      "slug": "cosmic-isolation-local-group",
-      "hook": "ERASED FROM COSMIC HISTORY",
-      "anchor": "evergreen",
-      "score": 7.83,
-      "ig_media_id": "17906602716673508"
-    },
-    {
-      "time": "2026-12-05T14:51:25+00:00",
-      "topic": "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
-      "slug": "gaia-hypervelocity-stars",
-      "hook": "STAR EJECTED FROM GALAXY",
-      "anchor": "Gaia's Newest Data Release Cements Its Status As A \"Discovery Machine\"",
-      "score": 8.46,
-      "ig_media_id": "18058776005815430"
-    },
-    {
-      "time": "2026-12-05T15:18:42+00:00",
-      "topic": "When Sunspots Collide: The Physics of Magnetic Annihilation",
-      "slug": "colliding-sunspots-solar-flares",
-      "hook": "DIRECT SOLAR IMPACT",
-      "anchor": "Colliding Sunspots Generate Powerful Flares",
-      "score": 8.38,
-      "ig_media_id": "17968674084224154"
-    },
-    {
-      "time": "2026-12-06T04:21:09+00:00",
-      "topic": "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
-      "slug": "jades-gs-z14-0-cosmic-dawn",
-      "hook": "IMPOSSIBLE ANCIENT GALAXY",
-      "anchor": "evergreen",
-      "score": 8.45,
-      "ig_media_id": "18199931578415117"
-    },
-    {
-      "time": "2026-12-06T11:16:51+00:00",
-      "topic": "Saturn Is Less Dense Than Water",
-      "slug": "saturn-density-lower-than-water",
-      "hook": "SATURN COULD FLOAT",
-      "anchor": "evergreen",
-      "score": 8.0,
-      "ig_media_id": "18123679463050194"
-    },
-    {
-      "time": "2026-12-06T11:56:16+00:00",
-      "topic": "NASA Just Captured the Sound of Solar Wind",
-      "slug": "parker-solar-probe-sounds-of-solar-wind",
-      "hook": "WHAT DOES THE SUN SOUND LIKE",
-      "anchor": "H0: APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
-      "score": 9.4,
-      "ig_media_id": "17978095388979501"
-    },
-    {
-      "time": "2026-12-06T12:48:28+00:00",
-      "topic": "What If Every Black Hole Is a New Universe?",
-      "slug": "black-hole-cosmology-baby-universes",
-      "hook": "BLACK HOLES ARE UNIVERSES",
-      "anchor": "YT1: What If Every Black Hole Is a New Universe?",
-      "score": 9.4,
-      "ig_media_id": "18086603063397473"
-    },
-    {
-      "time": "2026-12-06T14:55:58+00:00",
-      "topic": "Are There Undiscovered Elements?",
-      "slug": "undiscovered-elements-pbs-space-time",
-      "hook": "SECRET UNKNOWN ELEMENTS",
-      "anchor": "YT0: Are There Undiscovered Elements?",
-      "score": 9.5,
-      "ig_media_id": "17978808048151463"
-    },
-    {
-      "time": "2026-12-07T04:07:22+00:00",
-      "topic": "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
-      "slug": "neptune-interior-mysteries",
-      "hook": "NEPTUNE IS BREAKING PHYSICS",
-      "anchor": "YT5: Something Is Very Wrong Inside Neptune",
-      "score": 9.3,
-      "ig_media_id": "18022108949957827"
-    },
-    {
-      "time": "2026-12-07T09:26:41+00:00",
-      "topic": "The Moon Is Shrinking and Triggering Moonquakes",
-      "slug": "moon-shrinking-moonquakes",
-      "hook": "THE MOON IS SHRINKING",
-      "anchor": "YT6: The Moon Is Shrinking",
-      "score": 9.2,
-      "ig_media_id": "17932096035434151"
-    },
-    {
-      "time": "2026-12-07T12:33:31+00:00",
-      "topic": "First Images from NASA's Roman Space Telescope Revealed",
-      "slug": "roman-space-telescope-first-images",
-      "hook": "100X WIDER THAN HUBBLE",
-      "anchor": "YT1: First Images from NASA's Nancy Grace Roman Space Telescope (Official NASA Broadcast)",
-      "score": 9.5,
-      "ig_media_id": "18356851855255431"
-    },
-    {
-      "time": "2026-12-07T14:48:18+00:00",
-      "topic": "The Deep Alien Ocean of Europa",
-      "slug": "europa-subsurface-ocean",
-      "hook": "OCEAN UNDER ALIEN ICE",
-      "anchor": "YT0: The Europa Concept (Full Documentary)",
-      "score": 9.3,
-      "ig_media_id": "18139172548664840"
-    },
-    {
-      "time": "2026-12-07T16:42:29+00:00",
-      "topic": "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
-      "slug": "stephenson-2-18-largest-star",
-      "hook": "OUR SUN LOOKS LIKE DUST BESIDE",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "ig_media_id": "18046669757831225"
-    },
-    {
-      "time": "2026-12-08T04:03:34+00:00",
-      "topic": "Proxima Centauri Terrestrial Planets Have Magnetospheres",
-      "slug": "proxima-centauri-planet-magnetospheres",
-      "hook": "NEAREST ALIEN PLANET HAS SHIELD",
-      "anchor": "YT9: Wow! Proxima Centauri Terrestrial Planets Have Magnetospheres!",
-      "score": 9.3,
-      "ig_media_id": "17946777462400619"
-    },
-    {
-      "time": "2026-12-08T09:27:24+00:00",
-      "topic": "Forget Planet 9: Simulations Point to Planet X2",
-      "slug": "planet-x2-kuiper-belt-simulation",
-      "hook": "PLANET 9 WAS WRONG",
-      "anchor": "YT11: Forget Planet 9, Simulations Now Point to a Smaller Planet X2",
-      "score": 9.3,
-      "ig_media_id": "18132109853488264"
-    },
-    {
-      "time": "2026-12-08T12:34:37+00:00",
-      "topic": "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
-      "slug": "nuclear-starship-enceladus-mission",
-      "hook": "NUCLEAR STARSHIP TO ENCELADUS",
-      "anchor": "H14: A Nuclear-Powered Starship Mission Could Bring Back Pieces of Enceladus in Under 20 Years",
-      "score": 9.2,
-      "ig_media_id": "17912152596330969"
-    },
-    {
-      "time": "2026-12-08T14:48:01+00:00",
-      "topic": "Quantum Entanglement Proved Across Cosmic Distances",
-      "slug": "quantum-entanglement-space",
-      "hook": "PHYSICS JUST BROKE AGAIN",
-      "anchor": "YT7: This Quantum Theory Sounded Impossible. We Just Proved It.",
-      "score": 9.4,
-      "ig_media_id": "18138832042735849"
-    },
-    {
-      "time": "2026-12-08T16:39:03+00:00",
-      "topic": "How the Universe's Most Hellish Worlds Are Made",
-      "slug": "jwst-hellish-exoplanets-formation",
-      "hook": "HOW HELL PLANETS FORM",
-      "anchor": "H9: James Webb Space Telescope reveals how the universe's most hellish worlds are made",
-      "score": 9.4,
-      "ig_media_id": "18290394148289891"
-    },
-    {
-      "time": "2026-12-09T04:03:53+00:00",
-      "topic": "How Massive Stars Form inside Cosmic Dragon Eggs",
-      "slug": "dragon-eggs-massive-star-formation",
-      "hook": "STARS BORN IN DRAGON EGGS",
-      "anchor": "YT6: Magnetic Fields and Dragon Eggs: How Massive Stars Actually Form",
-      "score": 9.2,
-      "ig_media_id": "18117470336267212"
-    },
-    {
-      "time": "2026-12-09T09:27:06+00:00",
-      "topic": "Are There Infinite Versions of You in the Universe?",
-      "slug": "multiverse-infinite-doppelgangers",
-      "hook": "INFINITE COPIES OF YOU",
-      "anchor": "YT9: Are There Infinite Versions of You?",
-      "score": 9.6,
-      "ig_media_id": "18084437423722096"
-    },
-    {
-      "time": "2026-12-09T12:34:08+00:00",
-      "topic": "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
-      "slug": "temporary-mini-moon-qq8-drifting-away",
-      "hook": "EARTH IS LOSING A MOON",
-      "anchor": "H11: Earth's 'temporary moon' QQ8 drifts away from our planet into deep space",
-      "score": 9.2,
-      "ig_media_id": "18121608899144867"
-    },
-    {
-      "time": "2026-12-09T14:50:14+00:00",
-      "topic": "Quantum Time Dilation Proved",
-      "slug": "quantum-time-dilation-proven",
-      "hook": "TIME STOPS AT LIGHT SPEED",
-      "anchor": "YT4: This Quantum Theory Sounded Impossible. We Just Proved It.",
-      "score": 9.4,
-      "ig_media_id": "18118578755146254"
-    },
-    {
-      "time": "2026-12-09T16:43:13+00:00",
-      "topic": "JWST Discovers First Moons Outside Our Solar System",
-      "slug": "jwst-first-exomoon-discovery",
-      "hook": "FIRST ALIEN MOONS DISCOVERED",
-      "anchor": "H7: The James Webb Space Telescope may have just discovered the 1st-known moons outside of our solar system",
-      "score": 9.5,
-      "ig_media_id": "17927559522450858"
-    },
-    {
-      "time": "2026-12-10T04:05:01+00:00",
-      "topic": "Quantum Theory Sounded Impossible Until Experiment Proved It",
-      "slug": "quantum-superposition-impossible-theory-proved",
-      "hook": "QUANTUM PHYSICS IS BROKEN",
-      "anchor": "YT2: This Quantum Theory Sounded Impossible. We Just Proved It.",
-      "score": 9.4,
-      "ig_media_id": "18083122463479992"
-    },
-    {
-      "time": "2026-12-10T09:26:42+00:00",
-      "topic": "Rogue Moons: The Secret Habitability Frontier of Deep Space",
-      "slug": "rogue-moons-habitability-deep-space",
-      "hook": "LIFE ON STARLESS MOONS",
-      "anchor": "H18: Rogue Moons: The Next Frontier of Habitability?",
-      "score": 9.3,
-      "ig_media_id": "18174560470484024"
-    },
-    {
-      "time": "2026-12-10T12:33:46+00:00",
-      "topic": "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
-      "slug": "claude-ai-dwarf-planet-discovery",
-      "hook": "AI FOUND NEW PLANET",
-      "anchor": "H7: Claude AI discovered a possible dwarf planet hiding in public data in just 5 hours",
-      "score": 9.4,
-      "ig_media_id": "18024206078736402"
-    },
-    {
-      "time": "2026-12-10T14:50:57+00:00",
-      "topic": "A Teaspoon of a Neutron Star Weighs a Billion Tons",
-      "slug": "neutron-star-extreme-density",
-      "hook": "ONE TEASPOON WEIGHS A BILLION TONS",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "ig_media_id": "18665662399019696"
-    },
-    {
-      "time": "2026-12-10T18:00:55+00:00",
-      "topic": "Empty Space Behaves Like a Crystal",
-      "slug": "quantum-vacuum-birefringence-crystal-space",
-      "hook": "EMPTY SPACE IS A CRYSTAL",
-      "anchor": "YT2: We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
-      "score": 9.4,
-      "ig_media_id": "18096430874212664"
-    },
-    {
-      "time": "2026-12-11T04:04:49+00:00",
-      "topic": "Rogue Planets Wandering Alone Without Any Sun",
-      "slug": "rogue-planets-without-star",
-      "hook": "BILLIONS OF PLANETS HAVE NO SUN",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "ig_media_id": "18155734534564025"
-    },
-    {
-      "time": "2026-12-11T09:28:34+00:00",
-      "topic": "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
-      "slug": "ton-618-ultramassive-black-hole",
-      "hook": "LARGER THAN OUR ENTIRE SOLAR SYSTEM",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "ig_media_id": "17946555306382541"
-    },
-    {
-      "time": "2026-12-11T12:37:30+00:00",
-      "topic": "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
-      "slug": "saturn-hexagon-polar-storm",
-      "hook": "A GIANT SIX-SIDED STORM ON SATURN",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "ig_media_id": "18436037362146629"
-    },
-    {
-      "time": "2026-12-11T19:46:13+00:00",
-      "topic": "Hidden Black Hole Discovered in Our Cosmic Backyard",
-      "slug": "cosmic-backyard-hidden-black-hole",
-      "hook": "BLACK HOLE IN OUR BACKYARD",
-      "anchor": "YT0: How Did We Miss This Black Hole in Our Cosmic Backyard?",
-      "score": 9.3,
-      "ig_media_id": "18082741388734900"
-    },
-    {
-      "time": "2026-12-11T19:52:01+00:00",
-      "topic": "Exotic Muonic Atom Challenge to the Standard Model of Physics",
-      "slug": "muonic-hydrogen-proton-radius-puzzle",
-      "hook": "THIS ATOM CRASHED PHYSICS",
-      "anchor": "YT3: This Atom Is About To Change Our Understanding of Physics",
-      "score": 9.3,
-      "ig_media_id": "18129515146699002"
-    },
-    {
-      "time": "2026-12-12T09:26:43+00:00",
-      "topic": "Voyager 1 Responds After 4 Weeks of Radio Silence",
-      "slug": "voyager-1-interstellar-signal-recovery",
-      "hook": "VOYAGER 1 WOKE UP",
-      "anchor": "H12: NASA's Voyager 1 probe phones home from interstellar space after 4 weeks of silence",
-      "score": 9.6,
-      "ig_media_id": "18426443857158209"
-    },
-    {
-      "time": "2026-12-12T12:34:21+00:00",
-      "topic": "150 Meteors Per Hour: The Geminid Meteor Shower Peaks Dec 13",
-      "slug": "geminid-meteor-shower-phaethon",
-      "hook": "150 METEORS PER HOUR",
-      "anchor": "H7: The Geminid meteor shower peaks Dec. 13-14 with up to 150 meteors per hour: Here's how to see it",
-      "score": 9.6,
-      "ig_media_id": "18132680569858083"
-    },
-    {
-      "time": "2026-12-12T16:41:13+00:00",
-      "topic": "Vera Rubin Observatory Begins Live Movie of the Universe",
-      "slug": "vera-rubin-observatory-universe-in-motion",
-      "hook": "WE ARE FILMING THE UNIVERSE",
-      "anchor": "H9: Watch an exclusive clip from NOVA's new Vera C. Rubin Telescope special, 'Universe in Motion' (video)",
-      "score": 9.3,
-      "ig_media_id": "17916571806482331"
-    },
-    {
-      "time": "2026-12-13T16:27:59+00:00",
-      "topic": "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
-      "slug": "ai-spots-ancient-quasars",
-      "hook": "AI FOUND ANCIENT QUASARS",
-      "anchor": "H15: AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
-      "score": 9.4,
-      "ig_media_id": "18355565788253965"
-    },
-    {
-      "time": "2026-12-13T18:26:01+00:00",
-      "topic": "Could a Spacecraft Surf Its Own Gravitational Waves?",
-      "slug": "gravitational-wave-surfing-warp-physics",
-      "hook": "SURFING GRAVITATIONAL WAVES",
-      "anchor": "H14: Could a Spacecraft Surf Its Own Gravitational Waves?",
-      "score": 9.2,
-      "ig_media_id": "18224360107345528"
-    },
-    {
-      "time": "2026-12-14T12:36:22+00:00",
-      "topic": "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
-      "slug": "roman-telescope-blinking-stars-magellanic-cloud",
-      "hook": "STARS ARE BLINKING",
-      "anchor": "YT11: First Mind-Blowing Images from Roman Space Telescope",
-      "score": 9.5,
-      "ig_media_id": "18119620346031566"
-    },
-    {
-      "time": "2026-12-15T09:27:59+00:00",
-      "topic": "The Galaxy Packed With Gas That Refuses to Form Stars",
-      "slug": "sterile-gas-rich-galaxy-mystery",
-      "hook": "A GALAXY WITH NO STARS",
-      "anchor": "H21: This galaxy has lots of gas but refuses to form stars",
-      "score": 9.4,
-      "ig_media_id": "18112189937255737"
-    },
-    {
-      "time": "2026-12-16T09:29:52+00:00",
-      "topic": "Completely New Structures Found at the Edge of the Solar System",
-      "slug": "new-structures-solar-system-edge",
-      "hook": "NEW SOLAR SYSTEM EDGE DISCOVERY",
-      "anchor": "YT4: Completely New Structures Found At The Edge of the Solar System",
-      "score": 9.6,
-      "ig_media_id": "18201560644400984"
-    },
-    {
-      "time": "2026-12-16T12:34:56+00:00",
-      "topic": "The Fermi Paradox: Where Are All The Aliens?",
-      "slug": "fermi-paradox-alien-silence",
-      "hook": "WHERE ARE THE ALIENS",
-      "anchor": "YT6: We Should Have Found Aliens By Now. Where Are They?",
-      "score": 9.4,
-      "ig_media_id": "18172398595485919"
-    },
-    {
-      "time": "2026-12-16T14:52:23+00:00",
-      "topic": "What Really Caused the Giant 2026 Ozone Hole?",
-      "slug": "2026-giant-ozone-hole-cause",
-      "hook": "EARTH'S SHIELD RIPPED OPEN",
-      "anchor": "YT3: What Really Caused the Giant 2026 Ozone Hole?",
-      "score": 9.1,
-      "ig_media_id": "18051640331824023"
-    }
-  ],
-  "entries": [
-    {
-      "id": "legacy-post-0",
-      "title": "Why It Took 8 Years to Stop at Mercury (BepiColombo Just Made It)",
-      "slug": "bepicolombo-mercury-orbit-braking-paradox",
-      "canonical_subject": "mercury",
-      "phenomenon": "",
-      "key_entities": [
-        "mercury"
-      ],
-      "angle": "",
-      "date": "2026-12-04T16:35:22+00:00",
-      "hook": "THE MERCURY BRAKING PARADOX",
-      "asset_ids": [],
-      "publish_status": "published",
-      "ig_media_id": "18436104331144032",
-      "legacy": true
-    },
-    {
-      "id": "legacy-post-1",
-      "title": "The Zombie Star That Exploded in 1181 and Refused to Die",
-      "slug": "sn-1181-zombie-star-pa30",
-      "canonical_subject": "1181 pa30 sn zombie",
-      "phenomenon": "",
-      "key_entities": [],
-      "angle": "",
-      "date": "2026-12-04T16:48:46+00:00",
-      "hook": "THIS STAR SURVIVED EXPLODING",
-      "asset_ids": [],
-      "publish_status": "published",
-      "ig_media_id": "18136739719840220",
-      "legacy": true
-    },
-    {
-      "id": "2026-12-04T22:24:10+00:00-falling-into-jupiter-atmosphere-core",
-      "title": "Second-by-Second: Free-Falling Into Jupiter's Liquid Metallic Core",
-      "slug": "falling-into-jupiter-atmosphere-core",
-      "canonical_subject": "jupiter atmosphere and interior",
-      "phenomenon": "extreme atmospheric pressure density gradient transforming gas to supercritical fluid and liquid metallic hydrogen",
-      "key_entities": [
-        "Jupiter",
-        "supercritical fluid hydrogen",
-        "liquid metallic hydrogen",
-        "NASA Juno Mission"
-      ],
-      "angle": "Jupiter has no solid surface to crash on—you don't hit ground, you get squeezed into microscopic dust while floating inside glowing liquid metal.",
-      "date": "2026-12-04T22:24:10+00:00",
-      "hook": "FALLING INTO JUPITER",
-      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-      "anchor": "evergreen",
-      "score": 8.94,
-      "asset_ids": [
-        "nasa_GSFC_20190808_HST_m13279_Jupiter",
-        "nasa_GSFC_20130314_Jupiter_m11204_HotSpots",
-        "nasa_PIA21981",
-        "pixabay_img_8699179",
-        "pixabay_12"
-      ],
-      "sources": [
-        "https://www.nasa.gov/mission_pages/juno/main/index.html",
-        "https://journals.aps.org/prl/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17879981043650623",
-      "permalink": "https://www.instagram.com/reel/DgixM7QxH7d/"
-    },
-    {
-      "id": "2026-12-04T23:04:24+00:00-dim-long-lasting-supernova",
-      "title": "The Supernova That Smoldered: A Dying Star That Refused to Explode Fast",
-      "slug": "dim-long-lasting-supernova",
-      "canonical_subject": "low luminosity long duration supernova",
-      "phenomenon": "massive star explosion choked by circumstellar dust cocoon",
-      "key_entities": [
-        "Zwicky Transient Facility",
-        "Pan-STARRS",
-        " circumstellar shell"
-      ],
-      "angle": "Subverts expectations of what a supernova 'should' look like by showing a slow-motion dim stellar death.",
-      "date": "2026-12-04T23:04:24+00:00",
-      "hook": "THE SMOLDERING SUPERNOVA",
-      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-      "anchor": "A Dim, Long-Lasting Supernova That Defies Expectations",
-      "score": 7.99,
-      "asset_ids": [
-        "pixabay_92334",
-        "pixabay_img_7651376",
-        "pixabay_img_581299"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/a-dim-long-lasting-supernova-that-defies-expectations"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18002751315020764",
-      "permalink": "https://www.instagram.com/reel/Dgi1zq7te2A/"
-    },
-    {
-      "id": "2026-12-05T07:38:02+00:00-lunar-regolith-oxygen-extraction",
-      "title": "How NASA Will Zap Lunar Dirt to Make Breathable Air on the Moon",
-      "slug": "lunar-regolith-oxygen-extraction",
-      "canonical_subject": "lunar regolith oxygen extraction",
-      "phenomenon": "extracting elemental oxygen from molten silicate minerals using high temperature electrolysis",
-      "key_entities": [
-        "NASA",
-        "Lunar regolith",
-        "Molten regolith electrolysis"
-      ],
-      "angle": "The mind-blowing realization that almost half of moon dust is solid oxygen waiting to be melted and breathed.",
-      "date": "2026-12-05T07:38:02+00:00",
-      "hook": "AIR FROM MOON DIRT",
-      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-      "anchor": "Zapping Moon Dirt With Electricity Could Keep Future Astronauts Breathing",
-      "score": 8.77,
-      "asset_ids": [
-        "nasa_ARC-20191025-AAV3233-VIPERShareable-NASAWeb",
-        "pixabay_2144",
-        "nasa_art002e019914",
-        "pixabay_92481",
-        "nasa_GSFC_20140717_LROC_m11612_Lunar_Pit",
-        "nasa_jsc2023m000124_Extracting Oxygen from Lunar Regolith",
-        "pixabay_img_11014",
-        "pixabay_6435"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/zapping-moon-dirt-with-electricity-could-keep-future-astronauts-breathing"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18131208856993627",
-      "permalink": "https://www.instagram.com/reel/DgjwlwevN17/"
-    },
-    {
-      "id": "2026-12-05T09:34:02+00:00-dawn-cosmic-triangle-december-2026",
-      "title": "The Dawn Triangle: Why Venus, the Moon, and Spica Line Up Today",
-      "slug": "dawn-cosmic-triangle-december-2026",
-      "canonical_subject": "planetary conjunction and optical alignment",
-      "phenomenon": "optical alignment of celestial bodies at vastly different light-travel distances",
-      "key_entities": [
-        "Moon",
-        "Venus",
-        "Spica"
-      ],
-      "angle": "Immediate visual trigger showing viewers how to step outside before dawn today and witness a 3D perspective trick spanning 250 light-years.",
-      "date": "2026-12-05T09:34:02+00:00",
-      "hook": "250 LIGHT YEARS APART",
-      "archetype": "Earth From Space Secrets (what satellites and astronauts see about our own planet that few people know)",
-      "anchor": "The crescent moon forms a cosmic triangle with Venus and the bright star Spica before dawn on Dec. 5",
-      "score": 8.39,
-      "asset_ids": [
-        "nasa_JPL-20260430-WHATSUf-0001-Whats_Up_May_2026",
-        "pixabay_110723",
-        "pixabay_img_4900302",
-        "nasa_JPL-20241230-WHATSUf-0001-Whats_Up_January_2025cc",
-        "pixabay_18492",
-        "pixabay_32975",
-        "pixabay_img_9992474",
-        "pixabay_322964"
-      ],
-      "sources": [
-        "https://www.space.com/stargazing/the-crescent-moon-forms-a-cosmic-triangle-with-venus-and-the-bright-star-spica-before-dawn-on-dec-5"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18111466829619120",
-      "permalink": "https://www.instagram.com/reel/Dgj93N1KTNr/"
-    },
-    {
-      "id": "2026-12-05T14:23:53+00:00-cosmic-isolation-local-group",
-      "title": "The Future Night Sky Where All Galaxies Disappear",
-      "slug": "cosmic-isolation-local-group",
-      "canonical_subject": "cosmic event horizon isolation",
-      "phenomenon": "accelerated expansion pushing extragalactic objects beyond observational horizons",
-      "key_entities": [
-        "Milky Way",
-        "Andromeda",
-        "Milkomeda",
-        "Dark Energy",
-        "Cosmic Event Horizon",
-        "Cosmic Microwave Background"
-      ],
-      "angle": "Philosophical existential dread combined with real cosmological expansion physics.",
-      "date": "2026-12-05T14:23:53+00:00",
-      "hook": "ERASED FROM COSMIC HISTORY",
-      "archetype": "Dead Worlds & Deep Future (what happens to Earth, the Sun and the galaxy in the far future, with real physics)",
-      "anchor": "evergreen",
-      "score": 7.83,
-      "asset_ids": [
-        "pixabay_11",
-        "pixabay_131925",
-        "nasa_GSFC_20171208_Archive_e000254",
-        "pixabay_305853",
-        "pixabay_44690",
-        "pixabay_15297",
-        "nasa_PIA17449",
-        "pixabay_10339"
-      ],
-      "sources": [
-        "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.65.063509",
-        "https://arxiv.org/abs/0704.0221"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17906602716673508",
-      "permalink": "https://www.instagram.com/reel/DgkfCDASMJo/"
-    },
-    {
-      "id": "2026-12-05T14:51:25+00:00-gaia-hypervelocity-stars",
-      "title": "Gaia's Map Revealed Hypervelocity Stars Escaping the Milky Way",
-      "slug": "gaia-hypervelocity-stars",
-      "canonical_subject": "gaia star map",
-      "phenomenon": "stellar ejection by supermassive black hole",
-      "key_entities": [
-        "Sagittarius A*",
-        "Gaia Space Telescope",
-        "Hypervelocity Stars",
-        "Milky Way Galaxy"
-      ],
-      "angle": "The tragic cosmic horror of rogue stars kicked out of our galaxy forever, drifting into eternal darkness.",
-      "date": "2026-12-05T14:51:25+00:00",
-      "hook": "STAR EJECTED FROM GALAXY",
-      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-      "anchor": "Gaia's Newest Data Release Cements Its Status As A \"Discovery Machine\"",
-      "score": 8.46,
-      "asset_ids": [
-        "nasa_What is a Black Hole",
-        "pixabay_74933",
-        "pixabay_img_67718",
-        "pixabay_150865",
-        "pixabay_33770",
-        "pixabay_189437",
-        "pixabay_img_10528056",
-        "pixabay_15299"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/gaias-newest-data-release-cements-its-status-as-a-discovery-machine"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18058776005815430",
-      "permalink": "https://www.instagram.com/reel/DgkiMbNA9_w/",
-      "yt_video_id": "ohx_yuLB9k4",
-      "yt_url": "https://www.youtube.com/shorts/ohx_yuLB9k4"
-    },
-    {
-      "id": "2026-12-05T15:18:42+00:00-colliding-sunspots-solar-flares",
-      "title": "When Sunspots Collide: The Physics of Magnetic Annihilation",
-      "slug": "colliding-sunspots-solar-flares",
-      "canonical_subject": "sunspots",
-      "phenomenon": "magnetic reconnection triggered by colliding sunspots",
-      "key_entities": [
-        "sunspots",
-        "magnetic reconnection",
-        "solar flare",
-        "Earth magnetosphere"
-      ],
-      "angle": "Visualizing the violent collision of two Earth-sized sunspots triggering hyper-flares.",
-      "date": "2026-12-05T15:18:42+00:00",
-      "hook": "DIRECT SOLAR IMPACT",
-      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-      "anchor": "Colliding Sunspots Generate Powerful Flares",
-      "score": 8.38,
-      "asset_ids": [
-        "nasa_JPL-20241121-SUNRSEf-0001-SunRISE_Monitoring_Solar_Radiation_Storms_From_Space",
-        "pixabay_10859",
-        "pixabay_img_312777",
-        "pixabay_13495",
-        "pixabay_8579",
-        "nasa_GSFC_20120307_SDO_m10925_Flare",
-        "nasa_01pp1018",
-        "nasa_GSFC_20181210_BlackMarble_m12616_PuertoRico"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/colliding-sunspots-generate-powerful-flares",
-        "https://sdo.gsfc.nasa.gov/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17968674084224154",
-      "permalink": "https://www.instagram.com/reel/DgklUMnTfQg/",
-      "yt_video_id": "zu0kpaASl5E",
-      "yt_url": "https://www.youtube.com/shorts/zu0kpaASl5E"
-    },
-    {
-      "id": "2026-12-06T04:21:09+00:00-jades-gs-z14-0-cosmic-dawn",
-      "title": "JADES-GS-z14-0: The Galaxy That Existed When Universe Was Only 290 Million Years Old",
-      "slug": "jades-gs-z14-0-cosmic-dawn",
-      "canonical_subject": "jades-gs-z14-0",
-      "phenomenon": "rapid stellar population assembly at redshift z=14.32 defying standard cosmological timeline",
-      "key_entities": [
-        "JADES-GS-z14-0",
-        "James Webb Space Telescope",
-        "JADES Survey"
-      ],
-      "angle": "Rewrites the cosmic clock: the early universe was crammed with massive bright galaxies when textbooks said it should be dark.",
-      "date": "2026-12-06T04:21:09+00:00",
-      "hook": "IMPOSSIBLE ANCIENT GALAXY",
-      "archetype": "Latest Discovery Decoded (a cutting-edge finding and the implication most people miss)",
-      "anchor": "evergreen",
-      "score": 8.45,
-      "asset_ids": [
-        "pixabay_326556",
-        "nasa_GSFC_20080822_HST_m10233_WFC2_Fixture",
-        "pixabay_14",
-        "pixabay_10186",
-        "pixabay_121186",
-        "pixabay_37440",
-        "nasa_PIA05517",
-        "pixabay_27391"
-      ],
-      "sources": [
-        "https://webbtelescope.org/contents/news-releases/2024/news-2024-126",
-        "https://www.nature.com/articles/s41586-024-07862-5"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18199931578415117",
-      "permalink": "https://www.instagram.com/reel/Dgl-39-Jide/",
-      "yt_video_id": "TGtCSDgG8xg",
-      "yt_url": "https://www.youtube.com/shorts/TGtCSDgG8xg"
-    },
-    {
-      "id": "2026-12-06T11:16:51+00:00-saturn-density-lower-than-water",
-      "title": "Saturn Is Less Dense Than Water",
-      "slug": "saturn-density-lower-than-water",
-      "canonical_subject": "saturn",
-      "phenomenon": "Saturn's average density is lower than liquid water",
-      "key_entities": [
-        "Saturn"
-      ],
-      "angle": "A counterintuitive fact from planetary science",
-      "date": "2026-12-06T11:16:51+00:00",
-      "hook": "SATURN COULD FLOAT",
-      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-      "anchor": "evergreen",
-      "score": 8.0,
-      "asset_ids": [
-        "nasa_PIA21052",
-        "nasa_PIA12557"
-      ],
-      "sources": [
-        "https://science.nasa.gov/saturn/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18123679463050194",
-      "permalink": "https://www.instagram.com/reel/Dgmubrpoufv/",
-      "yt_video_id": "eSB_BLTcPvQ",
-      "yt_url": "https://www.youtube.com/shorts/eSB_BLTcPvQ"
-    },
-    {
-      "id": "2026-12-06T11:56:16+00:00-parker-solar-probe-sounds-of-solar-wind",
-      "title": "NASA Just Captured the Sound of Solar Wind",
-      "slug": "parker-solar-probe-sounds-of-solar-wind",
-      "canonical_subject": "parker solar probe solar wind plasma waves",
-      "phenomenon": "Electromagnetic field fluctuations in solar wind plasma converted into audible audio waves",
-      "key_entities": [
-        "Parker Solar Probe",
-        "NASA",
-        "Sun",
-        "Solar Wind"
-      ],
-      "angle": "Hearing what the Sun's atmosphere sounds like close-up using real satellite plasma wave data",
-      "date": "2026-12-06T11:56:16+00:00",
-      "hook": "WHAT DOES THE SUN SOUND LIKE",
-      "archetype": "Latest Discovery Decoded (breaking space news from today and the mind-blowing implication most people miss)",
-      "anchor": "H0: APOD: 2026 December 6: Parker: Sounds of the Solar Wind",
-      "score": 9.4,
-      "asset_ids": [
-        "nasa_GSFC_20150626_IRIS_m11897_Sun",
-        "nasa_art002m1200912231A_SAJ-Jettison_SAW2",
-        "nasa_KSC-05pd2406",
-        "nasa_GSFC_20130715_SDO_m11199_Reconnection",
-        "pixabay_279624",
-        "nasa_GSFC_20150630_SDO_m11908_ArchingEruption",
-        "nasa_9259919",
-        "pixabay_31718"
-      ],
-      "sources": [
-        "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17978095388979501",
-      "permalink": "https://www.instagram.com/reel/Dgmy7wtJWvI/",
-      "yt_video_id": "mrMBpNOzwNQ",
-      "yt_url": "https://www.youtube.com/shorts/mrMBpNOzwNQ"
-    },
-    {
-      "id": "2026-12-06T12:48:28+00:00-black-hole-cosmology-baby-universes",
-      "title": "What If Every Black Hole Is a New Universe?",
-      "slug": "black-hole-cosmology-baby-universes",
-      "canonical_subject": "black hole cosmology and cosmological natural selection",
-      "phenomenon": "Gravitational collapse inside an event horizon warping spacetime to trigger a new Big Bang and baby universe expansion",
-      "key_entities": [
-        "Black Hole",
-        "Event Horizon",
-        "Singularity",
-        "Big Bang",
-        "Multiverse"
-      ],
-      "angle": "Explores the mind-bending cosmological theory that our entire observable universe exists inside a black hole located in a parent cosmos.",
-      "date": "2026-12-06T12:48:28+00:00",
-      "hook": "BLACK HOLES ARE UNIVERSES",
-      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-      "anchor": "YT1: What If Every Black Hole Is a New Universe?",
-      "score": 9.4,
-      "asset_ids": [
-        "pixabay_153960",
-        "pixabay_288293",
-        "nasa_GSFC_20171208_Archive_e000259",
-        "pixabay_1358",
-        "pixabay_25265",
-        "pixabay_308989",
-        "nasa_KSC-08pd2180",
-        "pixabay_313918"
-      ],
-      "sources": [
-        "https://www.youtube.com/shorts/O5X5d0LY-ko"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18086603063397473",
-      "permalink": "https://www.instagram.com/reel/Dgm46m5N6y3/",
-      "yt_video_id": "bRnLWTmi5Iw",
-      "yt_url": "https://www.youtube.com/shorts/bRnLWTmi5Iw"
-    },
-    {
-      "id": "2026-12-06T14:55:58+00:00-undiscovered-elements-pbs-space-time",
-      "title": "Are There Undiscovered Elements?",
-      "slug": "undiscovered-elements-pbs-space-time",
-      "canonical_subject": "superheavy elements and the periodic table limit",
-      "phenomenon": "Nuclear physics limits and the hypothetical island of stability beyond known atomic numbers",
-      "key_entities": [
-        "Periodic Table",
-        "Superheavy Elements",
-        "Island of Stability"
-      ],
-      "angle": "Mind-bending physics concept questioning if matter has a final absolute limit in our universe",
-      "date": "2026-12-06T14:55:58+00:00",
-      "hook": "SECRET UNKNOWN ELEMENTS",
-      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-      "anchor": "YT0: Are There Undiscovered Elements?",
-      "score": 9.5,
-      "asset_ids": [
-        "pixabay_198117",
-        "pixabay_12500",
-        "pixabay_img_1494506",
-        "pixabay_266936",
-        "pixabay_211787",
-        "pixabay_110637",
-        "pixabay_img_9221573",
-        "pixabay_293252"
-      ],
-      "sources": [
-        "https://www.youtube.com/shorts/ZKFKSbmJk_I"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17978808048151463",
-      "permalink": "https://www.instagram.com/reel/DgnHgrQFMOX/",
-      "yt_video_id": "OYUJimQ0q0Y",
-      "yt_url": "https://www.youtube.com/shorts/OYUJimQ0q0Y"
-    },
-    {
-      "id": "2026-12-07T04:07:22+00:00-neptune-interior-mysteries",
-      "title": "Inside Neptune: Extreme Pressure, Supersonic Winds, and Diamond Rain",
-      "slug": "neptune-interior-mysteries",
-      "canonical_subject": "neptune",
-      "phenomenon": "Supersonic atmospheric winds, anomalous internal heat generation, and mantle diamond precipitation",
-      "key_entities": [
-        "Neptune"
-      ],
-      "angle": "Explores the bizarre, extreme interior conditions of Neptune where extreme pressure crushes carbon into actual falling diamonds",
-      "date": "2026-12-07T04:07:22+00:00",
-      "hook": "NEPTUNE IS BREAKING PHYSICS",
-      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-      "anchor": "YT5: Something Is Very Wrong Inside Neptune",
-      "score": 9.3,
-      "asset_ids": [
-        "nasa_JPL-20191001-WHATSUf-0001-Whats Up October 2019",
-        "pixabay_10851",
-        "pixabay_img_571900",
-        "pixabay_188508",
-        "pixabay_1020",
-        "pixabay_201947",
-        "nasa_GSFC_20171208_Archive_e000101",
-        "pixabay_20042"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=or7HNFrK3Lg"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18022108949957827",
-      "permalink": "https://www.instagram.com/reel/DgoiEw8AXl2/",
-      "yt_video_id": "7uXLWO0FDEA",
-      "yt_url": "https://www.youtube.com/shorts/7uXLWO0FDEA"
-    },
-    {
-      "id": "2026-12-07T09:26:41+00:00-moon-shrinking-moonquakes",
-      "title": "The Moon Is Shrinking and Triggering Moonquakes",
-      "slug": "moon-shrinking-moonquakes",
-      "canonical_subject": "moon shrinkage and lunar faults",
-      "phenomenon": "Thermal contraction of the lunar interior causing crustal faulting and shallow moonquakes",
-      "key_entities": [
-        "Moon",
-        "NASA",
-        "Artemis Program"
-      ],
-      "angle": "Explaining why the Moon is physically shrinking like a dry raisin and how moonquakes threaten future NASA missions.",
-      "date": "2026-12-07T09:26:41+00:00",
-      "hook": "THE MOON IS SHRINKING",
-      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-      "anchor": "YT6: The Moon Is Shrinking",
-      "score": 9.2,
-      "asset_ids": [
-        "nasa_ARC-20201026-AAV3259-SOFIA-MoonWater-ResourceReel-NASAWeb",
-        "pixabay_101057",
-        "nasa_PIA03600",
-        "nasa_jsc2019m000631_Researching_Regolith_on_the_International_Space_Station_MP4",
-        "pixabay_22034",
-        "nasa_PROMISE - 1",
-        "pixabay_img_7570297",
-        "pixabay_1981"
-      ],
-      "sources": [
-        "https://www.youtube.com/shorts/WBFBGBg5Myk"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17932096035434151",
-      "permalink": "https://www.instagram.com/reel/DgpGneWs9Z5/",
-      "yt_video_id": "WnxYz4jhnN8",
-      "yt_url": "https://www.youtube.com/shorts/WnxYz4jhnN8"
-    },
-    {
-      "id": "2026-12-07T12:33:31+00:00-roman-space-telescope-first-images",
-      "title": "First Images from NASA's Roman Space Telescope Revealed",
-      "slug": "roman-space-telescope-first-images",
-      "canonical_subject": "nancy grace roman space telescope",
-      "phenomenon": "Wide-field infrared space astronomy capturing high-resolution deep space panoramas over 100 times larger than Hubble's field of view",
-      "key_entities": [
-        "Nancy Grace Roman Space Telescope",
-        "NASA",
-        "Hubble Space Telescope"
-      ],
-      "angle": "NASA just unveiled the first views from the Nancy Grace Roman Space Telescope, boasting a 100x wider view than Hubble to decode dark energy and hunt exoplanets.",
-      "date": "2026-12-07T12:33:31+00:00",
-      "hook": "100X WIDER THAN HUBBLE",
-      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-      "anchor": "YT1: First Images from NASA's Nancy Grace Roman Space Telescope (Official NASA Broadcast)",
-      "score": 9.5,
-      "asset_ids": [
-        "nasa_15081- Roman Mission Trailer - Long",
-        "pixabay_1209",
-        "nasa_0200205",
-        "pixabay_129643",
-        "pixabay_126662",
-        "pixabay_31420",
-        "nasa_GSFC_20171208_Archive_e000791",
-        "nasa_Webb_Telescope_Mirror_Beauty_Shot_Resource_Reel"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=sdqmf-ZuWJ4",
-        "https://phys.org/news/2026-12-nasa-unveil-images-wide-eyed.html"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18356851855255431",
-      "permalink": "https://www.instagram.com/reel/Dgpb__UhPMc/",
-      "yt_video_id": "lrDxEqB2Jac",
-      "yt_url": "https://www.youtube.com/shorts/lrDxEqB2Jac"
-    },
-    {
-      "id": "2026-12-07T14:48:18+00:00-europa-subsurface-ocean",
-      "title": "The Deep Alien Ocean of Europa",
-      "slug": "europa-subsurface-ocean",
-      "canonical_subject": "europa subsurface ocean",
-      "phenomenon": "Tidal flexing from Jupiter's massive gravitational pull generates internal thermal heat, sustaining a liquid water ocean beneath a 15-mile-thick ice shell.",
-      "key_entities": [
-        "Europa",
-        "Jupiter",
-        "NASA Europa Clipper"
-      ],
-      "angle": "Mind-bending cosmic reality that a frozen moon in our solar system hides more liquid ocean water than all of Earth combined.",
-      "date": "2026-12-07T14:48:18+00:00",
-      "hook": "OCEAN UNDER ALIEN ICE",
-      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-      "anchor": "YT0: The Europa Concept (Full Documentary)",
-      "score": 9.3,
-      "asset_ids": [
-        "nasa_JPL-20240909-CLIPPRf-0001-Spacecraft Makers EP06 Planetary Protection",
-        "nasa_What You Need to Know About Europa",
-        "nasa_PIA25240",
-        "nasa_JPL-20230601-CLIPPRf-0001-Ada Limon In Praise of Mystery",
-        "pixabay_31611",
-        "pixabay_134169",
-        "nasa_PIA22773",
-        "pixabay_44335"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=Lbnb_HZP9io"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18139172548664840",
-      "permalink": "https://www.instagram.com/reel/DgprbXRye-u/",
-      "yt_video_id": "5c5caHeRZJo",
-      "yt_url": "https://www.youtube.com/shorts/5c5caHeRZJo"
-    },
-    {
-      "id": "2026-12-07T16:42:29+00:00-stephenson-2-18-largest-star",
-      "title": "Stephenson 2-18: The Star So Big It Could Swallow Saturn's Orbit",
-      "slug": "stephenson-2-18-largest-star",
-      "canonical_subject": "stephenson 2-18",
-      "phenomenon": "Extreme red supergiant star with radius over 2,150 times the Sun",
-      "key_entities": [
-        "Stephenson 2-18"
-      ],
-      "angle": "A counterintuitive fact from planetary & deep-space science",
-      "date": "2026-12-07T16:42:29+00:00",
-      "hook": "OUR SUN LOOKS LIKE DUST BESIDE",
-      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "asset_ids": [
-        "nasa_Will the Sun Ever Burn Out",
-        "pixabay_6231",
-        "nasa_0302064",
-        "nasa_GSFC_20190626_WFIRST_m13235_WideField_60",
-        "nasa_GSFC_20140404_SDO_m11517_Flare",
-        "nasa_20190530-SPITZRf-0001-Stars of Cephus",
-        "nasa_PIA03096",
-        "pixabay_46767"
-      ],
-      "sources": [
-        "https://science.nasa.gov/universe/stars/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18046669757831225",
-      "permalink": "https://www.instagram.com/reel/Dgp4fwFBCSG/",
-      "yt_video_id": "TvarvcHx8Io",
-      "yt_url": "https://www.youtube.com/shorts/TvarvcHx8Io"
-    },
-    {
-      "id": "2026-12-08T04:03:34+00:00-proxima-centauri-planet-magnetospheres",
-      "title": "Proxima Centauri Terrestrial Planets Have Magnetospheres",
-      "slug": "proxima-centauri-planet-magnetospheres",
-      "canonical_subject": "proxima centauri b magnetosphere and space weather shielding",
-      "phenomenon": "Planetary magnetic fields shielding exoplanet atmospheres from red dwarf stellar flares",
-      "key_entities": [
-        "Proxima Centauri",
-        "Proxima Centauri b",
-        "magnetosphere"
-      ],
-      "angle": "Our nearest interstellar neighbor might actually protect life from brutal red dwarf radiation thanks to a hidden magnetic shield.",
-      "date": "2026-12-08T04:03:34+00:00",
-      "hook": "NEAREST ALIEN PLANET HAS SHIELD",
-      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-      "anchor": "YT9: Wow! Proxima Centauri Terrestrial Planets Have Magnetospheres!",
-      "score": 9.3,
-      "asset_ids": [
-        "pixabay_139105",
-        "nasa_GSFC_20140825_SDO_m11629_SolarFlare",
-        "pixabay_img_2896662",
-        "pixabay_216036",
-        "pixabay_131501",
-        "pixabay_160403",
-        "pixabay_img_10064625",
-        "nasa_GSFC_20181129_FERMI_m13104_Starlight"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=oNAVDTTjxEo"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17946777462400619",
-      "permalink": "https://www.instagram.com/reel/DgrGbwKvtTg/",
-      "yt_video_id": "Aas_fVbsGhA",
-      "yt_url": "https://www.youtube.com/shorts/Aas_fVbsGhA"
-    },
-    {
-      "id": "2026-12-08T09:27:24+00:00-planet-x2-kuiper-belt-simulation",
-      "title": "Forget Planet 9: Simulations Point to Planet X2",
-      "slug": "planet-x2-kuiper-belt-simulation",
-      "canonical_subject": "planet x2",
-      "phenomenon": "gravitational perturbation of trans-Neptunian objects by an undiscovered Earth-sized planet",
-      "key_entities": [
-        "Planet X2",
-        "Planet 9",
-        "Kuiper belt",
-        "Neptune"
-      ],
-      "angle": "Explains why astronomers are shifting focus from a massive distant Planet 9 to a smaller, Earth-sized Planet X2 lurking in our outer solar system.",
-      "date": "2026-12-08T09:27:24+00:00",
-      "hook": "PLANET 9 WAS WRONG",
-      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-      "anchor": "YT11: Forget Planet 9, Simulations Now Point to a Smaller Planet X2",
-      "score": 9.3,
-      "asset_ids": [
-        "pixabay_10065",
-        "pixabay_20033",
-        "nasa_PIA05569",
-        "pixabay_9135",
-        "pixabay_317",
-        "pixabay_25433",
-        "nasa_PIA21429",
-        "pixabay_358605"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=stuV5W1e_QE"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18132109853488264",
-      "permalink": "https://www.instagram.com/reel/DgrrfYjPa0Y/",
-      "yt_video_id": "n-zmvTSdLZA",
-      "yt_url": "https://www.youtube.com/shorts/n-zmvTSdLZA"
-    },
-    {
-      "id": "2026-12-08T12:34:37+00:00-nuclear-starship-enceladus-mission",
-      "title": "Nuclear-Powered Starship Mission to Saturn's Moon Enceladus",
-      "slug": "nuclear-starship-enceladus-mission",
-      "canonical_subject": "enceladus nuclear sample return mission",
-      "phenomenon": "Nuclear thermal propulsion enables high-speed round-trip sample retrieval from Saturn moon geysers",
-      "key_entities": [
-        "Enceladus",
-        "Saturn",
-        "Starship",
-        "NASA"
-      ],
-      "angle": "Nuclear engines could fly to Saturn's alien ocean moon and return with ice samples in under 20 years",
-      "date": "2026-12-08T12:34:37+00:00",
-      "hook": "NUCLEAR STARSHIP TO ENCELADUS",
-      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-      "anchor": "H14: A Nuclear-Powered Starship Mission Could Bring Back Pieces of Enceladus in Under 20 Years",
-      "score": 9.2,
-      "asset_ids": [
-        "pixabay_19169",
-        "pixabay_36960",
-        "pixabay_img_8008071",
-        "nasa_KSC-03pd2147",
-        "pixabay_224",
-        "pixabay_5169",
-        "pixabay_img_1850235",
-        "pixabay_106311"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/a-nuclear-powered-starship-mission-could-bring-back-pieces-of-enceladus-in-under-20-years"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17912152596330969",
-      "permalink": "https://www.instagram.com/reel/DgsA66WMKrt/",
-      "yt_video_id": "T6geXiR7gcM",
-      "yt_url": "https://www.youtube.com/shorts/T6geXiR7gcM"
-    },
-    {
-      "id": "2026-12-08T14:48:01+00:00-quantum-entanglement-space",
-      "title": "Quantum Entanglement Proved Across Cosmic Distances",
-      "slug": "quantum-entanglement-space",
-      "canonical_subject": "quantum entanglement",
-      "phenomenon": "Instantaneous correlation between quantum states of entangled particles across light-years without signal delay",
-      "key_entities": [
-        "Quantum Entanglement",
-        "Albert Einstein",
-        "Starlight Experiments"
-      ],
-      "angle": "Mind-bending reality that two particles across the universe react instantly, defying the cosmic speed of light",
-      "date": "2026-12-08T14:48:01+00:00",
-      "hook": "PHYSICS JUST BROKE AGAIN",
-      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-      "anchor": "YT7: This Quantum Theory Sounded Impossible. We Just Proved It.",
-      "score": 9.4,
-      "asset_ids": [
-        "pixabay_17692",
-        "pixabay_5072",
-        "pixabay_img_7509817",
-        "pixabay_19053",
-        "pixabay_25696",
-        "pixabay_10",
-        "nasa_PIA26141",
-        "nasa_GSFC_20080822_HST_m10232_COS_Door_Open_A_008"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18138832042735849",
-      "permalink": "https://www.instagram.com/reel/DgsQL8Pz7MB/",
-      "yt_video_id": "55ONdF-9mQE",
-      "yt_url": "https://www.youtube.com/shorts/55ONdF-9mQE"
-    },
-    {
-      "id": "2026-12-08T16:39:03+00:00-jwst-hellish-exoplanets-formation",
-      "title": "How the Universe's Most Hellish Worlds Are Made",
-      "slug": "jwst-hellish-exoplanets-formation",
-      "canonical_subject": "hot jupiters and hellish exoplanet formation",
-      "phenomenon": "Gravitational scattering pushing gas giants into extreme proximity to host stars, turning heavy metals into atmospheric clouds and iron rain",
-      "key_entities": [
-        "James Webb Space Telescope",
-        "Hot Jupiters",
-        "Exoplanets"
-      ],
-      "angle": "Explaining the terrifying physics of liquid iron rain and scorched exoplanets discovered by JWST using fast-paced Gen-Z storytelling",
-      "date": "2026-12-08T16:39:03+00:00",
-      "hook": "HOW HELL PLANETS FORM",
-      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-      "anchor": "H9: James Webb Space Telescope reveals how the universe's most hellish worlds are made",
-      "score": 9.4,
-      "asset_ids": [
-        "nasa_12395-Top_Ten_JWST_Facts_H264",
-        "pixabay_24858",
-        "pixabay_img_3087117",
-        "pixabay_216034",
-        "pixabay_10855",
-        "pixabay_6433",
-        "nasa_GSFC_20171208_Archive_e002059",
-        "nasa_GSFC_20190610_SET_m12589_Helio"
-      ],
-      "sources": [
-        "https://www.space.com/astronomy/exoplanets/james-webb-space-telescope-reveals-how-the-universes-most-hellish-worlds-are-made"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18290394148289891",
-      "permalink": "https://www.instagram.com/reel/Dgsc5bRA69I/",
-      "yt_video_id": "QADDGOfORCQ",
-      "yt_url": "https://www.youtube.com/shorts/QADDGOfORCQ"
-    },
-    {
-      "id": "2026-12-09T04:03:53+00:00-dragon-eggs-massive-star-formation",
-      "title": "How Massive Stars Form inside Cosmic Dragon Eggs",
-      "slug": "dragon-eggs-massive-star-formation",
-      "canonical_subject": "massive star formation and magnetic fields",
-      "phenomenon": "Interstellar magnetic fields guide gas collapse into dense nurseries that channel matter into massive stars without destroying them.",
-      "key_entities": [
-        "Dragon Eggs Nebulae",
-        "Massive Stars",
-        "Interstellar Magnetic Fields",
-        "Protostellar Disks"
-      ],
-      "angle": "Explaining the viral discovery of how cosmic magnetic fields shape mysterious 'Dragon Eggs' to create the universe's biggest stars.",
-      "date": "2026-12-09T04:03:53+00:00",
-      "hook": "STARS BORN IN DRAGON EGGS",
-      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-      "anchor": "YT6: Magnetic Fields and Dragon Eggs: How Massive Stars Actually Form",
-      "score": 9.2,
-      "asset_ids": [
-        "pixabay_18741",
-        "pixabay_18899",
-        "nasa_GSFC_20171208_Archive_e000618",
-        "nasa_GSFC_20160624_IRIS_m12292_PlasmaRain",
-        "pixabay_3117",
-        "pixabay_20834",
-        "pixabay_img_1655503",
-        "pixabay_19641"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=mx0XG6p0JXI"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18117470336267212",
-      "permalink": "https://www.instagram.com/reel/DgtrRNbxxC4/",
-      "yt_video_id": "ELLG9_pQQ-8",
-      "yt_url": "https://www.youtube.com/shorts/ELLG9_pQQ-8"
-    },
-    {
-      "id": "2026-12-09T09:27:06+00:00-multiverse-infinite-doppelgangers",
-      "title": "Are There Infinite Versions of You in the Universe?",
-      "slug": "multiverse-infinite-doppelgangers",
-      "canonical_subject": "cosmological multiverse and repeating quantum states",
-      "phenomenon": "In an infinite universe with finite particle arrangements, quantum configurations must eventually repeat, creating exact identical duplicates of observers.",
-      "key_entities": [
-        "Multiverse",
-        "Observable Universe",
-        "Quantum Particle Arrangements"
-      ],
-      "angle": "Existential scale: quantum mechanics and cosmological physics imply an exact twin of you exists right now in deep space.",
-      "date": "2026-12-09T09:27:06+00:00",
-      "hook": "INFINITE COPIES OF YOU",
-      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-      "anchor": "YT9: Are There Infinite Versions of You?",
-      "score": 9.6,
-      "asset_ids": [
-        "nasa_First Images from the James Webb Space Telescope (Official NASA Highlights)",
-        "pixabay_187285",
-        "nasa_0203046",
-        "pixabay_133518",
-        "pixabay_25196",
-        "pixabay_287578",
-        "nasa_GSFC_20171208_Archive_e002077",
-        "nasa_GSFC_20170419_EarthFleet_m12586_2017"
-      ],
-      "sources": [
-        "https://www.youtube.com/shorts/JyVvDgiowtg"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18084437423722096",
-      "permalink": "https://www.instagram.com/reel/DguQQSvtxDc/",
-      "yt_video_id": "yh_orZ8V2Zg",
-      "yt_url": "https://www.youtube.com/shorts/yh_orZ8V2Zg"
-    },
-    {
-      "id": "2026-12-09T12:34:08+00:00-temporary-mini-moon-qq8-drifting-away",
-      "title": "Earth's Temporary Mini-Moon QQ8 Leaves Orbit into Deep Space",
-      "slug": "temporary-mini-moon-qq8-drifting-away",
-      "canonical_subject": "asteroid qq8 (earth's temporary mini-moon)",
-      "phenomenon": "Gravitational capture and orbital escape of temporary near-Earth mini-moons",
-      "key_entities": [
-        "Asteroid QQ8",
-        "Earth",
-        "Sun"
-      ],
-      "angle": "Mind-bending cosmic break-up story: Earth secretly had a second moon, and it is leaving us forever right now.",
-      "date": "2026-12-09T12:34:08+00:00",
-      "hook": "EARTH IS LOSING A MOON",
-      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-      "anchor": "H11: Earth's 'temporary moon' QQ8 drifts away from our planet into deep space",
-      "score": 9.2,
-      "asset_ids": [
-        "nasa_GSFC_20130207_NEO_m11098_OSIRIS_REx",
-        "pixabay_30300",
-        "nasa_KSC-02pd2001",
-        "nasa_Europa Clipper - NASA’s Mission to Jupiter's Ocean Moon - Mission Trailer",
-        "pixabay_10854",
-        "nasa_GSFC_20160129_Dynamic_m12104_Magnetic",
-        "nasa_0203045",
-        "pixabay_1393"
-      ],
-      "sources": [
-        "https://www.space.com/astronomy/earth/earths-temporary-moon-qq8-drifts-away-from-our-planet-into-deep-space"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18121608899144867",
-      "permalink": "https://www.instagram.com/reel/DgulqO5vCXW/",
-      "yt_video_id": "BwMBamxtmlA",
-      "yt_url": "https://www.youtube.com/shorts/BwMBamxtmlA"
-    },
-    {
-      "id": "2026-12-09T14:50:14+00:00-quantum-time-dilation-proven",
-      "title": "Quantum Time Dilation Proved",
-      "slug": "quantum-time-dilation-proven",
-      "canonical_subject": "quantum time dilation and special relativity",
-      "phenomenon": "time slows down relative to an observer as speed approaches light speed or near extreme gravitational fields",
-      "key_entities": [
-        "Albert Einstein",
-        "time dilation",
-        "black holes",
-        "speed of light"
-      ],
-      "angle": "Mind-bending breakdown of how traveling at light speed or near black holes literally freezes time, backed by recent quantum physics tests.",
-      "date": "2026-12-09T14:50:14+00:00",
-      "hook": "TIME STOPS AT LIGHT SPEED",
-      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-      "anchor": "YT4: This Quantum Theory Sounded Impossible. We Just Proved It.",
-      "score": 9.4,
-      "asset_ids": [
-        "pixabay_101214",
-        "nasa_GSFC_20181002_SMBH_m13043_Simulation",
-        "nasa_GSFC_20171208_Archive_e001098",
-        "pixabay_57050",
-        "pixabay_86488",
-        "pixabay_57523",
-        "pixabay_img_8306475",
-        "pixabay_1096"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18118578755146254",
-      "permalink": "https://www.instagram.com/reel/Dgu1O_6sklJ/",
-      "yt_video_id": "xxObzUjKqUQ",
-      "yt_url": "https://www.youtube.com/shorts/xxObzUjKqUQ"
-    },
-    {
-      "id": "2026-12-09T16:43:13+00:00-jwst-first-exomoon-discovery",
-      "title": "JWST Discovers First Moons Outside Our Solar System",
-      "slug": "jwst-first-exomoon-discovery",
-      "canonical_subject": "james webb space telescope candidate exomoons",
-      "phenomenon": "Infrared transit detection of potential exomoons orbiting extrasolar planets",
-      "key_entities": [
-        "James Webb Space Telescope",
-        "exomoons",
-        "exoplanet"
-      ],
-      "angle": "JWST just detected potential alien moons beyond our solar system, unlocking a new frontier for ocean worlds and extraterrestrial life.",
-      "date": "2026-12-09T16:43:13+00:00",
-      "hook": "FIRST ALIEN MOONS DISCOVERED",
-      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-      "anchor": "H7: The James Webb Space Telescope may have just discovered the 1st-known moons outside of our solar system",
-      "score": 9.5,
-      "asset_ids": [
-        "pixabay_86676",
-        "pixabay_378350",
-        "pixabay_img_9015676",
-        "pixabay_14900",
-        "pixabay_135166",
-        "pixabay_55990",
-        "pixabay_img_5515241",
-        "pixabay_43027"
-      ],
-      "sources": [
-        "https://www.space.com/astronomy/exoplanets/the-james-webb-space-telescope-may-have-just-discovered-the-1st-known-moons-outside-of-our-solar-system"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17927559522450858",
-      "permalink": "https://www.instagram.com/reel/DgvCKV2zJLw/",
-      "yt_video_id": "OCfc-RAjNJo",
-      "yt_url": "https://www.youtube.com/shorts/OCfc-RAjNJo"
-    },
-    {
-      "id": "2026-12-10T04:05:01+00:00-quantum-superposition-impossible-theory-proved",
-      "title": "Quantum Theory Sounded Impossible Until Experiment Proved It",
-      "slug": "quantum-superposition-impossible-theory-proved",
-      "canonical_subject": "quantum superposition and wave function collapse",
-      "phenomenon": "Subatomic particles exist in multiple simultaneous states until an observation forces the wave function to collapse into a single physical reality.",
-      "key_entities": [
-        "quantum superposition",
-        "wave function collapse",
-        "subatomic particles",
-        "photons"
-      ],
-      "angle": "Mind-bending quantum physics twist proving reality literally changes when observed, giving viewers an existential scale shock.",
-      "date": "2026-12-10T04:05:01+00:00",
-      "hook": "QUANTUM PHYSICS IS BROKEN",
-      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-      "anchor": "YT2: This Quantum Theory Sounded Impossible. We Just Proved It.",
-      "score": 9.4,
-      "asset_ids": [
-        "pixabay_92266",
-        "pixabay_5451",
-        "pixabay_img_1674878",
-        "pixabay_121743",
-        "pixabay_121223",
-        "pixabay_262464",
-        "pixabay_img_911785",
-        "pixabay_121591"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18083122463479992",
-      "permalink": "https://www.instagram.com/reel/DgwQMVEgU7i/",
-      "yt_video_id": "Ze3SDU-s8g0",
-      "yt_url": "https://www.youtube.com/shorts/Ze3SDU-s8g0"
-    },
-    {
-      "id": "2026-12-10T09:26:42+00:00-rogue-moons-habitability-deep-space",
-      "title": "Rogue Moons: The Secret Habitability Frontier of Deep Space",
-      "slug": "rogue-moons-habitability-deep-space",
-      "canonical_subject": "rogue interstellar moons",
-      "phenomenon": "geothermal heating maintaining liquid subsurface oceans on starless drifting moons",
-      "key_entities": [
-        "rogue moons",
-        "subsurface oceans",
-        "hydrothermal vents",
-        "interstellar space"
-      ],
-      "angle": "Rogue moons floating in starless darkness could actually harbor subsurface alien life powered by internal geothermal heat.",
-      "date": "2026-12-10T09:26:42+00:00",
-      "hook": "LIFE ON STARLESS MOONS",
-      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-      "anchor": "H18: Rogue Moons: The Next Frontier of Habitability?",
-      "score": 9.3,
-      "asset_ids": [
-        "pixabay_129644",
-        "pixabay_132361",
-        "nasa_GSFC_20171208_Archive_e000578",
-        "pixabay_4057",
-        "pixabay_152174",
-        "pixabay_13823",
-        "nasa_GSFC_20171208_Archive_e001326",
-        "pixabay_2619"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/rogue-moons-the-next-frontier-of-habitability"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18174560470484024",
-      "permalink": "https://www.instagram.com/reel/Dgw1AGou72o/",
-      "yt_video_id": "Ml4kI9TK5L0",
-      "yt_url": "https://www.youtube.com/shorts/Ml4kI9TK5L0"
-    },
-    {
-      "id": "2026-12-10T12:33:46+00:00-claude-ai-dwarf-planet-discovery",
-      "title": "Claude AI Discovers Hidden Dwarf Planet in 5 Hours",
-      "slug": "claude-ai-dwarf-planet-discovery",
-      "canonical_subject": "ai discovering candidate dwarf planet in archival data",
-      "phenomenon": "Machine learning algorithms processing archival astronomical datasets to detect faint moving objects at the edge of the Solar System",
-      "key_entities": [
-        "Claude AI",
-        "dwarf planet",
-        "Solar System",
-        "Kuiper Belt"
-      ],
-      "angle": "AI solved a cosmic puzzle in 5 hours that humans missed for years, finding a potential new world at the edge of our solar system",
-      "date": "2026-12-10T12:33:46+00:00",
-      "hook": "AI FOUND NEW PLANET",
-      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-      "anchor": "H7: Claude AI discovered a possible dwarf planet hiding in public data in just 5 hours",
-      "score": 9.4,
-      "asset_ids": [
-        "nasa_ksc_122205_nh_science",
-        "pixabay_40041",
-        "nasa_PIA20700",
-        "pixabay_39718",
-        "pixabay_116447",
-        "pixabay_2528",
-        "nasa_NHQ202202070002",
-        "pixabay_161333"
-      ],
-      "sources": [
-        "https://www.space.com/astronomy/dwarf-planets/claude-ai-discovered-a-possible-dwarf-planet-hiding-in-public-data-in-just-5-hours"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18024206078736402",
-      "permalink": "https://www.instagram.com/reel/DgxKblhPnAk/",
-      "yt_video_id": "6MjNn2kAwKo",
-      "yt_url": "https://www.youtube.com/shorts/6MjNn2kAwKo"
-    },
-    {
-      "id": "2026-12-10T14:50:57+00:00-neutron-star-extreme-density",
-      "title": "A Teaspoon of a Neutron Star Weighs a Billion Tons",
-      "slug": "neutron-star-extreme-density",
-      "canonical_subject": "neutron star",
-      "phenomenon": "Extreme degenerate matter density inside collapsed stellar cores",
-      "key_entities": [
-        "Neutron Star"
-      ],
-      "angle": "A counterintuitive fact from planetary & deep-space science",
-      "date": "2026-12-10T14:50:57+00:00",
-      "hook": "ONE TEASPOON WEIGHS A BILLION TONS",
-      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "asset_ids": [
-        "nasa_GSFC_20190319_Fermi_m13156_Pulsar",
-        "nasa_GSFC_20181010_FERMI_m13058_Pulsar4K",
-        "nasa_GSFC_20171208_Archive_e000039",
-        "pixabay_131327",
-        "pixabay_118251",
-        "nasa_JPL-20250409-NUSTARf-0001-Hunting_Hidden_Black_Holes_2160cc",
-        "nasa_GSFC_20171208_Archive_e000042",
-        "pixabay_379155"
-      ],
-      "sources": [
-        "https://science.nasa.gov/universe/stars/neutron-stars/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18665662399019696",
-      "permalink": "https://www.instagram.com/reel/DgxaHJeil2_/",
-      "yt_video_id": "TGr0WmpiW8s",
-      "yt_url": "https://www.youtube.com/shorts/TGr0WmpiW8s"
-    },
-    {
-      "id": "2026-12-10T18:00:55+00:00-quantum-vacuum-birefringence-crystal-space",
-      "title": "Empty Space Behaves Like a Crystal",
-      "slug": "quantum-vacuum-birefringence-crystal-space",
-      "canonical_subject": "quantum vacuum birefringence",
-      "phenomenon": "Extreme magnetic fields polarize quantum vacuum fluctuations, causing empty space to refract light like a physical crystal.",
-      "key_entities": [
-        "Quantum Vacuum",
-        "Neutron Stars",
-        "Photons",
-        "Birefringence"
-      ],
-      "angle": "Bending Gen-Z minds by revealing that empty space is not nothingness, but a dynamic medium capable of acting like a solid crystal lattice.",
-      "date": "2026-12-10T18:00:55+00:00",
-      "hook": "EMPTY SPACE IS A CRYSTAL",
-      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-      "anchor": "YT2: We Just Observed Empty Space Behaving Like a Crystal, and It Confirms a Strange Theory",
-      "score": 9.4,
-      "asset_ids": [
-        "pixabay_65959",
-        "pixabay_171764",
-        "nasa_sts091-378-028",
-        "pixabay_76335",
-        "pixabay_2654",
-        "pixabay_118545",
-        "pixabay_img_10402183",
-        "pixabay_918"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=O7_YUh7aiOk"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18096430874212664",
-      "permalink": "https://www.instagram.com/reel/Dgxv2r3ulJY/",
-      "yt_video_id": "D1hmuoAzinQ",
-      "yt_url": "https://www.youtube.com/shorts/D1hmuoAzinQ"
-    },
-    {
-      "id": "2026-12-11T04:04:49+00:00-rogue-planets-without-star",
-      "title": "Rogue Planets Wandering Alone Without Any Sun",
-      "slug": "rogue-planets-without-star",
-      "canonical_subject": "rogue planet",
-      "phenomenon": "Free-floating planetary-mass objects ejected from star systems",
-      "key_entities": [
-        "Rogue Planet"
-      ],
-      "angle": "A counterintuitive fact from planetary & deep-space science",
-      "date": "2026-12-11T04:04:49+00:00",
-      "hook": "BILLIONS OF PLANETS HAVE NO SUN",
-      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "asset_ids": [
-        "pixabay_143638",
-        "pixabay_158166",
-        "nasa_KSC-2012-3522",
-        "pixabay_1099",
-        "pixabay_123311",
-        "pixabay_2381",
-        "nasa_KSC-2012-3523",
-        "pixabay_130249"
-      ],
-      "sources": [
-        "https://science.nasa.gov/exoplanets/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18155734534564025",
-      "permalink": "https://www.instagram.com/reel/Dgy0-pWtBjJ/",
-      "yt_video_id": "LpUeHsWG4eA",
-      "yt_url": "https://www.youtube.com/shorts/LpUeHsWG4eA"
-    },
-    {
-      "id": "2026-12-11T09:28:34+00:00-ton-618-ultramassive-black-hole",
-      "title": "TON 618: The Ultramassive Black Hole That Dwarfs Our Solar System",
-      "slug": "ton-618-ultramassive-black-hole",
-      "canonical_subject": "ton 618",
-      "phenomenon": "Ultramassive quasar black hole with 66 billion solar masses",
-      "key_entities": [
-        "Ton 618"
-      ],
-      "angle": "A counterintuitive fact from planetary & deep-space science",
-      "date": "2026-12-11T09:28:34+00:00",
-      "hook": "LARGER THAN OUR ENTIRE SOLAR SYSTEM",
-      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "asset_ids": [
-        "pixabay_137698",
-        "pixabay_271802",
-        "pixabay_img_9092408",
-        "pixabay_131499",
-        "pixabay_132253",
-        "pixabay_271803",
-        "nasa_PIA20865",
-        "pixabay_139584"
-      ],
-      "sources": [
-        "https://science.nasa.gov/universe/black-holes/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17946555306382541",
-      "permalink": "https://www.instagram.com/reel/DgzaA9ghfpg/",
-      "yt_video_id": "FHzi7ne8NCY",
-      "yt_url": "https://www.youtube.com/shorts/FHzi7ne8NCY"
-    },
-    {
-      "id": "2026-12-11T12:37:30+00:00-saturn-hexagon-polar-storm",
-      "title": "Saturn's North Pole Has a Giant Six-Sided Hexagon Storm",
-      "slug": "saturn-hexagon-polar-storm",
-      "canonical_subject": "hexagon storm",
-      "phenomenon": "Persistent hexagonal jet stream around Saturn's north pole",
-      "key_entities": [
-        "Hexagon Storm"
-      ],
-      "angle": "A counterintuitive fact from planetary & deep-space science",
-      "date": "2026-12-11T12:37:30+00:00",
-      "hook": "A GIANT SIX-SIDED STORM ON SATURN",
-      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-      "anchor": "evergreen",
-      "score": 8.2,
-      "asset_ids": [
-        "nasa_JPL-20260930-WHATSUf-0001-Whats_Up_October_2026",
-        "nasa_GSFC_20121025_Saturn_m11038_Storm",
-        "nasa_PIA21475",
-        "pixabay_123155",
-        "nasa_GSFC_20121025_Saturn_m11038_Hesman",
-        "pixabay_74916",
-        "pixabay_img_1056419",
-        "pixabay_181530"
-      ],
-      "sources": [
-        "https://science.nasa.gov/saturn/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18436037362146629",
-      "permalink": "https://www.instagram.com/reel/DgzvoWOTDVC/",
-      "yt_video_id": "90fdQ54qOoI",
-      "yt_url": "https://www.youtube.com/shorts/90fdQ54qOoI"
-    },
-    {
-      "id": "2026-12-11T19:46:13+00:00-cosmic-backyard-hidden-black-hole",
-      "title": "Hidden Black Hole Discovered in Our Cosmic Backyard",
-      "slug": "cosmic-backyard-hidden-black-hole",
-      "canonical_subject": "gaia bh1 dormant stellar-mass black hole",
-      "phenomenon": "dormant stellar mass black hole hiding undetected near Earth in binary orbit",
-      "key_entities": [
-        "Gaia BH1",
-        "Milky Way",
-        "Earth",
-        "Sun"
-      ],
-      "angle": "Astronomers found a dormant black hole hiding right in our solar neighborhood that emitted zero X-rays, making it completely invisible until now.",
-      "date": "2026-12-11T19:46:13+00:00",
-      "hook": "BLACK HOLE IN OUR BACKYARD",
-      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-      "anchor": "YT0: How Did We Miss This Black Hole in Our Cosmic Backyard?",
-      "score": 9.3,
-      "asset_ids": [
-        "pixabay_100520",
-        "pixabay_135989",
-        "nasa_0006699",
-        "pixabay_139586",
-        "pixabay_140733",
-        "nasa_ARC-20200103-AAV3244-SOFIA-GalacticCenter-RptrPkg-NASAWeb",
-        "nasa_PIA20920",
-        "pixabay_212499"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=b-IwyeomUrc"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18082741388734900",
-      "permalink": "https://www.instagram.com/reel/Dg0gsZlNFsp/",
-      "yt_video_id": "NykkXEcMADg",
-      "yt_url": "https://www.youtube.com/shorts/NykkXEcMADg"
-    },
-    {
-      "id": "2026-12-11T19:52:01+00:00-muonic-hydrogen-proton-radius-puzzle",
-      "title": "Exotic Muonic Atom Challenge to the Standard Model of Physics",
-      "slug": "muonic-hydrogen-proton-radius-puzzle",
-      "canonical_subject": "muonic hydrogen atom",
-      "phenomenon": "Replacing an electron with a heavy muon forces the particle into a ultra-tight orbit, revealing a unexpectedly smaller proton radius that challenges current fundamental physics equations.",
-      "key_entities": [
-        "Muonic Hydrogen Atom",
-        "Muon",
-        "Proton Charge Radius",
-        "Standard Model of Particle Physics"
-      ],
-      "angle": "A mind-bending subatomic experiment just broke our textbook understanding of how atoms and matter function at the quantum scale.",
-      "date": "2026-12-11T19:52:01+00:00",
-      "hook": "THIS ATOM CRASHED PHYSICS",
-      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-      "anchor": "YT3: This Atom Is About To Change Our Understanding of Physics",
-      "score": 9.3,
-      "asset_ids": [
-        "pixabay_129397",
-        "pixabay_173484",
-        "pixabay_img_8965021",
-        "pixabay_9299",
-        "pixabay_203896",
-        "pixabay_159053",
-        "pixabay_img_9225959",
-        "pixabay_106076"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=mkxTZFecvJU"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18129515146699002",
-      "permalink": "https://www.instagram.com/reel/Dg0hXSfvZRc/",
-      "yt_video_id": "rGsOJnvTjtE",
-      "yt_url": "https://www.youtube.com/shorts/rGsOJnvTjtE"
-    },
-    {
-      "id": "2026-12-12T09:26:43+00:00-voyager-1-interstellar-signal-recovery",
-      "title": "Voyager 1 Responds After 4 Weeks of Radio Silence",
-      "slug": "voyager-1-interstellar-signal-recovery",
-      "canonical_subject": "voyager 1 spacecraft interstellar telemetry recovery",
-      "phenomenon": "Distant radio telemetry recovery via high-gain backup transmitters across 24 billion kilometers of interstellar space",
-      "key_entities": [
-        "Voyager 1",
-        "NASA",
-        "Deep Space Network",
-        "Interstellar Medium"
-      ],
-      "angle": "Humanity's farthest spacecraft went completely silent in deep space for a month until NASA executed a high-stakes emergency fix across 24 billion kilometers.",
-      "date": "2026-12-12T09:26:43+00:00",
-      "hook": "VOYAGER 1 WOKE UP",
-      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-      "anchor": "H12: NASA's Voyager 1 probe phones home from interstellar space after 4 weeks of silence",
-      "score": 9.6,
-      "asset_ids": [
-        "pixabay_20580",
-        "pixabay_203",
-        "nasa_PIA23796",
-        "pixabay_203336",
-        "pixabay_199069",
-        "pixabay_14815",
-        "pixabay_img_3575529",
-        "pixabay_140727"
-      ],
-      "sources": [
-        "https://www.space.com/space-exploration/voyager/nasas-voyager-1-probe-phones-home-from-interstellar-space-after-4-weeks-of-silence"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18426443857158209",
-      "permalink": "https://www.instagram.com/reel/Dg1-mZDysSx/",
-      "yt_video_id": "HqBwcBed5q4",
-      "yt_url": "https://www.youtube.com/shorts/HqBwcBed5q4"
-    },
-    {
-      "id": "2026-12-12T12:34:21+00:00-geminid-meteor-shower-phaethon",
-      "title": "150 Meteors Per Hour: The Geminid Meteor Shower Peaks Dec 13",
-      "slug": "geminid-meteor-shower-phaethon",
-      "canonical_subject": "geminid meteor shower and asteroid 3200 phaethon",
-      "phenomenon": "Thermal fracturing of rocky asteroid 3200 Phaethon creating debris streams that burn up upon entering Earth's atmosphere",
-      "key_entities": [
-        "Geminid meteor shower",
-        "Asteroid 3200 Phaethon",
-        "Earth atmosphere",
-        "Sun"
-      ],
-      "angle": "The year's most intense meteor shower peaks right now with 150 shooting stars per hour, originating not from a freezing comet but a scorching rock asteroid.",
-      "date": "2026-12-12T12:34:21+00:00",
-      "hook": "150 METEORS PER HOUR",
-      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-      "anchor": "H7: The Geminid meteor shower peaks Dec. 13-14 with up to 150 meteors per hour: Here's how to see it",
-      "score": 9.6,
-      "asset_ids": [
-        "pixabay_137617",
-        "pixabay_140214",
-        "nasa_PIA18153",
-        "pixabay_202516",
-        "pixabay_56995",
-        "pixabay_350715",
-        "pixabay_img_10222199",
-        "pixabay_6962"
-      ],
-      "sources": [
-        "https://www.space.com/stargazing/meteor-showers/the-geminid-meteor-shower-peaks-dec-13-14-with-up-to-150-meteors-per-hour-heres-how-to-see-it"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18132680569858083",
-      "permalink": "https://www.instagram.com/reel/Dg2UEXQTT7l/",
-      "yt_video_id": "tbI_SE-3zkU",
-      "yt_url": "https://www.youtube.com/shorts/tbI_SE-3zkU"
-    },
-    {
-      "id": "2026-12-12T16:41:13+00:00-vera-rubin-observatory-universe-in-motion",
-      "title": "Vera Rubin Observatory Begins Live Movie of the Universe",
-      "slug": "vera-rubin-observatory-universe-in-motion",
-      "canonical_subject": "vera c. rubin observatory & legacy survey of space and time (lsst)",
-      "phenomenon": "Continuous optical imaging of the southern sky using a 3.2-gigapixel camera to construct a 10-year high-definition timelapse of cosmic motion and transient events.",
-      "key_entities": [
-        "Vera C. Rubin Observatory",
-        "Legacy Survey of Space and Time",
-        "Simonyi Survey Telescope",
-        "LSST Camera"
-      ],
-      "angle": "Humanity is building a 3.2-gigapixel camera to film the entire sky in real-time, capturing exploding stars, moving asteroids, and cosmic changes as they happen.",
-      "date": "2026-12-12T16:41:13+00:00",
-      "hook": "WE ARE FILMING THE UNIVERSE",
-      "archetype": "Cosmic Horror & Existential Scale (real phenomena that silently destroy stars, bend reality or dwarf human comprehension)",
-      "anchor": "H9: Watch an exclusive clip from NOVA's new Vera C. Rubin Telescope special, 'Universe in Motion' (video)",
-      "score": 9.3,
-      "asset_ids": [
-        "pixabay_148593",
-        "pixabay_13370",
-        "pixabay_img_1197753",
-        "pixabay_174453",
-        "pixabay_6044",
-        "nasa_GSFC_20080520_HST_m10224_ACS_Repair1",
-        "pixabay_img_6215636",
-        "pixabay_143642"
-      ],
-      "sources": [
-        "https://www.space.com/astronomy/watch-an-exclusive-clip-from-novas-new-vera-c-rubin-telescope-special-universe-in-motion-video"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "17916571806482331",
-      "permalink": "https://www.instagram.com/reel/Dg2wUPIx5LS/"
-    },
-    {
-      "id": "2026-12-13T16:27:59+00:00-ai-spots-ancient-quasars",
-      "title": "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
-      "slug": "ai-spots-ancient-quasars",
-      "canonical_subject": "ancient quasars",
-      "phenomenon": "artificial intelligence discovering distant supermassive black holes in deep sky surveys",
-      "key_entities": [
-        "quasars",
-        "artificial intelligence",
-        "deep sky surveys"
-      ],
-      "angle": "how algorithms are unlocking hidden secrets of the early universe",
-      "date": "2026-12-13T16:27:59+00:00",
-      "hook": "AI FOUND ANCIENT QUASARS",
-      "archetype": "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
-      "anchor": "H15: AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
-      "score": 9.4,
-      "asset_ids": [
-        "pixabay_27768",
-        "pixabay_175323",
-        "nasa_9601396",
-        "pixabay_119843",
-        "pixabay_236850",
-        "pixabay_212024",
-        "nasa_STS082-S-001",
-        "pixabay_155923"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/ai-spots-ancient-quasars-hidden-in-deep-sky-surveys"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18355565788253965",
-      "permalink": "https://www.instagram.com/reel/Dg5TmNaBGQY/"
-    },
-    {
-      "id": "2026-12-13T18:26:01+00:00-gravitational-wave-surfing-warp-physics",
-      "title": "Could a Spacecraft Surf Its Own Gravitational Waves?",
-      "slug": "gravitational-wave-surfing-warp-physics",
-      "canonical_subject": "gravitational wave propulsion and spacetime surfing",
-      "phenomenon": "Theoretical manipulation of gravitational waves to contract and expand spacetime around a vehicle for propulsion",
-      "key_entities": [
-        "Gravitational Waves",
-        "Spacetime Grid",
-        "General Relativity",
-        "Albert Einstein"
-      ],
-      "angle": "Explores whether futuristic starships could warp spacetime to travel across the cosmos without traditional rocket fuel",
-      "date": "2026-12-13T18:26:01+00:00",
-      "hook": "SURFING GRAVITATIONAL WAVES",
-      "archetype": "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
-      "anchor": "H14: Could a Spacecraft Surf Its Own Gravitational Waves?",
-      "score": 9.2,
-      "asset_ids": [
-        "pixabay_264597",
-        "pixabay_286784",
-        "pixabay_img_3783836",
-        "pixabay_6797",
-        "pixabay_10672",
-        "pixabay_116318",
-        "pixabay_img_5056646",
-        "pixabay_204925"
-      ],
-      "sources": [
-        "https://www.universetoday.com/articles/could-a-spacecraft-surf-its-own-gravitational-waves"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18224360107345528",
-      "permalink": "https://www.instagram.com/reel/Dg5hGuZPhhj/",
-      "yt_video_id": "1GYyb0t9-0s",
-      "yt_url": "https://www.youtube.com/shorts/1GYyb0t9-0s"
-    },
-    {
-      "id": "2026-12-14T12:36:22+00:00-roman-telescope-blinking-stars-magellanic-cloud",
-      "title": "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
-      "slug": "roman-telescope-blinking-stars-magellanic-cloud",
-      "canonical_subject": "large magellanic cloud",
-      "phenomenon": "Gravitational microlensing and variable star brightness captured by wide-field infrared imaging",
-      "key_entities": [
-        "Nancy Grace Roman Space Telescope",
-        "Large Magellanic Cloud",
-        "NASA"
-      ],
-      "angle": "NASA's newest telescope just caught bizarre stars blinking out of nowhere in deep space.",
-      "date": "2026-12-14T12:36:22+00:00",
-      "hook": "STARS ARE BLINKING",
-      "archetype": "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-      "anchor": "YT11: First Mind-Blowing Images from Roman Space Telescope",
-      "score": 9.5,
-      "asset_ids": [
-        "pixabay_118675",
-        "pixabay_img_5636962",
-        "nasa_GSFC_20171208_Archive_e000833",
-        "pixabay_201294",
-        "pixabay_141477",
-        "nasa_MIRI_Feature_Edit",
-        "nasa_2009-2151",
-        "pixabay_101914"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=8kQpRqnscqQ"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18119620346031566",
-      "permalink": "https://www.instagram.com/reel/Dg7d5dpz-PK/",
-      "yt_video_id": "rovvKB7DxUI",
-      "yt_url": "https://www.youtube.com/shorts/rovvKB7DxUI"
-    },
-    {
-      "id": "2026-12-15T09:27:59+00:00-sterile-gas-rich-galaxy-mystery",
-      "title": "The Galaxy Packed With Gas That Refuses to Form Stars",
-      "slug": "sterile-gas-rich-galaxy-mystery",
-      "canonical_subject": "gas-rich sterile galaxy",
-      "phenomenon": "Interstellar gas heating and shockwave turbulence preventing gravitational collapse and star ignition",
-      "key_entities": [
-        "Gas-Rich Galaxy",
-        "Interstellar Medium",
-        "Hydrogen Gas Clouds"
-      ],
-      "angle": "A cosmic paradox showing a massive galaxy drowning in raw star fuel yet remaining totally dark and sterile.",
-      "date": "2026-12-15T09:27:59+00:00",
-      "hook": "A GALAXY WITH NO STARS",
-      "archetype": "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
-      "anchor": "H21: This galaxy has lots of gas but refuses to form stars",
-      "score": 9.4,
-      "asset_ids": [
-        "nasa_Onward and Upward! New Crew Launches to the Space Station on This Week @NASA – October 7, 2022",
-        "pixabay_25047",
-        "nasa_GSFC_20171208_Archive_e002039",
-        "pixabay_129936",
-        "pixabay_213406",
-        "pixabay_171225",
-        "nasa_GSFC_20171208_Archive_e001682",
-        "pixabay_192937"
-      ],
-      "sources": [
-        "https://phys.org/news/2026-12-galaxy-lots-gas-stars.html"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18112189937255737",
-      "permalink": "https://www.instagram.com/reel/Dg9tIG2B5Lg/",
-      "yt_video_id": "0K9bzYdP1l8",
-      "yt_url": "https://www.youtube.com/shorts/0K9bzYdP1l8"
-    },
-    {
-      "id": "2026-12-16T09:29:52+00:00-new-structures-solar-system-edge",
-      "title": "Completely New Structures Found at the Edge of the Solar System",
-      "slug": "new-structures-solar-system-edge",
-      "canonical_subject": "outer solar system unknown debris ring past 50 au",
-      "phenomenon": "Unprecedented stellar occultation and space probe observations revealing dense unexpected structures of icy objects beyond the traditional Kuiper Belt boundary",
-      "key_entities": [
-        "Kuiper Belt",
-        "Solar System Outer Edge",
-        "Astronomical Units (AU)",
-        "Interstellar Boundary"
-      ],
-      "angle": "What physically happens if a starship travels through this newly discovered pitch-black frozen boundary at the solar system edge",
-      "date": "2026-12-16T09:29:52+00:00",
-      "hook": "NEW SOLAR SYSTEM EDGE DISCOVERY",
-      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
-      "anchor": "YT4: Completely New Structures Found At The Edge of the Solar System",
-      "score": 9.6,
-      "asset_ids": [
-        "pixabay_263841",
-        "pixabay_139108",
-        "pixabay_img_2412430",
-        "pixabay_175210",
-        "pixabay_197389",
-        "pixabay_127578",
-        "nasa_GSFC_20171208_Archive_e001781",
-        "pixabay_230432"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=DMjavoNRdVI",
-        "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18201560644400984",
-      "permalink": "https://www.instagram.com/reel/DhASIY6Jy_8/",
-      "yt_video_id": "E0AXAhMBKm8",
-      "yt_url": "https://www.youtube.com/shorts/E0AXAhMBKm8"
-    },
-    {
-      "id": "2026-12-16T12:34:56+00:00-fermi-paradox-alien-silence",
-      "title": "The Fermi Paradox: Where Are All The Aliens?",
-      "slug": "fermi-paradox-alien-silence",
-      "canonical_subject": "fermi paradox and cosmic silence",
-      "phenomenon": "The contradiction between high estimates of extraterrestrial life probability and lack of evidence or contact",
-      "key_entities": [
-        "Milky Way Galaxy",
-        "Fermi Paradox",
-        "Great Filter hypothesis"
-      ],
-      "angle": "Explores the terrifying question of why humanity hasn't detected any alien signals in an ancient galaxy packed with Earth-like planets",
-      "date": "2026-12-16T12:34:56+00:00",
-      "hook": "WHERE ARE THE ALIENS",
-      "archetype": "Unsolved Anomalies (real signals, missing stars, giant voids, structures that defy current astrophysics)",
-      "anchor": "YT6: We Should Have Found Aliens By Now. Where Are They?",
-      "score": 9.4,
-      "asset_ids": [
-        "pixabay_109821",
-        "pixabay_179777",
-        "nasa_0700064",
-        "nasa_GSFC_20100126_Nova_m10547_SuperNova",
-        "pixabay_131502",
-        "pixabay_185100",
-        "nasa_GSFC_20171208_Archive_e000704",
-        "pixabay_213648"
-      ],
-      "sources": [
-        "https://www.youtube.com/shorts/knQgrKNcYYQ"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18172398595485919",
-      "permalink": "https://www.instagram.com/reel/DhAnUTaSYgF/",
-      "yt_video_id": "StN9Is6EsPs",
-      "yt_url": "https://www.youtube.com/shorts/StN9Is6EsPs"
-    },
-    {
-      "id": "2026-12-16T14:52:23+00:00-2026-giant-ozone-hole-cause",
-      "title": "What Really Caused the Giant 2026 Ozone Hole?",
-      "slug": "2026-giant-ozone-hole-cause",
-      "canonical_subject": "2026 antarctic ozone hole expansion",
-      "phenomenon": "Extreme atmospheric dynamics and polar stratospheric chemistry driving massive ozone layer depletion",
-      "key_entities": [
-        "Earth stratosphere",
-        "Ozone layer",
-        "Polar vortex",
-        "UV radiation"
-      ],
-      "angle": "Explaining why Earth's cosmic sunblock shield suddenly ripped open in 2026",
-      "date": "2026-12-16T14:52:23+00:00",
-      "hook": "EARTH'S SHIELD RIPPED OPEN",
-      "archetype": "Mission Moments (Voyager, JWST, Parker, Cassini, Perseverance, Chandrayaan: a real thing they saw that changed textbooks)",
-      "anchor": "YT3: What Really Caused the Giant 2026 Ozone Hole?",
-      "score": 9.1,
-      "asset_ids": [
-        "nasa_GSFC_20181022_ICON_m12902_Airglow",
-        "pixabay_5194",
-        "nasa_05pd1378",
-        "pixabay_228831",
-        "pixabay_200766",
-        "pixabay_11258",
-        "nasa_iss073e0776129",
-        "nasa_jscm001441_Top_20_Earth_Images_of_2020-4kMP4"
-      ],
-      "sources": [
-        "https://www.youtube.com/watch?v=1IvwLYYoIrk"
-      ],
-      "publish_status": "published",
-      "ig_media_id": "18051640331824023",
-      "permalink": "https://www.instagram.com/reel/DhA3B75AWDd/",
-      "yt_video_id": "pjqL-VZP5kE",
-      "yt_url": "https://www.youtube.com/shorts/pjqL-VZP5kE"
-    }
+    "nasa_jscm001441_Top_20_Earth_Images_of_2020-4kMP4",
+    "pixabay_128798",
+    "nasa_GSFC_20180319_Chesapeake_Bay_m12770_HLS_NDVI",
+    "pixabay_img_1836480",
+    "pixabay_131035",
+    "pixabay_173686",
+    "pixabay_img_583719",
+    "pixabay_137083"
   ]
 }
