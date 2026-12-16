@@ -45,7 +45,8 @@
     "AI Spots Ancient Quasars Hidden in Deep-Sky Surveys",
     "Could a Spacecraft Surf Its Own Gravitational Waves?",
     "NASA's Roman Telescope Captures Blinking Stars in Large Magellanic Cloud",
-    "The Galaxy Packed With Gas That Refuses to Form Stars"
+    "The Galaxy Packed With Gas That Refuses to Form Stars",
+    "Completely New Structures Found at the Edge of the Solar System"
   ],
   "core_subjects": [
     "bepicolombo-mercury-orbit-braking-paradox",
@@ -93,7 +94,8 @@
     "ai-spots-ancient-quasars",
     "gravitational-wave-surfing-warp-physics",
     "roman-telescope-blinking-stars-magellanic-cloud",
-    "sterile-gas-rich-galaxy-mystery"
+    "sterile-gas-rich-galaxy-mystery",
+    "new-structures-solar-system-edge"
   ],
   "media_ids": [
     "nasa_JPL-20191101-WHATSUf-0001-1080",
@@ -453,7 +455,15 @@
     "pixabay_213406",
     "pixabay_171225",
     "nasa_GSFC_20171208_Archive_e001682",
-    "pixabay_192937"
+    "pixabay_192937",
+    "pixabay_263841",
+    "pixabay_139108",
+    "pixabay_img_2412430",
+    "pixabay_175210",
+    "pixabay_197389",
+    "pixabay_127578",
+    "nasa_GSFC_20171208_Archive_e001781",
+    "pixabay_230432"
   ],
   "archetypes": [
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
@@ -501,7 +511,8 @@
     "Forbidden Physics & Extreme Worlds (real exoplanets/moons with glass rain, molten-iron storms, impossible oceans)",
     "Time Dilation & Relativity Mind-Benders (how gravity, black holes or near-light-speed travel break time)",
     "Latest Discovery Decoded (breaking space news trending right now and the mind-blowing implication most people miss)",
-    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)"
+    "Scale Shockers (one precise number or comparison that makes the viewer feel tiny)",
+    "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)"
   ],
   "posts": [
     {
@@ -917,6 +928,15 @@
       "anchor": "H21: This galaxy has lots of gas but refuses to form stars",
       "score": 9.4,
       "ig_media_id": "18112189937255737"
+    },
+    {
+      "time": "2026-12-16T09:29:52+00:00",
+      "topic": "Completely New Structures Found at the Edge of the Solar System",
+      "slug": "new-structures-solar-system-edge",
+      "hook": "NEW SOLAR SYSTEM EDGE DISCOVERY",
+      "anchor": "YT4: Completely New Structures Found At The Edge of the Solar System",
+      "score": 9.6,
+      "ig_media_id": "18201560644400984"
     }
   ],
   "entries": [
@@ -2521,6 +2541,44 @@
       "permalink": "https://www.instagram.com/reel/Dg9tIG2B5Lg/",
       "yt_video_id": "0K9bzYdP1l8",
       "yt_url": "https://www.youtube.com/shorts/0K9bzYdP1l8"
+    },
+    {
+      "id": "2026-12-16T09:29:52+00:00-new-structures-solar-system-edge",
+      "title": "Completely New Structures Found at the Edge of the Solar System",
+      "slug": "new-structures-solar-system-edge",
+      "canonical_subject": "outer solar system unknown debris ring past 50 au",
+      "phenomenon": "Unprecedented stellar occultation and space probe observations revealing dense unexpected structures of icy objects beyond the traditional Kuiper Belt boundary",
+      "key_entities": [
+        "Kuiper Belt",
+        "Solar System Outer Edge",
+        "Astronomical Units (AU)",
+        "Interstellar Boundary"
+      ],
+      "angle": "What physically happens if a starship travels through this newly discovered pitch-black frozen boundary at the solar system edge",
+      "date": "2026-12-16T09:29:52+00:00",
+      "hook": "NEW SOLAR SYSTEM EDGE DISCOVERY",
+      "archetype": "Second-by-Second Survival (what physically happens to a human body at a neutron star, rogue planet or gas-giant core)",
+      "anchor": "YT4: Completely New Structures Found At The Edge of the Solar System",
+      "score": 9.6,
+      "asset_ids": [
+        "pixabay_263841",
+        "pixabay_139108",
+        "pixabay_img_2412430",
+        "pixabay_175210",
+        "pixabay_197389",
+        "pixabay_127578",
+        "nasa_GSFC_20171208_Archive_e001781",
+        "pixabay_230432"
+      ],
+      "sources": [
+        "https://www.youtube.com/watch?v=DMjavoNRdVI",
+        "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/"
+      ],
+      "publish_status": "published",
+      "ig_media_id": "18201560644400984",
+      "permalink": "https://www.instagram.com/reel/DhASIY6Jy_8/",
+      "yt_video_id": "E0AXAhMBKm8",
+      "yt_url": "https://www.youtube.com/shorts/E0AXAhMBKm8"
     }
   ]
 }
