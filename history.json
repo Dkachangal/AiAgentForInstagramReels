@@ -466,6 +466,15 @@
       "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
       "ig_id": "18135174928700908",
       "yt_id": "jv7G6QCHXHA"
+    },
+    {
+      "title": "Lunar Gravity Affects Human Sleep Patterns",
+      "slug": "lunar-gravity-human-sleep-effects",
+      "subject": "lunar gravity and circadian rhythms",
+      "phenomenon": "Gravitational and electro-magnetic forces of the Moon alter human sleep cycles and circadian biology",
+      "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
+      "ig_id": "18460427743121994",
+      "yt_id": "pLTCiZ5Cgqk"
     }
   ],
   "media_ids": [
@@ -878,6 +887,13 @@
     "nasa_GSFC_20131203_Atmos_m11428",
     "nasa_GSFC_20130926_ARTEMIS_m11309_Reconnection",
     "nasa_KSC-2009-4032",
-    "pixabay_146575"
+    "pixabay_146575",
+    "pixabay_183967",
+    "nasa_GSFC_20140711_Landsat_m11606_Lunar",
+    "pixabay_img_8894222",
+    "nasa_GSFC_20170331_Plasma_m12512_Wave",
+    "pixabay_131701",
+    "pixabay_img_10348547",
+    "pixabay_147290"
   ]
 }
