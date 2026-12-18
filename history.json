@@ -493,6 +493,15 @@
       "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
       "ig_id": "18174755845489485",
       "yt_id": "OtO2jJqduXk"
+    },
+    {
+      "title": "Hungry Martian Microbes Breathing Mars Thin Atmosphere",
+      "slug": "martian-microbes-thin-atmosphere",
+      "subject": "martian extremophiles atmospheric gas metabolism",
+      "phenomenon": "Subsurface extremophile microbes synthesizing cellular energy directly from atmospheric trace gases like hydrogen and carbon monoxide in extreme low-pressure en",
+      "archetype": "Relatable What-If / Survival (put the viewer directly inside the cosmic event —",
+      "ig_id": "17958615468315687",
+      "yt_id": "GTab3Pd3nKM"
     }
   ],
   "media_ids": [
@@ -926,6 +935,13 @@
     "pixabay_207278",
     "nasa_First_Light_After_The_Big_Bang_H264",
     "nasa_PIA25161",
-    "nasa_jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119"
+    "nasa_jsc2026m000957_From_the_International_Space_Station_to_Interstellar_Space_A_Message_for_Voyager_1_261119",
+    "nasa_JPL-20211115-MARSf-0001-Hows the Weather on Mars",
+    "nasa_GSFC_20150902_MAVEN_m11992_Mapping",
+    "pixabay_img_5971598",
+    "pixabay_33267",
+    "pixabay_113381",
+    "pixabay_img_1433173",
+    "nasa_Have Humans Ever Visited Mars"
   ]
 }
