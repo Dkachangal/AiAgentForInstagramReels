@@ -520,6 +520,15 @@
       "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
       "ig_id": "18133593515477051",
       "yt_id": "-u50fXhbvn0"
+    },
+    {
+      "title": "Earth Superbug Could Survive 280 Million Years on Mars",
+      "slug": "deinococcus-radiodurans-mars-survival",
+      "subject": "deinococcus radiodurans on mars",
+      "phenomenon": "Extreme radiation resistance and immediate DNA repair mechanisms allowing long-term microbial survival under intense Martian ultraviolet and cosmic radiation",
+      "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
+      "ig_id": "18040256492851653",
+      "yt_id": "6ucZX3xyL0s"
     }
   ],
   "media_ids": [
@@ -974,6 +983,13 @@
     "pixabay_204926",
     "pixabay_303383",
     "nasa_art002e009298",
-    "nasa_GSFC_20100722_Hubble_m10619_Exoplanets"
+    "nasa_GSFC_20100722_Hubble_m10619_Exoplanets",
+    "nasa_JPL-20230516-M2020f-0001-Sounds of Mars VoiceOver",
+    "nasa_12987-Worth_the_Wait",
+    "pixabay_img_9677157",
+    "pixabay_286443",
+    "nasa_JPL-20210419-TECHf-0001-First Video of NASA’s Ingenuity Mars Helicopter in Flight",
+    "nasa_GRC-2021-C-00200",
+    "nasa_JPL-20220527-M2020f-0001-NASAs_Ingenuity_Mars_Helicopter_Captures_Video_of_Record_Flight2"
   ]
 }
