@@ -556,6 +556,15 @@
       "archetype": "Relatable What-If / Survival (put the viewer directly inside the cosmic event —",
       "ig_id": "18023281301983543",
       "yt_id": "9inNDEAz4_U"
+    },
+    {
+      "title": "JWST's Stunning New Image of the Orion Nebula",
+      "slug": "jwst-orion-nebula",
+      "subject": "orion nebula",
+      "phenomenon": "Star formation and protoplanetary discs in stellar nurseries",
+      "archetype": "Impossible Paradox (start with two facts that sound like they cannot both be tru",
+      "ig_id": "17918624220585944",
+      "yt_id": "c8PAfJzQaoU"
     }
   ],
   "media_ids": [
@@ -1038,6 +1047,13 @@
     "nasa_GSFC_20160624_SDO_m12292_Jul_Sunspot",
     "nasa_GSFC_20140703_STEREO_m11602_Solar",
     "nasa_iss039e009144",
-    "pixabay_171185"
+    "pixabay_171185",
+    "pixabay_154779",
+    "nasa_JPL-20221122-SOLSYSf-0001-Orion Dust and Death",
+    "nasa_GSFC_20171208_Archive_e000526",
+    "pixabay_208576",
+    "nasa_GSFC_20101028_JWST_m10660_Webb Deploy_Short",
+    "pixabay_img_33970",
+    "pixabay_137084"
   ]
 }
