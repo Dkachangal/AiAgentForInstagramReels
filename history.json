@@ -619,6 +619,15 @@
       "archetype": "Impossible Paradox (start with two facts that sound like they cannot both be tru",
       "ig_id": "18091383944711679",
       "yt_id": "XT9y32cOf1U"
+    },
+    {
+      "title": "The Mystery of the Sun Standing Still",
+      "slug": "winter-solstice-2026",
+      "subject": "winter solstice",
+      "phenomenon": "The sun reaches its lowest point in the sky and appears to stop its southward movement before reversing.",
+      "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
+      "ig_id": "18035202707691005",
+      "yt_id": "vm5iFhADsE0"
     }
   ],
   "media_ids": [
@@ -1150,6 +1159,13 @@
     "pixabay_208607",
     "nasa_GSFC_20190327_TESS_m13155_Voyager",
     "nasa_PIA04499",
-    "pixabay_173500"
+    "pixabay_173500",
+    "pixabay_174996",
+    "nasa_GSFC_20150420_Orbit_m11858_2014",
+    "pixabay_img_166403",
+    "pixabay_img_142482",
+    "pixabay_149593",
+    "pixabay_img_5392246",
+    "pixabay_175492"
   ]
 }
