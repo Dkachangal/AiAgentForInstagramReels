@@ -592,6 +592,15 @@
       "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
       "ig_id": "18224128759345719",
       "yt_id": "kPdDMm9hWcA"
+    },
+    {
+      "title": "Interstellar Visitor 3I/ATLAS Matches Solar System Comets",
+      "slug": "interstellar-comet-3i-atlas",
+      "subject": "interstellar comet 3i/atlas",
+      "phenomenon": "Spectral analysis showing 3I/ATLAS shares composition with Solar System comets",
+      "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
+      "ig_id": "17888395365528711",
+      "yt_id": "nPkkmhy3Vx0"
     }
   ],
   "media_ids": [
@@ -1102,6 +1111,13 @@
     "nasa_NG-20_Science_Overview",
     "pixabay_180527",
     "pixabay_img_10283354",
-    "nasa_GSFC_20181231_Bennu_m13123_Orbit_Insertion"
+    "nasa_GSFC_20181231_Bennu_m13123_Orbit_Insertion",
+    "pixabay_209690",
+    "nasa_NASA Minute Nov. 21, 2025",
+    "pixabay_img_5583532",
+    "nasa_JPL-20251201-WHATSUf-0001-Whats_Up_December_2025cc",
+    "nasa_GSFC_20181102_Comet_m12900_Tails",
+    "pixabay_img_9009694",
+    "pixabay_134279"
   ]
 }
