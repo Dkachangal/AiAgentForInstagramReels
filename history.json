@@ -637,6 +637,15 @@
       "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
       "ig_id": "18049391657814649",
       "yt_id": "ehfeaH7ikr8"
+    },
+    {
+      "title": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at 'Valle Grande'",
+      "slug": "mars-valle-grande-sediments",
+      "subject": "valle grande sediment layers on mars",
+      "phenomenon": "ancient river deposition and sedimentary rock formation on Mars",
+      "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
+      "ig_id": "18096403973228753",
+      "yt_id": "GYvLWA_o8l4"
     }
   ],
   "media_ids": [
@@ -1182,6 +1191,13 @@
     "pixabay_47452",
     "nasa_Artemis II Science - AVATAR Horizontal Video",
     "pixabay_img_8937464",
-    "pixabay_121259"
+    "pixabay_121259",
+    "nasa_GSFC_20150305_Mars_m11796_Ocean",
+    "nasa_GSFC_20141216_Mars_m10274_SAM",
+    "nasa_PIA15691",
+    "nasa_GSFC_20130326_MAVEN_m11224_Mag",
+    "nasa_JPL-20181220-MARSf-0001-Mars Report December 2018",
+    "nasa_GSFC_20171208_Archive_e000496",
+    "pixabay_img_10077808"
   ]
 }
