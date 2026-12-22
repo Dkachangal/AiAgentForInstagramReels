@@ -646,6 +646,15 @@
       "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
       "ig_id": "18096403973228753",
       "yt_id": "GYvLWA_o8l4"
+    },
+    {
+      "title": "SpaceX Starship Flight 16 Booster Catch",
+      "slug": "spacex-starship-flight-16",
+      "subject": "spacex starship megarocket",
+      "phenomenon": "Precision supersonic rocket booster catch using giant mechanical chopstick arms",
+      "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
+      "ig_id": "17971416893978848",
+      "yt_id": "Ajk4tB7HTaE"
     }
   ],
   "media_ids": [
@@ -1198,6 +1207,13 @@
     "nasa_GSFC_20130326_MAVEN_m11224_Mag",
     "nasa_JPL-20181220-MARSf-0001-Mars Report December 2018",
     "nasa_GSFC_20171208_Archive_e000496",
-    "pixabay_img_10077808"
+    "pixabay_img_10077808",
+    "nasa_JPL-20231013-PSYCHEf-0002-Psyche Launch Wrap Video",
+    "pixabay_175337",
+    "pixabay_img_479270",
+    "nasa_Nik Ciaston_FSB1",
+    "nasa_KSC-20201120-VP-MWC01-001-INSIDEKSC-3262686",
+    "nasa_80PC0704",
+    "pixabay_229"
   ]
 }
