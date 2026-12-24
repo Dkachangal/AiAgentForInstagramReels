@@ -709,6 +709,15 @@
       "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
       "ig_id": "18116523752350914",
       "yt_id": "VtWRCu1FY3A"
+    },
+    {
+      "title": "Vampire Stars: The Parasites of Deep Space",
+      "slug": "vampire-stars-stellar-parasitism",
+      "subject": "stellar parasitism and binary mass transfer",
+      "phenomenon": "Mass transfer in a close binary star system where a dense white dwarf siphons plasma from its companion star like a parasite",
+      "archetype": "Relatable What-If / Survival (put the viewer directly inside the cosmic event —",
+      "ig_id": "18150010843609921",
+      "yt_id": "suykQfoA5bs"
     }
   ],
   "media_ids": [
@@ -1310,6 +1319,13 @@
     "pixabay_220514",
     "pixabay_262188",
     "nasa_ARC-1991-AC91-0193",
-    "pixabay_121431"
+    "pixabay_121431",
+    "pixabay_169025",
+    "pixabay_5346",
+    "nasa_GSFC_20171208_Archive_e001500",
+    "pixabay_215694",
+    "nasa_GSFC_20080822_HST_m10230_STIS_Capture_Plate",
+    "nasa_GSFC_20171208_Archive_e000693",
+    "pixabay_57731"
   ]
 }
