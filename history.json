@@ -700,6 +700,15 @@
       "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
       "ig_id": "18137376670780569",
       "yt_id": "PjQiWNTe6UI"
+    },
+    {
+      "title": "Asteroid Ryugu Underground Freshwater Ocean Discovery",
+      "slug": "asteroid-ryugu-freshwater-ocean",
+      "subject": "asteroid ryugu",
+      "phenomenon": "Sample analysis of asteroid Ryugu reveals ancient underground liquid freshwater ocean and prebiotic organic compounds.",
+      "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
+      "ig_id": "18116523752350914",
+      "yt_id": "VtWRCu1FY3A"
     }
   ],
   "media_ids": [
@@ -1294,6 +1303,13 @@
     "nasa_GSFC_20170223_GRIPS_m12522_Balloon",
     "nasa_GSFC_20140211_LDCM_m11481_Orbit",
     "nasa_PIA00577",
-    "nasa_How Can I See the Northern Lights"
+    "nasa_How Can I See the Northern Lights",
+    "pixabay_159087",
+    "nasa_KSC-20200925-VP-MWC01-001-INSIDEKSC-3257526",
+    "pixabay_img_3063614",
+    "pixabay_220514",
+    "pixabay_262188",
+    "nasa_ARC-1991-AC91-0193",
+    "pixabay_121431"
   ]
 }
