@@ -745,6 +745,15 @@
       "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
       "ig_id": "18119064728274022",
       "yt_id": "BkJcKXn8o7s"
+    },
+    {
+      "title": "Proxima c: The Frozen Super-Earth Next Door",
+      "slug": "proxima-c-frozen-exoplanet",
+      "subject": "proxima c exoplanet",
+      "phenomenon": "Astrometric detection of a cold super-Earth around our nearest stellar neighbor",
+      "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
+      "ig_id": "17973277983247337",
+      "yt_id": "ns71oSwhuVI"
     }
   ],
   "media_ids": [
@@ -1374,6 +1383,13 @@
     "pixabay_37783",
     "nasa_GSFC_20080822_HST_m10235_Release_Aperture_BTY_005",
     "nasa_GSFC_20171208_Archive_e001553",
-    "nasa_GSFC_20160523_Paradox_m11853_Faint"
+    "nasa_GSFC_20160523_Paradox_m11853_Faint",
+    "pixabay_359030",
+    "pixabay_211785",
+    "pixabay_img_5759763",
+    "pixabay_366976",
+    "pixabay_130699",
+    "pixabay_img_1495075",
+    "nasa_GSFC_20180326_Cryosphere_m12906_SeaIce"
   ]
 }
