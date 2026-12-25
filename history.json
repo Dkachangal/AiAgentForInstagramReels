@@ -754,6 +754,15 @@
       "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
       "ig_id": "17973277983247337",
       "yt_id": "ns71oSwhuVI"
+    },
+    {
+      "title": "JWST Detects Long-Sought Forbidden Hydrogen Transition in Space",
+      "slug": "jwst-forbidden-hydrogen-discovery",
+      "subject": "forbidden atomic hydrogen transitions in deep space",
+      "phenomenon": "Electromagnetic line emission from atomic transitions that cannot occur at high particle collision frequencies on Earth",
+      "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
+      "ig_id": "18158422414553816",
+      "yt_id": "snnCzzwPmyk"
     }
   ],
   "media_ids": [
@@ -1390,6 +1399,13 @@
     "pixabay_366976",
     "pixabay_130699",
     "pixabay_img_1495075",
-    "nasa_GSFC_20180326_Cryosphere_m12906_SeaIce"
+    "nasa_GSFC_20180326_Cryosphere_m12906_SeaIce",
+    "nasa_How Do We Know the Earth Isn't Flat",
+    "nasa_OTE-Engineering-History",
+    "pixabay_img_307620",
+    "pixabay_395395",
+    "pixabay_119192",
+    "pixabay_img_1980467",
+    "nasa_NHQ202207120016"
   ]
 }
