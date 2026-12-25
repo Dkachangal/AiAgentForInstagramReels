@@ -736,6 +736,15 @@
       "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
       "ig_id": "18125319568762188",
       "yt_id": "A8XpY6xyNps"
+    },
+    {
+      "title": "Hubble Spots Star Siphoning Planet Atmosphere",
+      "slug": "star-siphoning-planet-atmosphere",
+      "subject": "stellar magnetic atmospheric siphoning",
+      "phenomenon": "Host star magnetic field lines siphoning and accreting escaping exoplanet atmosphere",
+      "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
+      "ig_id": "18119064728274022",
+      "yt_id": "BkJcKXn8o7s"
     }
   ],
   "media_ids": [
@@ -1358,6 +1367,13 @@
     "nasa_ksc_012406_st5_overview",
     "nasa_GSFC_20080822_HST_m10232_COS_Place_E_010",
     "pixabay_img_10412513",
-    "pixabay_img_7609845"
+    "pixabay_img_7609845",
+    "nasa_GSFC_20190627_TESS_m13223_L98-59D_Full_Rotation",
+    "nasa_GSFC_20190424_HST_m13189_Hubble29",
+    "nasa_2010-1420",
+    "pixabay_37783",
+    "nasa_GSFC_20080822_HST_m10235_Release_Aperture_BTY_005",
+    "nasa_GSFC_20171208_Archive_e001553",
+    "nasa_GSFC_20160523_Paradox_m11853_Faint"
   ]
 }
