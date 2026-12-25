@@ -763,6 +763,15 @@
       "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
       "ig_id": "18158422414553816",
       "yt_id": "snnCzzwPmyk"
+    },
+    {
+      "title": "NASA Moves Forward on Kilometer-Wide Moon Telescope",
+      "slug": "moon-super-telescope",
+      "subject": "lunar crater radio telescope",
+      "phenomenon": "Deploying a massive kilometer-wide radio telescope dish inside a lunar crater on the Moon's far side to observe the Cosmic Dark Ages free from terrestrial radio",
+      "archetype": "Relatable What-If / Survival (put the viewer directly inside the cosmic event —",
+      "ig_id": "18188768764426513",
+      "yt_id": "OhlPEL-7rD0"
     }
   ],
   "media_ids": [
@@ -1406,6 +1415,13 @@
     "pixabay_395395",
     "pixabay_119192",
     "pixabay_img_1980467",
-    "nasa_NHQ202207120016"
+    "nasa_NHQ202207120016",
+    "nasa_GSFC_20150317_LRO_m11806_NewCrater",
+    "nasa_ARC-20191025-AAV3232-VIPER-Animation-NASAWeb1080p",
+    "pixabay_img_11007",
+    "nasa_GSFC_20170517_VanAllen_m12591_Bubble",
+    "nasa_ARTEMIS II Mission Recap_ANB_V3",
+    "nasa_GSFC_20171208_Archive_e000156",
+    "nasa_ARC-20190417-AAV3192-SOFIA-HeHMolecule-ResourceReel-NASAWeb"
   ]
 }
