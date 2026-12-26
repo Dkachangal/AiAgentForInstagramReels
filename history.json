@@ -781,6 +781,15 @@
       "archetype": "Impossible Paradox (start with two facts that sound like they cannot both be tru",
       "ig_id": "18217955713367780",
       "yt_id": "g6spYpHYo-g"
+    },
+    {
+      "title": "NASA MoonFall: Drones Jumping Into Dark Lunar Craters",
+      "slug": "moonfall-lunar-drones",
+      "subject": "nasa jpl moonfall autonomous lunar drones",
+      "phenomenon": "Autonomous thruster-powered micro-drones designed to leap into permanently shadowed lunar craters to detect subterranean water ice.",
+      "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
+      "ig_id": "18189411703428711",
+      "yt_id": "Fwyr66Y2QRk"
     }
   ],
   "media_ids": [
@@ -1438,6 +1447,13 @@
     "nasa_GSFC_20080822_HST_m10232_COS_Removal_Close_003",
     "nasa_GSFC_20080822_HST_m10232_COS_Removal_Wide_C_007",
     "pixabay_img_8699182",
-    "nasa_Webb_Mirror_Phasing_ChamberA_Social_media-h264"
+    "nasa_Webb_Mirror_Phasing_ChamberA_Social_media-h264",
+    "nasa_ARC-20200610-AAV3276-VIPER-CLPSAnnounce-RptrPkg-NASAWeb-1080p",
+    "nasa_jsc2025m000255",
+    "nasa_PROMISE - 2",
+    "nasa_ARC-20230215-AAV3458-VIPER-MonsMouton-1080",
+    "nasa_ARC-20210920-AAV3367-VIPER-LandingSite-TextOverlay-NASAWeb-1080p",
+    "pixabay_img_2723172",
+    "nasa_How Will We Extract Water on the Moon"
   ]
 }
