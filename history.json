@@ -799,6 +799,15 @@
       "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
       "ig_id": "18661032472015138",
       "yt_id": "Sf-v5xOl7rE"
+    },
+    {
+      "title": "Earthshine Asymmetry and the Moon's Two Faces",
+      "slug": "earthshine-moon-two-faces",
+      "subject": "earthshine asymmetrical heating on early moon",
+      "phenomenon": "Intense thermal radiation from molten early Earth selectively baked Moon's nearside, keeping its crust thin while farside cooled thick.",
+      "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
+      "ig_id": "18655960072010431",
+      "yt_id": "trv7KuUVJtw"
     }
   ],
   "media_ids": [
@@ -1470,6 +1479,13 @@
     "nasa_GSFC_20160426_SDO_m12224_SolarFlare_4K",
     "nasa_GSFC_20131217_ArgoSun_m11385",
     "nasa_iss028e008604",
-    "nasa_GSFC_2013_IRIS_m11256_Mission_Trailer"
+    "nasa_GSFC_2013_IRIS_m11256_Mission_Trailer",
+    "nasa_mission_1min_2160p30",
+    "pixabay_211988",
+    "pixabay_img_8937471",
+    "nasa_GSFC_20160624_SDO_m12292_DoubleEclipse",
+    "pixabay_134492",
+    "pixabay_img_9858531",
+    "pixabay_148532"
   ]
 }
