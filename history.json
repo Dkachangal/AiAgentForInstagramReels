@@ -790,6 +790,15 @@
       "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
       "ig_id": "18189411703428711",
       "yt_id": "Fwyr66Y2QRk"
+    },
+    {
+      "title": "Solar Telescope Reveals Tiny Whirlpools on the Sun",
+      "slug": "solar-telescope-sun-whirlpools",
+      "subject": "solar magnetic whirlpools",
+      "phenomenon": "Tiny magnetic whirlpools on the solar surface twist magnetic field lines, channeling extreme thermal energy into the atmosphere and triggering solar flares",
+      "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
+      "ig_id": "18661032472015138",
+      "yt_id": "Sf-v5xOl7rE"
     }
   ],
   "media_ids": [
@@ -1454,6 +1463,13 @@
     "nasa_ARC-20230215-AAV3458-VIPER-MonsMouton-1080",
     "nasa_ARC-20210920-AAV3367-VIPER-LandingSite-TextOverlay-NASAWeb-1080p",
     "pixabay_img_2723172",
-    "nasa_How Will We Extract Water on the Moon"
+    "nasa_How Will We Extract Water on the Moon",
+    "nasa_GSFC_20170622_IRIS_m12604_Spicules",
+    "pixabay_53882",
+    "nasa_GRC-1966-C-03654",
+    "nasa_GSFC_20160426_SDO_m12224_SolarFlare_4K",
+    "nasa_GSFC_20131217_ArgoSun_m11385",
+    "nasa_iss028e008604",
+    "nasa_GSFC_2013_IRIS_m11256_Mission_Trailer"
   ]
 }
