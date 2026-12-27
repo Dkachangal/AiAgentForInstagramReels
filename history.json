@@ -835,6 +835,15 @@
       "archetype": "Impossible Paradox (start with two facts that sound like they cannot both be tru",
       "ig_id": "18044801399650506",
       "yt_id": "t2lV8UheQFE"
+    },
+    {
+      "title": "Distant Star Flare Hits Earth Atmosphere",
+      "slug": "distant-star-flare-hits-earth",
+      "subject": "stellar flare impacting earth ionosphere",
+      "phenomenon": "A high-energy blast from a distant star outside our solar system travels across space and alters Earth's atmosphere",
+      "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
+      "ig_id": "18136797436887316",
+      "yt_id": "KunpMK2xwjI"
     }
   ],
   "media_ids": [
@@ -1534,6 +1543,13 @@
     "nasa_ksc_011706_nh_abort",
     "nasa_GSFC_20120313_Jupiter_m10927_Weather",
     "pixabay_img_5465127",
-    "pixabay_153255"
+    "pixabay_153255",
+    "nasa_GSFC_20170515_Sunglints_m12600",
+    "nasa_GSFC_20100917_Firefly_m10651_Pro_Elec_Gamma",
+    "nasa_iss073e0780028",
+    "nasa_JPL-20240109-NISARf-0001-Tracking Earth's Changes from Space",
+    "nasa_KSC-03pd0601",
+    "pixabay_img_1278057",
+    "nasa_GSFC_20180509_MMS_m12901_Turbulent_Magnetosheath"
   ]
 }
