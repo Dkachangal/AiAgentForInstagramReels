@@ -817,6 +817,15 @@
       "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
       "ig_id": "18120017695848752",
       "yt_id": "wrZPT3g88Bo"
+    },
+    {
+      "title": "Humanity Smashed a Spacecraft into an Asteroid to Alter Its Orbit",
+      "slug": "dart-asteroid-impact-crater",
+      "subject": "nasa dart kinetic impactor crater on dimorphos",
+      "phenomenon": "Kinetic impactor collision creating an artificial crater and altering asteroid orbital trajectory",
+      "archetype": "Relatable What-If / Survival (put the viewer directly inside the cosmic event —",
+      "ig_id": "18132879694855125",
+      "yt_id": "kZW_1H4fenE"
     }
   ],
   "media_ids": [
@@ -1502,6 +1511,13 @@
     "pixabay_215762",
     "pixabay_174624",
     "nasa_GSFC_20171208_Archive_e001893",
-    "nasa_JPL-20231222-SOLSYSf-0001-NASA Telescopes Reveal Hidden Universe"
+    "nasa_JPL-20231222-SOLSYSf-0001-NASA Telescopes Reveal Hidden Universe",
+    "pixabay_133151",
+    "nasa_GSFC_20201021_M13745_TAG",
+    "pixabay_img_1174192",
+    "nasa_GSFC_20200226_M4795_BennuGlobal",
+    "nasa_GSFC_20181231_M13123_Bennu_Orbit_Insertion",
+    "pixabay_img_8764651",
+    "nasa_JPL-20240809-NEOWISf-0001-Farewell to NEOWISE NASAs Asteroid Hunting Telescope"
   ]
 }
