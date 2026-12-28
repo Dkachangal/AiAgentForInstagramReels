@@ -844,6 +844,15 @@
       "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
       "ig_id": "18136797436887316",
       "yt_id": "KunpMK2xwjI"
+    },
+    {
+      "title": "Young Star System PDS 70 Planet Formation Race",
+      "slug": "pds-70-planet-formation-race",
+      "subject": "pds 70 protoplanetary disk and accreting protoplanets",
+      "phenomenon": "Gas giant planets carving gaps and consuming circumstellar disk material during a limited time window before radiation clears the disk",
+      "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
+      "ig_id": "18014365484783015",
+      "yt_id": "crygeORI3o8"
     }
   ],
   "media_ids": [
@@ -1550,6 +1559,13 @@
     "nasa_JPL-20240109-NISARf-0001-Tracking Earth's Changes from Space",
     "nasa_KSC-03pd0601",
     "pixabay_img_1278057",
-    "nasa_GSFC_20180509_MMS_m12901_Turbulent_Magnetosheath"
+    "nasa_GSFC_20180509_MMS_m12901_Turbulent_Magnetosheath",
+    "nasa_GSFC_20140923_Bennu_m11661_Teaser",
+    "pixabay_165894",
+    "pixabay_img_8373210",
+    "pixabay_49251",
+    "pixabay_135987",
+    "pixabay_img_8966501",
+    "pixabay_104355"
   ]
 }
