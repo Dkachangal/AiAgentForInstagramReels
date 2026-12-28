@@ -862,6 +862,15 @@
       "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
       "ig_id": "18118827824584112",
       "yt_id": "S9ryLf0zUyU"
+    },
+    {
+      "title": "Astronauts Perform Emergency Spacewalk to Fix ISS Cooling System",
+      "slug": "iss-coolant-pump-spacewalk",
+      "subject": "international space station thermal control system",
+      "phenomenon": "Thermal regulation in a vacuum via liquid ammonia pumps and radiative cooling",
+      "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
+      "ig_id": "17993664926878330",
+      "yt_id": "1p4TGirH8xQ"
     }
   ],
   "media_ids": [
@@ -1582,6 +1591,13 @@
     "nasa_GSFC_20121017_LynnCarter_m11113_Profile",
     "pixabay_129851",
     "pixabay_img_1457362",
-    "pixabay_197483"
+    "pixabay_197483",
+    "nasa_ISS_Research_Overview-Adam_Savage",
+    "nasa_GSFC_20150501_SDO_m11864_Phoenix",
+    "nasa_iss016e028420",
+    "nasa_GSFC_20150729_Yarkovsky_m11964_Effect",
+    "nasa_GRC-2020-CM-0152",
+    "pixabay_img_97863",
+    "nasa_jsc2021m000187_Celebrating_20_Years_of_Space_Station_Spacewalks"
   ]
 }
