@@ -916,6 +916,15 @@
       "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
       "ig_id": "18033833045875932",
       "yt_id": "PEUmPLEpF-I"
+    },
+    {
+      "title": "Gravity Shapes Seafloor Volcanoes on Ocean Worlds",
+      "slug": "gravity-shapes-seafloor-volcanoes-ocean-worlds",
+      "subject": "ocean world hydrothermal volcanoes",
+      "phenomenon": "Gravitational tidal flexing drives active seafloor volcanism beneath thick ice crusts on ocean moons",
+      "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
+      "ig_id": "18042547433887580",
+      "yt_id": "Uu6ah27xBZg"
     }
   ],
   "media_ids": [
@@ -1678,6 +1687,13 @@
     "pixabay_145114",
     "pixabay_210491",
     "nasa_as14-66-09244",
-    "pixabay_213958"
+    "pixabay_213958",
+    "nasa_JPL-20240508-EELSf-0002-Testing Out JPLs New Snake Robot",
+    "nasa_JPL-20241119-TECHf-0001-Underwater_Robots_for_Space_Exploration",
+    "pixabay_img_1029360",
+    "pixabay_101893",
+    "pixabay_297815",
+    "pixabay_img_10194173",
+    "pixabay_283533"
   ]
 }
