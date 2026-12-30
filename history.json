@@ -934,6 +934,15 @@
       "archetype": "Relatable What-If / Survival (put the viewer directly inside the cosmic event —",
       "ig_id": "18067425779804515",
       "yt_id": "x2Pxo2CPQLg"
+    },
+    {
+      "title": "The Dual Moon Paradox of Mars",
+      "slug": "mars-moons-phobos-deimos-orbital-decay",
+      "subject": "phobos and deimos orbital mechanics",
+      "phenomenon": "Tidal interactions causing inner moon Phobos to decay inward while outer moon Deimos drifts outward",
+      "archetype": "Impossible Paradox (start with two facts that sound like they cannot both be tru",
+      "ig_id": "17885535234633461",
+      "yt_id": "HUr6QNExl8M"
     }
   ],
   "media_ids": [
@@ -1710,6 +1719,13 @@
     "pixabay_311896",
     "nasa_GSFC_20080520_HST_m10222_WFC3_Redshift",
     "pixabay_img_1228988",
-    "pixabay_171682"
+    "pixabay_171682",
+    "nasa_JPL-20231122-MARSODf-0001-Mars Report Odyssey November 2023",
+    "pixabay_150579",
+    "pixabay_img_7003117",
+    "pixabay_47173",
+    "pixabay_3844",
+    "pixabay_img_8991783",
+    "nasa_GSFC_20141017_MAVEN_m11714_Comet_SidingSpring"
   ]
 }
