@@ -952,6 +952,15 @@
       "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
       "ig_id": "17956934541057200",
       "yt_id": "PR6P9TjLVIo"
+    },
+    {
+      "title": "Earth Reaches Perihelion: The Hidden Speed Boost",
+      "slug": "earth-perihelion-speed-boost",
+      "subject": "earth perihelion and orbital speed acceleration",
+      "phenomenon": "Earth reaches its annual closest distance to the Sun in early January, accelerating to maximum orbital velocity due to solar gravity.",
+      "archetype": "Hidden Threat / Ticking Clock (a real cosmic countdown or invisible force quietl",
+      "ig_id": "18141639949565689",
+      "yt_id": "NfXH8XLWyQc"
     }
   ],
   "media_ids": [
@@ -1742,6 +1751,13 @@
     "nasa_GSFC_20080822_HST_m10233_WFC2_Retract",
     "pixabay_143017",
     "pixabay_img_1192035",
-    "pixabay_81620"
+    "pixabay_81620",
+    "nasa_GSFC_20170209_Trojan_m12504_OSIRIS_REx",
+    "nasa_GSFC_20180509_MMS_m12901_MagneticReconnectionTurbulence",
+    "pixabay_img_8973588",
+    "pixabay_386881",
+    "nasa_GSFC_20160120_Schmidt_m12134_Temp2015a",
+    "nasa_PIA26274",
+    "nasa_GSFC_20140506_MMS_m11485_Orbit"
   ]
 }
