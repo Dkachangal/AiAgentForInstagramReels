@@ -943,6 +943,15 @@
       "archetype": "Impossible Paradox (start with two facts that sound like they cannot both be tru",
       "ig_id": "17885535234633461",
       "yt_id": "HUr6QNExl8M"
+    },
+    {
+      "title": "JWST Spies Earliest Stars in the Universe",
+      "slug": "jwst-earliest-stars",
+      "subject": "primordial stars in the early universe",
+      "phenomenon": "JWST detecting light from the first generation of stars formed after the Big Bang",
+      "archetype": "Cosmic Glitch / Unsolved Mystery (something real in the sky that breaks normal l",
+      "ig_id": "17956934541057200",
+      "yt_id": "PR6P9TjLVIo"
     }
   ],
   "media_ids": [
@@ -1726,6 +1735,13 @@
     "pixabay_47173",
     "pixabay_3844",
     "pixabay_img_8991783",
-    "nasa_GSFC_20141017_MAVEN_m11714_Comet_SidingSpring"
+    "nasa_GSFC_20141017_MAVEN_m11714_Comet_SidingSpring",
+    "pixabay_389441",
+    "pixabay_209159",
+    "nasa_GSFC_20171208_Archive_e002181",
+    "nasa_GSFC_20080822_HST_m10233_WFC2_Retract",
+    "pixabay_143017",
+    "pixabay_img_1192035",
+    "pixabay_81620"
   ]
 }
