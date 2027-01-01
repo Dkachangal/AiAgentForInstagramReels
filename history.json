@@ -970,6 +970,15 @@
       "archetype": "Extreme Alien World (compare a bizarre real planet/moon directly to everyday lif",
       "ig_id": "17922500940559197",
       "yt_id": "bnSglXOiEpE"
+    },
+    {
+      "title": "Mars Life Hidden Millimeters Underground",
+      "slug": "mars-life-millimeters-underground",
+      "subject": "martian soil subsurface radiation shielding",
+      "phenomenon": "Thin Martian dust layers blocking destructive cosmic radiation to protect organic matter",
+      "archetype": "Myth-Breaker Hook (challenge a common belief people take for granted, break it i",
+      "ig_id": "18124686305590822",
+      "yt_id": "YNzNJ5Yyybg"
     }
   ],
   "media_ids": [
@@ -1774,6 +1783,13 @@
     "pixabay_131500",
     "pixabay_132364",
     "nasa_PIA18320",
-    "pixabay_133520"
+    "pixabay_133520",
+    "nasa_JPL-20220622-MARSRf-0001-Mars_Report",
+    "pixabay_160402",
+    "pixabay_img_8973561",
+    "pixabay_173347",
+    "nasa_ksc_011706_nh_kennedy",
+    "pixabay_img_10159108",
+    "nasa_JPL-20200623-TECHf-0002-Mars Helicopter Delivery System"
   ]
 }
