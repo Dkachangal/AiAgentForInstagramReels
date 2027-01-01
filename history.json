@@ -988,6 +988,15 @@
       "archetype": "Relatable What-If / Survival (put the viewer directly inside the cosmic event —",
       "ig_id": "18663416968003670",
       "yt_id": "qHXnFLdv5Jk"
+    },
+    {
+      "title": "NASA OSIRIS-APEX Scans Earth to Train Alien Hunters",
+      "slug": "osiris-apex-earth-exoplanet-testing",
+      "subject": "osiris-apex earth exoplanet calibration",
+      "phenomenon": "Calibrating exoplanet habitability instruments by measuring Earth's integrated reflected light signature from deep space.",
+      "archetype": "Impossible Paradox (start with two facts that sound like they cannot both be tru",
+      "ig_id": "18127292078056749",
+      "yt_id": "CJgA2FI5fGY"
     }
   ],
   "media_ids": [
@@ -1806,6 +1815,13 @@
     "nasa_JPL-20240801-NEOWISf-0001-NEOWISE Legacy of NASAs Asteroid Hunting Telescope",
     "pixabay_101734",
     "pixabay_img_10513128",
-    "pixabay_214453"
+    "pixabay_214453",
+    "nasa_GSFC_20200302_M13568_OIRISRExBH",
+    "nasa_ART-SAW4_2022_325_1305_SHARED_art001m1203251305",
+    "nasa_PIA19333",
+    "nasa_GSFC_20160928_Belts_m12379_Radiation",
+    "nasa_GSFC_20160713_MODIS_m12302_Aerosol",
+    "pixabay_img_9214071",
+    "pixabay_310158"
   ]
 }
